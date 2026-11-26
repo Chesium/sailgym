@@ -1,0 +1,8200 @@
+{
+ "label": "M9 Nav-ready path follower (post-hoc, exploratory). Held-out rows use panel-selected checkpoints; general = >= 90% of a split's single legs and >= 70% in every bearing x width cell; feasible_general = the same on the open, 20-40 and 10-20 m classes (pre-registered secondary). Python-side endings (declared stopgap).",
+ "freeze": "experiments/ese3990/configs/M9_freeze.json",
+ "heldout": {
+  "m9_ppo": {
+   "files": [
+    "runs/ese3990/M9/heldout/results_m9_ppo.json",
+    "runs/ese3990/M9/heldout/fresh/results_m9_ppo.json"
+   ],
+   "seeds": 10,
+   "validation": {
+    "items": [
+     566,
+     1000
+    ],
+    "legs": [
+     476,
+     800
+    ],
+    "paths": [
+     90,
+     200
+    ],
+    "routes": [
+     0,
+     0
+    ],
+    "general": 0,
+    "exact": 1000,
+    "feasible_general": 0
+   },
+   "test": {
+    "items": [
+     1421,
+     2550
+    ],
+    "legs": [
+     1216,
+     2000
+    ],
+    "paths": [
+     192,
+     500
+    ],
+    "routes": [
+     13,
+     50
+    ],
+    "general": 0,
+    "exact": 2550,
+    "feasible_general": 0
+   },
+   "shift": {
+    "items": [
+     220,
+     1000
+    ],
+    "legs": [
+     219,
+     800
+    ],
+    "paths": [
+     1,
+     200
+    ],
+    "routes": [
+     0,
+     0
+    ],
+    "general": 0,
+    "exact": 1000,
+    "feasible_general": 0
+   },
+   "ref_clean": {
+    "items": [
+     1297,
+     1400
+    ],
+    "legs": [
+     0,
+     0
+    ],
+    "paths": [
+     0,
+     0
+    ],
+    "routes": [
+     1297,
+     1400
+    ],
+    "general": 0,
+    "exact": 1400,
+    "by_route": {
+     "windward_leeward": [
+      180,
+      200
+     ],
+     "triangle": [
+      180,
+      200
+     ],
+     "channel80": [
+      170,
+      200
+     ],
+     "channel160": [
+      170,
+      200
+     ],
+     "random5_0": [
+      200,
+      200
+     ],
+     "random5_1": [
+      200,
+      200
+     ],
+     "random5_2": [
+      197,
+      200
+     ]
+    },
+    "feasible_general": 0
+   },
+   "ref": {
+    "items": [
+     1279,
+     1400
+    ],
+    "legs": [
+     0,
+     0
+    ],
+    "paths": [
+     0,
+     0
+    ],
+    "routes": [
+     1279,
+     1400
+    ],
+    "general": 0,
+    "exact": 1400,
+    "by_route": {
+     "windward_leeward": [
+      177,
+      200
+     ],
+     "triangle": [
+      180,
+      200
+     ],
+     "channel80": [
+      164,
+      200
+     ],
+     "channel160": [
+      158,
+      200
+     ],
+     "random5_0": [
+      200,
+      200
+     ],
+     "random5_1": [
+      200,
+      200
+     ],
+     "random5_2": [
+      200,
+      200
+     ]
+    },
+    "feasible_general": 0
+   },
+   "fresh": {
+    "items": [
+     1383,
+     2500
+    ],
+    "legs": [
+     1201,
+     2000
+    ],
+    "paths": [
+     182,
+     500
+    ],
+    "routes": [
+     0,
+     0
+    ],
+    "general": 0,
+    "exact": 2500,
+    "feasible_general": 0
+   }
+  },
+  "z_m8ppo_zeroshot": {
+   "files": [
+    "runs/ese3990/M9/heldout/results_z_m8ppo_zeroshot.json",
+    "runs/ese3990/M9/heldout/fresh/results_z_m8ppo_zeroshot.json"
+   ],
+   "seeds": 10,
+   "validation": {
+    "items": [
+     581,
+     1000
+    ],
+    "legs": [
+     482,
+     800
+    ],
+    "paths": [
+     99,
+     200
+    ],
+    "routes": [
+     0,
+     0
+    ],
+    "general": 0,
+    "exact": 1000,
+    "feasible_general": 0
+   },
+   "test": {
+    "items": [
+     1375,
+     2550
+    ],
+    "legs": [
+     1174,
+     2000
+    ],
+    "paths": [
+     187,
+     500
+    ],
+    "routes": [
+     14,
+     50
+    ],
+    "general": 0,
+    "exact": 2550,
+    "feasible_general": 0
+   },
+   "shift": {
+    "items": [
+     218,
+     1000
+    ],
+    "legs": [
+     215,
+     800
+    ],
+    "paths": [
+     3,
+     200
+    ],
+    "routes": [
+     0,
+     0
+    ],
+    "general": 0,
+    "exact": 1000,
+    "feasible_general": 0
+   },
+   "ref_clean": {
+    "items": [
+     1317,
+     1400
+    ],
+    "legs": [
+     0,
+     0
+    ],
+    "paths": [
+     0,
+     0
+    ],
+    "routes": [
+     1317,
+     1400
+    ],
+    "general": 0,
+    "exact": 1400,
+    "by_route": {
+     "windward_leeward": [
+      180,
+      200
+     ],
+     "triangle": [
+      180,
+      200
+     ],
+     "channel80": [
+      180,
+      200
+     ],
+     "channel160": [
+      180,
+      200
+     ],
+     "random5_0": [
+      200,
+      200
+     ],
+     "random5_1": [
+      200,
+      200
+     ],
+     "random5_2": [
+      197,
+      200
+     ]
+    },
+    "feasible_general": 0
+   },
+   "ref": {
+    "items": [
+     1281,
+     1400
+    ],
+    "legs": [
+     0,
+     0
+    ],
+    "paths": [
+     0,
+     0
+    ],
+    "routes": [
+     1281,
+     1400
+    ],
+    "general": 0,
+    "exact": 1400,
+    "by_route": {
+     "windward_leeward": [
+      178,
+      200
+     ],
+     "triangle": [
+      178,
+      200
+     ],
+     "channel80": [
+      167,
+      200
+     ],
+     "channel160": [
+      161,
+      200
+     ],
+     "random5_0": [
+      200,
+      200
+     ],
+     "random5_1": [
+      197,
+      200
+     ],
+     "random5_2": [
+      200,
+      200
+     ]
+    },
+    "feasible_general": 0
+   },
+   "fresh": {
+    "items": [
+     1369,
+     2500
+    ],
+    "legs": [
+     1179,
+     2000
+    ],
+    "paths": [
+     190,
+     500
+    ],
+    "routes": [
+     0,
+     0
+    ],
+    "general": 0,
+    "exact": 2500,
+    "feasible_general": 0
+   }
+  },
+  "z_m8sac_zeroshot": {
+   "files": [
+    "runs/ese3990/M9/heldout/results_z_m8sac_zeroshot.json",
+    "runs/ese3990/M9/heldout/fresh/results_z_m8sac_zeroshot.json"
+   ],
+   "seeds": 10,
+   "validation": {
+    "items": [
+     506,
+     1000
+    ],
+    "legs": [
+     424,
+     800
+    ],
+    "paths": [
+     82,
+     200
+    ],
+    "routes": [
+     0,
+     0
+    ],
+    "general": 0,
+    "exact": 1000,
+    "feasible_general": 0
+   },
+   "test": {
+    "items": [
+     1251,
+     2550
+    ],
+    "legs": [
+     1102,
+     2000
+    ],
+    "paths": [
+     137,
+     500
+    ],
+    "routes": [
+     12,
+     50
+    ],
+    "general": 0,
+    "exact": 2550,
+    "feasible_general": 0
+   },
+   "shift": {
+    "items": [
+     186,
+     1000
+    ],
+    "legs": [
+     176,
+     800
+    ],
+    "paths": [
+     10,
+     200
+    ],
+    "routes": [
+     0,
+     0
+    ],
+    "general": 0,
+    "exact": 1000,
+    "feasible_general": 0
+   },
+   "ref_clean": {
+    "items": [
+     1222,
+     1400
+    ],
+    "legs": [
+     0,
+     0
+    ],
+    "paths": [
+     0,
+     0
+    ],
+    "routes": [
+     1222,
+     1400
+    ],
+    "general": 0,
+    "exact": 1400,
+    "by_route": {
+     "windward_leeward": [
+      193,
+      200
+     ],
+     "triangle": [
+      198,
+      200
+     ],
+     "channel80": [
+      120,
+      200
+     ],
+     "channel160": [
+      113,
+      200
+     ],
+     "random5_0": [
+      200,
+      200
+     ],
+     "random5_1": [
+      198,
+      200
+     ],
+     "random5_2": [
+      200,
+      200
+     ]
+    },
+    "feasible_general": 0
+   },
+   "ref": {
+    "items": [
+     1168,
+     1400
+    ],
+    "legs": [
+     0,
+     0
+    ],
+    "paths": [
+     0,
+     0
+    ],
+    "routes": [
+     1168,
+     1400
+    ],
+    "general": 0,
+    "exact": 1400,
+    "by_route": {
+     "windward_leeward": [
+      189,
+      200
+     ],
+     "triangle": [
+      197,
+      200
+     ],
+     "channel80": [
+      94,
+      200
+     ],
+     "channel160": [
+      89,
+      200
+     ],
+     "random5_0": [
+      199,
+      200
+     ],
+     "random5_1": [
+      200,
+      200
+     ],
+     "random5_2": [
+      200,
+      200
+     ]
+    },
+    "feasible_general": 0
+   },
+   "fresh": {
+    "items": [
+     1212,
+     2500
+    ],
+    "legs": [
+     1082,
+     2000
+    ],
+    "paths": [
+     130,
+     500
+    ],
+    "routes": [
+     0,
+     0
+    ],
+    "general": 0,
+    "exact": 2500,
+    "feasible_general": 0
+   }
+  }
+ },
+ "per_run": {
+  "m9_ppo_s0": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      14,
+      23
+     ],
+     "5-7": [
+      29,
+      43
+     ],
+     "7-": [
+      16,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      16,
+      25
+     ],
+     "20-40": [
+      21,
+      25
+     ],
+     "10-20": [
+      14,
+      25
+     ],
+     "5-10": [
+      8,
+      25
+     ]
+    },
+    "early_fail_15s": 10,
+    "capsized_wind_min": 6.91,
+    "capsized": 8
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      58,
+      96
+     ],
+     "5-7": [
+      49,
+      69
+     ],
+     "7-": [
+      26,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      43,
+      65
+     ],
+     "20-40": [
+      41,
+      65
+     ],
+     "10-20": [
+      35,
+      63
+     ],
+     "5-10": [
+      14,
+      62
+     ]
+    },
+    "early_fail_15s": 40,
+    "capsized_wind_min": 7.08,
+    "capsized": 20
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      16,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      8,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      9,
+      25
+     ],
+     "20-40": [
+      5,
+      25
+     ],
+     "10-20": [
+      7,
+      26
+     ],
+     "5-10": [
+      3,
+      24
+     ]
+    },
+    "early_fail_15s": 32,
+    "capsized_wind_min": 10.0,
+    "capsized": 15
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      73,
+      77
+     ],
+     "5-7": [
+      47,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      20,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 20,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      67,
+      77
+     ],
+     "5-7": [
+      55,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      99,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      23,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 8,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      41,
+      77
+     ],
+     "5-7": [
+      49,
+      84
+     ],
+     "7-": [
+      27,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      42,
+      63
+     ],
+     "20-40": [
+      33,
+      63
+     ],
+     "10-20": [
+      29,
+      62
+     ],
+     "5-10": [
+      13,
+      62
+     ]
+    },
+    "early_fail_15s": 55,
+    "capsized_wind_min": 6.23,
+    "capsized": 24
+   }
+  },
+  "m9_ppo_s1": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      11,
+      23
+     ],
+     "5-7": [
+      34,
+      43
+     ],
+     "7-": [
+      19,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      18,
+      25
+     ],
+     "20-40": [
+      21,
+      25
+     ],
+     "10-20": [
+      15,
+      25
+     ],
+     "5-10": [
+      10,
+      25
+     ]
+    },
+    "early_fail_15s": 12,
+    "capsized_wind_min": 7.33,
+    "capsized": 5
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      60,
+      96
+     ],
+     "5-7": [
+      50,
+      69
+     ],
+     "7-": [
+      44,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      45,
+      65
+     ],
+     "20-40": [
+      46,
+      65
+     ],
+     "10-20": [
+      45,
+      63
+     ],
+     "5-10": [
+      18,
+      62
+     ]
+    },
+    "early_fail_15s": 34,
+    "capsized_wind_min": 6.54,
+    "capsized": 13
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      14,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      13,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      10,
+      25
+     ],
+     "20-40": [
+      8,
+      25
+     ],
+     "10-20": [
+      6,
+      26
+     ],
+     "5-10": [
+      3,
+      24
+     ]
+    },
+    "early_fail_15s": 21,
+    "capsized_wind_min": 10.0,
+    "capsized": 15
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      76,
+      77
+     ],
+     "5-7": [
+      62,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      38,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      43,
+      77
+     ],
+     "5-7": [
+      66,
+      84
+     ],
+     "7-": [
+      47,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      52,
+      63
+     ],
+     "20-40": [
+      42,
+      63
+     ],
+     "10-20": [
+      39,
+      62
+     ],
+     "5-10": [
+      23,
+      62
+     ]
+    },
+    "early_fail_15s": 38,
+    "capsized_wind_min": 7.16,
+    "capsized": 6
+   }
+  },
+  "m9_ppo_s2": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      12,
+      23
+     ],
+     "5-7": [
+      27,
+      43
+     ],
+     "7-": [
+      16,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      17,
+      25
+     ],
+     "20-40": [
+      22,
+      25
+     ],
+     "10-20": [
+      10,
+      25
+     ],
+     "5-10": [
+      6,
+      25
+     ]
+    },
+    "early_fail_15s": 17,
+    "capsized_wind_min": 7.73,
+    "capsized": 4
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      58,
+      96
+     ],
+     "5-7": [
+      55,
+      69
+     ],
+     "7-": [
+      42,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      48,
+      65
+     ],
+     "20-40": [
+      45,
+      65
+     ],
+     "10-20": [
+      40,
+      63
+     ],
+     "5-10": [
+      22,
+      62
+     ]
+    },
+    "early_fail_15s": 41,
+    "capsized_wind_min": 7.08,
+    "capsized": 16
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      17,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      4,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      4,
+      25
+     ],
+     "10-20": [
+      4,
+      26
+     ],
+     "5-10": [
+      5,
+      24
+     ]
+    },
+    "early_fail_15s": 25,
+    "capsized_wind_min": 10.0,
+    "capsized": 18
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      76,
+      77
+     ],
+     "5-7": [
+      62,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      38,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      48,
+      77
+     ],
+     "5-7": [
+      62,
+      84
+     ],
+     "7-": [
+      38,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      49,
+      63
+     ],
+     "20-40": [
+      41,
+      63
+     ],
+     "10-20": [
+      37,
+      62
+     ],
+     "5-10": [
+      21,
+      62
+     ]
+    },
+    "early_fail_15s": 39,
+    "capsized_wind_min": 7.15,
+    "capsized": 15
+   }
+  },
+  "m9_ppo_s3": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      14,
+      23
+     ],
+     "5-7": [
+      27,
+      43
+     ],
+     "7-": [
+      15,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      20,
+      25
+     ],
+     "20-40": [
+      18,
+      25
+     ],
+     "10-20": [
+      10,
+      25
+     ],
+     "5-10": [
+      8,
+      25
+     ]
+    },
+    "early_fail_15s": 12,
+    "capsized_wind_min": 8.12,
+    "capsized": 5
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      57,
+      96
+     ],
+     "5-7": [
+      52,
+      69
+     ],
+     "7-": [
+      41,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      49,
+      65
+     ],
+     "20-40": [
+      45,
+      65
+     ],
+     "10-20": [
+      39,
+      63
+     ],
+     "5-10": [
+      17,
+      62
+     ]
+    },
+    "early_fail_15s": 32,
+    "capsized_wind_min": 7.96,
+    "capsized": 8
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      15,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      5,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      4,
+      25
+     ],
+     "10-20": [
+      4,
+      26
+     ],
+     "5-10": [
+      4,
+      24
+     ]
+    },
+    "early_fail_15s": 23,
+    "capsized_wind_min": 10.0,
+    "capsized": 18
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      74,
+      77
+     ],
+     "5-7": [
+      61,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      35,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 1,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      41,
+      77
+     ],
+     "5-7": [
+      65,
+      84
+     ],
+     "7-": [
+      43,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      50,
+      63
+     ],
+     "20-40": [
+      39,
+      63
+     ],
+     "10-20": [
+      39,
+      62
+     ],
+     "5-10": [
+      21,
+      62
+     ]
+    },
+    "early_fail_15s": 36,
+    "capsized_wind_min": 7.29,
+    "capsized": 6
+   }
+  },
+  "m9_ppo_s4": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      12,
+      23
+     ],
+     "5-7": [
+      29,
+      43
+     ],
+     "7-": [
+      11,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      16,
+      25
+     ],
+     "20-40": [
+      18,
+      25
+     ],
+     "10-20": [
+      10,
+      25
+     ],
+     "5-10": [
+      8,
+      25
+     ]
+    },
+    "early_fail_15s": 11,
+    "capsized_wind_min": 7.33,
+    "capsized": 6
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      60,
+      96
+     ],
+     "5-7": [
+      50,
+      69
+     ],
+     "7-": [
+      29,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      43,
+      65
+     ],
+     "20-40": [
+      40,
+      65
+     ],
+     "10-20": [
+      37,
+      63
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 43,
+    "capsized_wind_min": 6.62,
+    "capsized": 22
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      11,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      7,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      6,
+      25
+     ],
+     "20-40": [
+      5,
+      25
+     ],
+     "10-20": [
+      4,
+      26
+     ],
+     "5-10": [
+      3,
+      24
+     ]
+    },
+    "early_fail_15s": 28,
+    "capsized_wind_min": 10.0,
+    "capsized": 18
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      74,
+      77
+     ],
+     "5-7": [
+      61,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      99,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      36,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      41,
+      77
+     ],
+     "5-7": [
+      61,
+      84
+     ],
+     "7-": [
+      26,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      41,
+      63
+     ],
+     "20-40": [
+      35,
+      63
+     ],
+     "10-20": [
+      33,
+      62
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 41,
+    "capsized_wind_min": 6.83,
+    "capsized": 18
+   }
+  },
+  "m9_ppo_s5": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      12,
+      23
+     ],
+     "5-7": [
+      30,
+      43
+     ],
+     "7-": [
+      20,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      19,
+      25
+     ],
+     "20-40": [
+      19,
+      25
+     ],
+     "10-20": [
+      13,
+      25
+     ],
+     "5-10": [
+      11,
+      25
+     ]
+    },
+    "early_fail_15s": 14,
+    "capsized_wind_min": 7.73,
+    "capsized": 4
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      53,
+      96
+     ],
+     "5-7": [
+      56,
+      69
+     ],
+     "7-": [
+      43,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      48,
+      65
+     ],
+     "20-40": [
+      44,
+      65
+     ],
+     "10-20": [
+      40,
+      63
+     ],
+     "5-10": [
+      20,
+      62
+     ]
+    },
+    "early_fail_15s": 39,
+    "capsized_wind_min": 7.08,
+    "capsized": 16
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      12,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      8,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      5,
+      25
+     ],
+     "10-20": [
+      5,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 31,
+    "capsized_wind_min": 10.0,
+    "capsized": 16
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      72,
+      77
+     ],
+     "5-7": [
+      62,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      99,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      35,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      43,
+      77
+     ],
+     "5-7": [
+      67,
+      84
+     ],
+     "7-": [
+      40,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      48,
+      63
+     ],
+     "20-40": [
+      41,
+      63
+     ],
+     "10-20": [
+      38,
+      62
+     ],
+     "5-10": [
+      23,
+      62
+     ]
+    },
+    "early_fail_15s": 46,
+    "capsized_wind_min": 7.15,
+    "capsized": 12
+   }
+  },
+  "m9_ppo_s6": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      12,
+      23
+     ],
+     "5-7": [
+      25,
+      43
+     ],
+     "7-": [
+      21,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      18,
+      25
+     ],
+     "20-40": [
+      17,
+      25
+     ],
+     "10-20": [
+      14,
+      25
+     ],
+     "5-10": [
+      9,
+      25
+     ]
+    },
+    "early_fail_15s": 13,
+    "capsized_wind_min": 6.25,
+    "capsized": 5
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      57,
+      96
+     ],
+     "5-7": [
+      50,
+      69
+     ],
+     "7-": [
+      40,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      43,
+      65
+     ],
+     "20-40": [
+      40,
+      65
+     ],
+     "10-20": [
+      44,
+      63
+     ],
+     "5-10": [
+      20,
+      62
+     ]
+    },
+    "early_fail_15s": 33,
+    "capsized_wind_min": 6.54,
+    "capsized": 13
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      16,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      9,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      10,
+      25
+     ],
+     "20-40": [
+      6,
+      25
+     ],
+     "10-20": [
+      7,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 22,
+    "capsized_wind_min": 10.0,
+    "capsized": 16
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      76,
+      77
+     ],
+     "5-7": [
+      62,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      38,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      43,
+      77
+     ],
+     "5-7": [
+      60,
+      84
+     ],
+     "7-": [
+      46,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      48,
+      63
+     ],
+     "20-40": [
+      40,
+      63
+     ],
+     "10-20": [
+      38,
+      62
+     ],
+     "5-10": [
+      23,
+      62
+     ]
+    },
+    "early_fail_15s": 37,
+    "capsized_wind_min": 7.24,
+    "capsized": 9
+   }
+  },
+  "m9_ppo_s7": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      11,
+      23
+     ],
+     "5-7": [
+      33,
+      43
+     ],
+     "7-": [
+      15,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      17,
+      25
+     ],
+     "20-40": [
+      21,
+      25
+     ],
+     "10-20": [
+      13,
+      25
+     ],
+     "5-10": [
+      8,
+      25
+     ]
+    },
+    "early_fail_15s": 15,
+    "capsized_wind_min": 7.18,
+    "capsized": 7
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      55,
+      96
+     ],
+     "5-7": [
+      49,
+      69
+     ],
+     "7-": [
+      41,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      47,
+      65
+     ],
+     "20-40": [
+      42,
+      65
+     ],
+     "10-20": [
+      40,
+      63
+     ],
+     "5-10": [
+      16,
+      62
+     ]
+    },
+    "early_fail_15s": 36,
+    "capsized_wind_min": 6.94,
+    "capsized": 13
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      14,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      7,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      10,
+      25
+     ],
+     "20-40": [
+      4,
+      25
+     ],
+     "10-20": [
+      4,
+      26
+     ],
+     "5-10": [
+      3,
+      24
+     ]
+    },
+    "early_fail_15s": 31,
+    "capsized_wind_min": 10.0,
+    "capsized": 22
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      42,
+      77
+     ],
+     "5-7": [
+      58,
+      84
+     ],
+     "7-": [
+      42,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      50,
+      63
+     ],
+     "20-40": [
+      35,
+      63
+     ],
+     "10-20": [
+      37,
+      62
+     ],
+     "5-10": [
+      20,
+      62
+     ]
+    },
+    "early_fail_15s": 42,
+    "capsized_wind_min": 7.83,
+    "capsized": 7
+   }
+  },
+  "m9_ppo_s8": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      12,
+      23
+     ],
+     "5-7": [
+      28,
+      43
+     ],
+     "7-": [
+      18,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      17,
+      25
+     ],
+     "20-40": [
+      19,
+      25
+     ],
+     "10-20": [
+      13,
+      25
+     ],
+     "5-10": [
+      9,
+      25
+     ]
+    },
+    "early_fail_15s": 14,
+    "capsized_wind_min": 7.18,
+    "capsized": 4
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      56,
+      96
+     ],
+     "5-7": [
+      50,
+      69
+     ],
+     "7-": [
+      38,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      49,
+      65
+     ],
+     "20-40": [
+      37,
+      65
+     ],
+     "10-20": [
+      39,
+      63
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 33,
+    "capsized_wind_min": 7.44,
+    "capsized": 7
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      16,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      9,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      6,
+      25
+     ],
+     "10-20": [
+      7,
+      26
+     ],
+     "5-10": [
+      4,
+      24
+     ]
+    },
+    "early_fail_15s": 27,
+    "capsized_wind_min": 10.0,
+    "capsized": 19
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      76,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      39,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      38,
+      77
+     ],
+     "5-7": [
+      60,
+      84
+     ],
+     "7-": [
+      49,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      48,
+      63
+     ],
+     "20-40": [
+      42,
+      63
+     ],
+     "10-20": [
+      35,
+      62
+     ],
+     "5-10": [
+      22,
+      62
+     ]
+    },
+    "early_fail_15s": 35,
+    "capsized_wind_min": 7.15,
+    "capsized": 5
+   }
+  },
+  "m9_ppo_s9": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      11,
+      23
+     ],
+     "5-7": [
+      21,
+      43
+     ],
+     "7-": [
+      11,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      12,
+      25
+     ],
+     "20-40": [
+      13,
+      25
+     ],
+     "10-20": [
+      9,
+      25
+     ],
+     "5-10": [
+      9,
+      25
+     ]
+    },
+    "early_fail_15s": 9,
+    "capsized_wind_min": 6.17,
+    "capsized": 6
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      43,
+      96
+     ],
+     "5-7": [
+      38,
+      69
+     ],
+     "7-": [
+      21,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      28,
+      65
+     ],
+     "20-40": [
+      24,
+      65
+     ],
+     "10-20": [
+      32,
+      63
+     ],
+     "5-10": [
+      18,
+      62
+     ]
+    },
+    "early_fail_15s": 30,
+    "capsized_wind_min": 6.94,
+    "capsized": 26
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      6,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      7,
+      25
+     ],
+     "20-40": [
+      6,
+      25
+     ],
+     "10-20": [
+      4,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 22,
+    "capsized_wind_min": 10.0,
+    "capsized": 19
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      30,
+      77
+     ],
+     "5-7": [
+      27,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      57,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      33,
+      77
+     ],
+     "5-7": [
+      27,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      60,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      36,
+      77
+     ],
+     "5-7": [
+      41,
+      84
+     ],
+     "7-": [
+      20,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      32,
+      63
+     ],
+     "20-40": [
+      23,
+      63
+     ],
+     "10-20": [
+      23,
+      62
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 31,
+    "capsized_wind_min": 7.43,
+    "capsized": 13
+   }
+  },
+  "z_m8ppo_zeroshot_s0": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      23
+     ],
+     "5-7": [
+      29,
+      43
+     ],
+     "7-": [
+      14,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      16,
+      25
+     ],
+     "20-40": [
+      18,
+      25
+     ],
+     "10-20": [
+      13,
+      25
+     ],
+     "5-10": [
+      9,
+      25
+     ]
+    },
+    "early_fail_15s": 12,
+    "capsized_wind_min": 6.91,
+    "capsized": 6
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      51,
+      96
+     ],
+     "5-7": [
+      51,
+      69
+     ],
+     "7-": [
+      36,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      45,
+      65
+     ],
+     "20-40": [
+      42,
+      65
+     ],
+     "10-20": [
+      38,
+      63
+     ],
+     "5-10": [
+      13,
+      62
+     ]
+    },
+    "early_fail_15s": 38,
+    "capsized_wind_min": 7.17,
+    "capsized": 19
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      16,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      9,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      9,
+      25
+     ],
+     "20-40": [
+      6,
+      25
+     ],
+     "10-20": [
+      6,
+      26
+     ],
+     "5-10": [
+      4,
+      24
+     ]
+    },
+    "early_fail_15s": 29,
+    "capsized_wind_min": 10.0,
+    "capsized": 16
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      76,
+      77
+     ],
+     "5-7": [
+      61,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      37,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 1,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      43,
+      77
+     ],
+     "5-7": [
+      59,
+      84
+     ],
+     "7-": [
+      35,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      47,
+      63
+     ],
+     "20-40": [
+      38,
+      63
+     ],
+     "10-20": [
+      35,
+      62
+     ],
+     "5-10": [
+      17,
+      62
+     ]
+    },
+    "early_fail_15s": 50,
+    "capsized_wind_min": 6.23,
+    "capsized": 21
+   }
+  },
+  "z_m8ppo_zeroshot_s1": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      9,
+      23
+     ],
+     "5-7": [
+      33,
+      43
+     ],
+     "7-": [
+      19,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      20,
+      25
+     ],
+     "20-40": [
+      18,
+      25
+     ],
+     "10-20": [
+      15,
+      25
+     ],
+     "5-10": [
+      8,
+      25
+     ]
+    },
+    "early_fail_15s": 14,
+    "capsized_wind_min": 8.12,
+    "capsized": 3
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      48,
+      96
+     ],
+     "5-7": [
+      46,
+      69
+     ],
+     "7-": [
+      39,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      38,
+      65
+     ],
+     "20-40": [
+      41,
+      65
+     ],
+     "10-20": [
+      39,
+      63
+     ],
+     "5-10": [
+      15,
+      62
+     ]
+    },
+    "early_fail_15s": 36,
+    "capsized_wind_min": 6.54,
+    "capsized": 9
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      12,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      12,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      9,
+      25
+     ],
+     "20-40": [
+      6,
+      25
+     ],
+     "10-20": [
+      6,
+      26
+     ],
+     "5-10": [
+      3,
+      24
+     ]
+    },
+    "early_fail_15s": 23,
+    "capsized_wind_min": 10.0,
+    "capsized": 15
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      72,
+      77
+     ],
+     "5-7": [
+      61,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      97,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      36,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      40,
+      77
+     ],
+     "5-7": [
+      60,
+      84
+     ],
+     "7-": [
+      47,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      48,
+      63
+     ],
+     "20-40": [
+      46,
+      63
+     ],
+     "10-20": [
+      34,
+      62
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 44,
+    "capsized_wind_min": 7.35,
+    "capsized": 4
+   }
+  },
+  "z_m8ppo_zeroshot_s2": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      23
+     ],
+     "5-7": [
+      27,
+      43
+     ],
+     "7-": [
+      16,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      17,
+      25
+     ],
+     "20-40": [
+      21,
+      25
+     ],
+     "10-20": [
+      11,
+      25
+     ],
+     "5-10": [
+      7,
+      25
+     ]
+    },
+    "early_fail_15s": 16,
+    "capsized_wind_min": 7.73,
+    "capsized": 5
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      61,
+      96
+     ],
+     "5-7": [
+      49,
+      69
+     ],
+     "7-": [
+      36,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      46,
+      65
+     ],
+     "20-40": [
+      43,
+      65
+     ],
+     "10-20": [
+      35,
+      63
+     ],
+     "5-10": [
+      22,
+      62
+     ]
+    },
+    "early_fail_15s": 37,
+    "capsized_wind_min": 7.08,
+    "capsized": 17
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      17,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      5,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      9,
+      25
+     ],
+     "20-40": [
+      4,
+      25
+     ],
+     "10-20": [
+      4,
+      26
+     ],
+     "5-10": [
+      5,
+      24
+     ]
+    },
+    "early_fail_15s": 23,
+    "capsized_wind_min": 10.0,
+    "capsized": 14
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      76,
+      77
+     ],
+     "5-7": [
+      61,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      37,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      44,
+      77
+     ],
+     "5-7": [
+      58,
+      84
+     ],
+     "7-": [
+      41,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      46,
+      63
+     ],
+     "20-40": [
+      42,
+      63
+     ],
+     "10-20": [
+      36,
+      62
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 44,
+    "capsized_wind_min": 7.51,
+    "capsized": 13
+   }
+  },
+  "z_m8ppo_zeroshot_s3": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      14,
+      23
+     ],
+     "5-7": [
+      33,
+      43
+     ],
+     "7-": [
+      14,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      20,
+      25
+     ],
+     "20-40": [
+      19,
+      25
+     ],
+     "10-20": [
+      12,
+      25
+     ],
+     "5-10": [
+      10,
+      25
+     ]
+    },
+    "early_fail_15s": 11,
+    "capsized_wind_min": 8.12,
+    "capsized": 3
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      57,
+      96
+     ],
+     "5-7": [
+      47,
+      69
+     ],
+     "7-": [
+      38,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      48,
+      65
+     ],
+     "20-40": [
+      42,
+      65
+     ],
+     "10-20": [
+      37,
+      63
+     ],
+     "5-10": [
+      15,
+      62
+     ]
+    },
+    "early_fail_15s": 35,
+    "capsized_wind_min": 7.96,
+    "capsized": 6
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      6,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      4,
+      25
+     ],
+     "10-20": [
+      4,
+      26
+     ],
+     "5-10": [
+      3,
+      24
+     ]
+    },
+    "early_fail_15s": 24,
+    "capsized_wind_min": 10.0,
+    "capsized": 17
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      73,
+      77
+     ],
+     "5-7": [
+      58,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      99,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      32,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 1,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      42,
+      77
+     ],
+     "5-7": [
+      64,
+      84
+     ],
+     "7-": [
+      40,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      50,
+      63
+     ],
+     "20-40": [
+      38,
+      63
+     ],
+     "10-20": [
+      36,
+      62
+     ],
+     "5-10": [
+      22,
+      62
+     ]
+    },
+    "early_fail_15s": 38,
+    "capsized_wind_min": 7.29,
+    "capsized": 7
+   }
+  },
+  "z_m8ppo_zeroshot_s4": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      23
+     ],
+     "5-7": [
+      31,
+      43
+     ],
+     "7-": [
+      10,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      16,
+      25
+     ],
+     "20-40": [
+      18,
+      25
+     ],
+     "10-20": [
+      10,
+      25
+     ],
+     "5-10": [
+      10,
+      25
+     ]
+    },
+    "early_fail_15s": 15,
+    "capsized_wind_min": 7.73,
+    "capsized": 5
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      64,
+      96
+     ],
+     "5-7": [
+      48,
+      69
+     ],
+     "7-": [
+      24,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      43,
+      65
+     ],
+     "20-40": [
+      36,
+      65
+     ],
+     "10-20": [
+      40,
+      63
+     ],
+     "5-10": [
+      17,
+      62
+     ]
+    },
+    "early_fail_15s": 39,
+    "capsized_wind_min": 7.08,
+    "capsized": 23
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      14,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      7,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      5,
+      25
+     ],
+     "10-20": [
+      3,
+      26
+     ],
+     "5-10": [
+      5,
+      24
+     ]
+    },
+    "early_fail_15s": 28,
+    "capsized_wind_min": 10.0,
+    "capsized": 14
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      76,
+      77
+     ],
+     "5-7": [
+      59,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      99,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      36,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 1,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      40,
+      77
+     ],
+     "5-7": [
+      58,
+      84
+     ],
+     "7-": [
+      24,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      43,
+      63
+     ],
+     "20-40": [
+      35,
+      63
+     ],
+     "10-20": [
+      29,
+      62
+     ],
+     "5-10": [
+      15,
+      62
+     ]
+    },
+    "early_fail_15s": 48,
+    "capsized_wind_min": 6.87,
+    "capsized": 14
+   }
+  },
+  "z_m8ppo_zeroshot_s5": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      12,
+      23
+     ],
+     "5-7": [
+      30,
+      43
+     ],
+     "7-": [
+      18,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      18,
+      25
+     ],
+     "20-40": [
+      16,
+      25
+     ],
+     "10-20": [
+      15,
+      25
+     ],
+     "5-10": [
+      11,
+      25
+     ]
+    },
+    "early_fail_15s": 12,
+    "capsized_wind_min": 7.73,
+    "capsized": 4
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      56,
+      96
+     ],
+     "5-7": [
+      53,
+      69
+     ],
+     "7-": [
+      36,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      46,
+      65
+     ],
+     "20-40": [
+      40,
+      65
+     ],
+     "10-20": [
+      40,
+      63
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 41,
+    "capsized_wind_min": 7.08,
+    "capsized": 18
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      10,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      8,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      6,
+      25
+     ],
+     "20-40": [
+      6,
+      25
+     ],
+     "10-20": [
+      4,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 31,
+    "capsized_wind_min": 10.0,
+    "capsized": 17
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      72,
+      77
+     ],
+     "5-7": [
+      62,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      98,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      36,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      42,
+      77
+     ],
+     "5-7": [
+      63,
+      84
+     ],
+     "7-": [
+      40,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      48,
+      63
+     ],
+     "20-40": [
+      42,
+      63
+     ],
+     "10-20": [
+      33,
+      62
+     ],
+     "5-10": [
+      22,
+      62
+     ]
+    },
+    "early_fail_15s": 47,
+    "capsized_wind_min": 7.35,
+    "capsized": 13
+   }
+  },
+  "z_m8ppo_zeroshot_s6": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      23
+     ],
+     "5-7": [
+      30,
+      43
+     ],
+     "7-": [
+      21,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      20,
+      25
+     ],
+     "20-40": [
+      20,
+      25
+     ],
+     "10-20": [
+      14,
+      25
+     ],
+     "5-10": [
+      10,
+      25
+     ]
+    },
+    "early_fail_15s": 12,
+    "capsized_wind_min": 6.25,
+    "capsized": 4
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      59,
+      96
+     ],
+     "5-7": [
+      47,
+      69
+     ],
+     "7-": [
+      39,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      44,
+      65
+     ],
+     "20-40": [
+      39,
+      65
+     ],
+     "10-20": [
+      41,
+      63
+     ],
+     "5-10": [
+      21,
+      62
+     ]
+    },
+    "early_fail_15s": 32,
+    "capsized_wind_min": 6.4,
+    "capsized": 16
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      16,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      8,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      10,
+      25
+     ],
+     "20-40": [
+      7,
+      25
+     ],
+     "10-20": [
+      5,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 24,
+    "capsized_wind_min": 10.0,
+    "capsized": 19
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      60,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      37,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 1,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      44,
+      77
+     ],
+     "5-7": [
+      61,
+      84
+     ],
+     "7-": [
+      43,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      44,
+      63
+     ],
+     "20-40": [
+      41,
+      63
+     ],
+     "10-20": [
+      39,
+      62
+     ],
+     "5-10": [
+      24,
+      62
+     ]
+    },
+    "early_fail_15s": 37,
+    "capsized_wind_min": 7.24,
+    "capsized": 7
+   }
+  },
+  "z_m8ppo_zeroshot_s7": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      23
+     ],
+     "5-7": [
+      31,
+      43
+     ],
+     "7-": [
+      17,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      18,
+      25
+     ],
+     "20-40": [
+      21,
+      25
+     ],
+     "10-20": [
+      14,
+      25
+     ],
+     "5-10": [
+      8,
+      25
+     ]
+    },
+    "early_fail_15s": 15,
+    "capsized_wind_min": 8.12,
+    "capsized": 5
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      55,
+      96
+     ],
+     "5-7": [
+      47,
+      69
+     ],
+     "7-": [
+      40,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      46,
+      65
+     ],
+     "20-40": [
+      40,
+      65
+     ],
+     "10-20": [
+      38,
+      63
+     ],
+     "5-10": [
+      18,
+      62
+     ]
+    },
+    "early_fail_15s": 40,
+    "capsized_wind_min": 7.44,
+    "capsized": 10
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      14,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      7,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      9,
+      25
+     ],
+     "20-40": [
+      5,
+      25
+     ],
+     "10-20": [
+      5,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 30,
+    "capsized_wind_min": 10.0,
+    "capsized": 21
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      61,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      38,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 1,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      39,
+      77
+     ],
+     "5-7": [
+      55,
+      84
+     ],
+     "7-": [
+      47,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      50,
+      63
+     ],
+     "20-40": [
+      37,
+      63
+     ],
+     "10-20": [
+      35,
+      62
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 44,
+    "capsized_wind_min": 7.83,
+    "capsized": 4
+   }
+  },
+  "z_m8ppo_zeroshot_s8": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      23
+     ],
+     "5-7": [
+      31,
+      43
+     ],
+     "7-": [
+      21,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      20,
+      25
+     ],
+     "20-40": [
+      20,
+      25
+     ],
+     "10-20": [
+      16,
+      25
+     ],
+     "5-10": [
+      9,
+      25
+     ]
+    },
+    "early_fail_15s": 14,
+    "capsized_wind_min": 7.18,
+    "capsized": 4
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      58,
+      96
+     ],
+     "5-7": [
+      50,
+      69
+     ],
+     "7-": [
+      38,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      51,
+      65
+     ],
+     "20-40": [
+      35,
+      65
+     ],
+     "10-20": [
+      40,
+      63
+     ],
+     "5-10": [
+      20,
+      62
+     ]
+    },
+    "early_fail_15s": 36,
+    "capsized_wind_min": 7.44,
+    "capsized": 9
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      16,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      9,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      7,
+      25
+     ],
+     "10-20": [
+      6,
+      26
+     ],
+     "5-10": [
+      4,
+      24
+     ]
+    },
+    "early_fail_15s": 24,
+    "capsized_wind_min": 10.0,
+    "capsized": 17
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      76,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      39,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      36,
+      77
+     ],
+     "5-7": [
+      61,
+      84
+     ],
+     "7-": [
+      46,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      50,
+      63
+     ],
+     "20-40": [
+      38,
+      63
+     ],
+     "10-20": [
+      35,
+      62
+     ],
+     "5-10": [
+      20,
+      62
+     ]
+    },
+    "early_fail_15s": 38,
+    "capsized_wind_min": 7.15,
+    "capsized": 5
+   }
+  },
+  "z_m8ppo_zeroshot_s9": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      11,
+      23
+     ],
+     "5-7": [
+      21,
+      43
+     ],
+     "7-": [
+      11,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      12,
+      25
+     ],
+     "20-40": [
+      13,
+      25
+     ],
+     "10-20": [
+      9,
+      25
+     ],
+     "5-10": [
+      9,
+      25
+     ]
+    },
+    "early_fail_15s": 9,
+    "capsized_wind_min": 6.17,
+    "capsized": 6
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      43,
+      96
+     ],
+     "5-7": [
+      38,
+      69
+     ],
+     "7-": [
+      21,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      28,
+      65
+     ],
+     "20-40": [
+      24,
+      65
+     ],
+     "10-20": [
+      32,
+      63
+     ],
+     "5-10": [
+      18,
+      62
+     ]
+    },
+    "early_fail_15s": 30,
+    "capsized_wind_min": 6.94,
+    "capsized": 26
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      6,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      7,
+      25
+     ],
+     "20-40": [
+      6,
+      25
+     ],
+     "10-20": [
+      4,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 22,
+    "capsized_wind_min": 10.0,
+    "capsized": 19
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      30,
+      77
+     ],
+     "5-7": [
+      27,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      57,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      33,
+      77
+     ],
+     "5-7": [
+      27,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      60,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      36,
+      77
+     ],
+     "5-7": [
+      41,
+      84
+     ],
+     "7-": [
+      20,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      32,
+      63
+     ],
+     "20-40": [
+      23,
+      63
+     ],
+     "10-20": [
+      23,
+      62
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 31,
+    "capsized_wind_min": 7.43,
+    "capsized": 13
+   }
+  },
+  "z_m8sac_zeroshot_s0": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      15,
+      23
+     ],
+     "5-7": [
+      26,
+      43
+     ],
+     "7-": [
+      15,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      19,
+      25
+     ],
+     "20-40": [
+      17,
+      25
+     ],
+     "10-20": [
+      11,
+      25
+     ],
+     "5-10": [
+      9,
+      25
+     ]
+    },
+    "early_fail_15s": 13,
+    "capsized_wind_min": 7.03,
+    "capsized": 7
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      65,
+      96
+     ],
+     "5-7": [
+      52,
+      69
+     ],
+     "7-": [
+      34,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      43,
+      65
+     ],
+     "20-40": [
+      45,
+      65
+     ],
+     "10-20": [
+      42,
+      63
+     ],
+     "5-10": [
+      21,
+      62
+     ]
+    },
+    "early_fail_15s": 40,
+    "capsized_wind_min": 6.94,
+    "capsized": 34
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      18,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      4,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      7,
+      25
+     ],
+     "10-20": [
+      5,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 33,
+    "capsized_wind_min": 10.0,
+    "capsized": 33
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      72,
+      77
+     ],
+     "5-7": [
+      61,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      33,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 2,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      41,
+      77
+     ],
+     "5-7": [
+      59,
+      84
+     ],
+     "7-": [
+      32,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      44,
+      63
+     ],
+     "20-40": [
+      36,
+      63
+     ],
+     "10-20": [
+      29,
+      62
+     ],
+     "5-10": [
+      23,
+      62
+     ]
+    },
+    "early_fail_15s": 43,
+    "capsized_wind_min": 6.8,
+    "capsized": 27
+   }
+  },
+  "z_m8sac_zeroshot_s1": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      14,
+      23
+     ],
+     "5-7": [
+      28,
+      43
+     ],
+     "7-": [
+      14,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      17,
+      25
+     ],
+     "20-40": [
+      20,
+      25
+     ],
+     "10-20": [
+      10,
+      25
+     ],
+     "5-10": [
+      9,
+      25
+     ]
+    },
+    "early_fail_15s": 16,
+    "capsized_wind_min": 7.73,
+    "capsized": 10
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      63,
+      96
+     ],
+     "5-7": [
+      49,
+      69
+     ],
+     "7-": [
+      24,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      37,
+      65
+     ],
+     "20-40": [
+      40,
+      65
+     ],
+     "10-20": [
+      42,
+      63
+     ],
+     "5-10": [
+      17,
+      62
+     ]
+    },
+    "early_fail_15s": 41,
+    "capsized_wind_min": 6.54,
+    "capsized": 32
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      15,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      1,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      4,
+      25
+     ],
+     "10-20": [
+      2,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 36,
+    "capsized_wind_min": 10.0,
+    "capsized": 30
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      76,
+      77
+     ],
+     "5-7": [
+      62,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      98,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      73,
+      77
+     ],
+     "5-7": [
+      61,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      98,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      36,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      41,
+      77
+     ],
+     "5-7": [
+      61,
+      84
+     ],
+     "7-": [
+      22,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      37,
+      63
+     ],
+     "20-40": [
+      32,
+      63
+     ],
+     "10-20": [
+      35,
+      62
+     ],
+     "5-10": [
+      20,
+      62
+     ]
+    },
+    "early_fail_15s": 48,
+    "capsized_wind_min": 6.54,
+    "capsized": 30
+   }
+  },
+  "z_m8sac_zeroshot_s2": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      23
+     ],
+     "5-7": [
+      27,
+      43
+     ],
+     "7-": [
+      11,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      16,
+      25
+     ],
+     "20-40": [
+      16,
+      25
+     ],
+     "10-20": [
+      12,
+      25
+     ],
+     "5-10": [
+      7,
+      25
+     ]
+    },
+    "early_fail_15s": 15,
+    "capsized_wind_min": 7.03,
+    "capsized": 13
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      57,
+      96
+     ],
+     "5-7": [
+      52,
+      69
+     ],
+     "7-": [
+      28,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      47,
+      65
+     ],
+     "20-40": [
+      34,
+      65
+     ],
+     "10-20": [
+      39,
+      63
+     ],
+     "5-10": [
+      17,
+      62
+     ]
+    },
+    "early_fail_15s": 46,
+    "capsized_wind_min": 6.54,
+    "capsized": 38
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      15,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      2,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      3,
+      25
+     ],
+     "10-20": [
+      3,
+      26
+     ],
+     "5-10": [
+      3,
+      24
+     ]
+    },
+    "early_fail_15s": 36,
+    "capsized_wind_min": 10.0,
+    "capsized": 26
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      73,
+      77
+     ],
+     "5-7": [
+      61,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      34,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      40,
+      77
+     ],
+     "5-7": [
+      59,
+      84
+     ],
+     "7-": [
+      32,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      42,
+      63
+     ],
+     "20-40": [
+      32,
+      63
+     ],
+     "10-20": [
+      33,
+      62
+     ],
+     "5-10": [
+      24,
+      62
+     ]
+    },
+    "early_fail_15s": 35,
+    "capsized_wind_min": 6.78,
+    "capsized": 31
+   }
+  },
+  "z_m8sac_zeroshot_s3": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      12,
+      23
+     ],
+     "5-7": [
+      22,
+      43
+     ],
+     "7-": [
+      6,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      15,
+      25
+     ],
+     "20-40": [
+      13,
+      25
+     ],
+     "10-20": [
+      6,
+      25
+     ],
+     "5-10": [
+      6,
+      25
+     ]
+    },
+    "early_fail_15s": 15,
+    "capsized_wind_min": 7.03,
+    "capsized": 17
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      47,
+      96
+     ],
+     "5-7": [
+      32,
+      69
+     ],
+     "7-": [
+      20,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      34,
+      65
+     ],
+     "20-40": [
+      26,
+      65
+     ],
+     "10-20": [
+      26,
+      63
+     ],
+     "5-10": [
+      13,
+      62
+     ]
+    },
+    "early_fail_15s": 49,
+    "capsized_wind_min": 5.94,
+    "capsized": 53
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      5,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      5,
+      25
+     ],
+     "20-40": [
+      5,
+      25
+     ],
+     "10-20": [
+      6,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 35,
+    "capsized_wind_min": 10.0,
+    "capsized": 33
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      55,
+      77
+     ],
+     "5-7": [
+      45,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      54,
+      77
+     ],
+     "5-7": [
+      45,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      99,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      35,
+      77
+     ],
+     "5-7": [
+      51,
+      84
+     ],
+     "7-": [
+      22,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      37,
+      63
+     ],
+     "20-40": [
+      26,
+      63
+     ],
+     "10-20": [
+      25,
+      62
+     ],
+     "5-10": [
+      20,
+      62
+     ]
+    },
+    "early_fail_15s": 48,
+    "capsized_wind_min": 6.8,
+    "capsized": 36
+   }
+  },
+  "z_m8sac_zeroshot_s4": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      9,
+      23
+     ],
+     "5-7": [
+      19,
+      43
+     ],
+     "7-": [
+      10,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      12,
+      25
+     ],
+     "20-40": [
+      13,
+      25
+     ],
+     "10-20": [
+      7,
+      25
+     ],
+     "5-10": [
+      6,
+      25
+     ]
+    },
+    "early_fail_15s": 14,
+    "capsized_wind_min": 6.78,
+    "capsized": 13
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      45,
+      96
+     ],
+     "5-7": [
+      35,
+      69
+     ],
+     "7-": [
+      27,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      39,
+      65
+     ],
+     "20-40": [
+      26,
+      65
+     ],
+     "10-20": [
+      28,
+      63
+     ],
+     "5-10": [
+      14,
+      62
+     ]
+    },
+    "early_fail_15s": 39,
+    "capsized_wind_min": 6.54,
+    "capsized": 39
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      11,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      2,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      5,
+      25
+     ],
+     "20-40": [
+      4,
+      25
+     ],
+     "10-20": [
+      3,
+      26
+     ],
+     "5-10": [
+      1,
+      24
+     ]
+    },
+    "early_fail_15s": 33,
+    "capsized_wind_min": 10.0,
+    "capsized": 32
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      52,
+      77
+     ],
+     "5-7": [
+      44,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      96,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      54,
+      77
+     ],
+     "5-7": [
+      44,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      98,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      32,
+      77
+     ],
+     "5-7": [
+      46,
+      84
+     ],
+     "7-": [
+      25,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      39,
+      63
+     ],
+     "20-40": [
+      23,
+      63
+     ],
+     "10-20": [
+      22,
+      62
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 46,
+    "capsized_wind_min": 6.78,
+    "capsized": 35
+   }
+  },
+  "z_m8sac_zeroshot_s5": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      16,
+      23
+     ],
+     "5-7": [
+      23,
+      43
+     ],
+     "7-": [
+      18,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      20,
+      25
+     ],
+     "20-40": [
+      16,
+      25
+     ],
+     "10-20": [
+      11,
+      25
+     ],
+     "5-10": [
+      10,
+      25
+     ]
+    },
+    "early_fail_15s": 14,
+    "capsized_wind_min": 7.18,
+    "capsized": 9
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      57,
+      96
+     ],
+     "5-7": [
+      46,
+      69
+     ],
+     "7-": [
+      32,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      40,
+      65
+     ],
+     "20-40": [
+      41,
+      65
+     ],
+     "10-20": [
+      39,
+      63
+     ],
+     "5-10": [
+      15,
+      62
+     ]
+    },
+    "early_fail_15s": 42,
+    "capsized_wind_min": 6.9,
+    "capsized": 32
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      18,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      4,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      9,
+      25
+     ],
+     "20-40": [
+      5,
+      25
+     ],
+     "10-20": [
+      6,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 34,
+    "capsized_wind_min": 10.0,
+    "capsized": 31
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      73,
+      77
+     ],
+     "5-7": [
+      58,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      31,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      46,
+      77
+     ],
+     "5-7": [
+      55,
+      84
+     ],
+     "7-": [
+      29,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      42,
+      63
+     ],
+     "20-40": [
+      35,
+      63
+     ],
+     "10-20": [
+      33,
+      62
+     ],
+     "5-10": [
+      20,
+      62
+     ]
+    },
+    "early_fail_15s": 51,
+    "capsized_wind_min": 7.15,
+    "capsized": 30
+   }
+  },
+  "z_m8sac_zeroshot_s6": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      13,
+      23
+     ],
+     "5-7": [
+      24,
+      43
+     ],
+     "7-": [
+      13,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      16,
+      25
+     ],
+     "20-40": [
+      15,
+      25
+     ],
+     "10-20": [
+      10,
+      25
+     ],
+     "5-10": [
+      9,
+      25
+     ]
+    },
+    "early_fail_15s": 13,
+    "capsized_wind_min": 7.33,
+    "capsized": 12
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      50,
+      96
+     ],
+     "5-7": [
+      51,
+      69
+     ],
+     "7-": [
+      32,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      40,
+      65
+     ],
+     "20-40": [
+      39,
+      65
+     ],
+     "10-20": [
+      35,
+      63
+     ],
+     "5-10": [
+      19,
+      62
+     ]
+    },
+    "early_fail_15s": 34,
+    "capsized_wind_min": 6.67,
+    "capsized": 27
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      15,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      6,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      8,
+      25
+     ],
+     "20-40": [
+      5,
+      25
+     ],
+     "10-20": [
+      5,
+      26
+     ],
+     "5-10": [
+      3,
+      24
+     ]
+    },
+    "early_fail_15s": 28,
+    "capsized_wind_min": 10.0,
+    "capsized": 27
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      70,
+      77
+     ],
+     "5-7": [
+      61,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      98,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      33,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      65,
+      77
+     ],
+     "5-7": [
+      57,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      22,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 1,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      44,
+      77
+     ],
+     "5-7": [
+      59,
+      84
+     ],
+     "7-": [
+      29,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      42,
+      63
+     ],
+     "20-40": [
+      37,
+      63
+     ],
+     "10-20": [
+      29,
+      62
+     ],
+     "5-10": [
+      24,
+      62
+     ]
+    },
+    "early_fail_15s": 38,
+    "capsized_wind_min": 7.24,
+    "capsized": 22
+   }
+  },
+  "z_m8sac_zeroshot_s7": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      16,
+      23
+     ],
+     "5-7": [
+      30,
+      43
+     ],
+     "7-": [
+      13,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      18,
+      25
+     ],
+     "20-40": [
+      17,
+      25
+     ],
+     "10-20": [
+      13,
+      25
+     ],
+     "5-10": [
+      11,
+      25
+     ]
+    },
+    "early_fail_15s": 15,
+    "capsized_wind_min": 6.91,
+    "capsized": 15
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      59,
+      96
+     ],
+     "5-7": [
+      49,
+      69
+     ],
+     "7-": [
+      28,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      45,
+      65
+     ],
+     "20-40": [
+      38,
+      65
+     ],
+     "10-20": [
+      37,
+      63
+     ],
+     "5-10": [
+      16,
+      62
+     ]
+    },
+    "early_fail_15s": 46,
+    "capsized_wind_min": 6.54,
+    "capsized": 34
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      16,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      6,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      7,
+      25
+     ],
+     "20-40": [
+      5,
+      25
+     ],
+     "10-20": [
+      7,
+      26
+     ],
+     "5-10": [
+      3,
+      24
+     ]
+    },
+    "early_fail_15s": 32,
+    "capsized_wind_min": 10.0,
+    "capsized": 30
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      77,
+      77
+     ],
+     "5-7": [
+      63,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      40,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      69,
+      77
+     ],
+     "5-7": [
+      58,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      27,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 11,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      44,
+      77
+     ],
+     "5-7": [
+      57,
+      84
+     ],
+     "7-": [
+      29,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      42,
+      63
+     ],
+     "20-40": [
+      35,
+      63
+     ],
+     "10-20": [
+      33,
+      62
+     ],
+     "5-10": [
+      20,
+      62
+     ]
+    },
+    "early_fail_15s": 42,
+    "capsized_wind_min": 7.24,
+    "capsized": 26
+   }
+  },
+  "z_m8sac_zeroshot_s8": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      15,
+      23
+     ],
+     "5-7": [
+      27,
+      43
+     ],
+     "7-": [
+      15,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      17,
+      25
+     ],
+     "20-40": [
+      17,
+      25
+     ],
+     "10-20": [
+      15,
+      25
+     ],
+     "5-10": [
+      8,
+      25
+     ]
+    },
+    "early_fail_15s": 15,
+    "capsized_wind_min": 7.18,
+    "capsized": 10
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      52,
+      96
+     ],
+     "5-7": [
+      45,
+      69
+     ],
+     "7-": [
+      23,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      40,
+      65
+     ],
+     "20-40": [
+      32,
+      65
+     ],
+     "10-20": [
+      33,
+      63
+     ],
+     "5-10": [
+      15,
+      62
+     ]
+    },
+    "early_fail_15s": 49,
+    "capsized_wind_min": 6.94,
+    "capsized": 47
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      16,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      8,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      9,
+      25
+     ],
+     "20-40": [
+      7,
+      25
+     ],
+     "10-20": [
+      5,
+      26
+     ],
+     "5-10": [
+      3,
+      24
+     ]
+    },
+    "early_fail_15s": 35,
+    "capsized_wind_min": 10.0,
+    "capsized": 33
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      55,
+      77
+     ],
+     "5-7": [
+      45,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      55,
+      77
+     ],
+     "5-7": [
+      45,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      100,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      39,
+      77
+     ],
+     "5-7": [
+      55,
+      84
+     ],
+     "7-": [
+      28,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      39,
+      63
+     ],
+     "20-40": [
+      32,
+      63
+     ],
+     "10-20": [
+      31,
+      62
+     ],
+     "5-10": [
+      20,
+      62
+     ]
+    },
+    "early_fail_15s": 45,
+    "capsized_wind_min": 6.83,
+    "capsized": 31
+   }
+  },
+  "z_m8sac_zeroshot_s9": {
+   "validation": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      10,
+      23
+     ],
+     "5-7": [
+      21,
+      43
+     ],
+     "7-": [
+      11,
+      34
+     ]
+    },
+    "width": {
+     "open": [
+      13,
+      25
+     ],
+     "20-40": [
+      12,
+      25
+     ],
+     "10-20": [
+      10,
+      25
+     ],
+     "5-10": [
+      7,
+      25
+     ]
+    },
+    "early_fail_15s": 13,
+    "capsized_wind_min": 6.91,
+    "capsized": 14
+   },
+   "test": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      45,
+      96
+     ],
+     "5-7": [
+      31,
+      69
+     ],
+     "7-": [
+      21,
+      90
+     ]
+    },
+    "width": {
+     "open": [
+      27,
+      65
+     ],
+     "20-40": [
+      28,
+      65
+     ],
+     "10-20": [
+      25,
+      63
+     ],
+     "5-10": [
+      17,
+      62
+     ]
+    },
+    "early_fail_15s": 43,
+    "capsized_wind_min": 6.54,
+    "capsized": 43
+   },
+   "shift": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      10,
+      51
+     ],
+     "5-7": [
+      0,
+      0
+     ],
+     "7-": [
+      1,
+      49
+     ]
+    },
+    "width": {
+     "open": [
+      3,
+      25
+     ],
+     "20-40": [
+      2,
+      25
+     ],
+     "10-20": [
+      4,
+      26
+     ],
+     "5-10": [
+      2,
+      24
+     ]
+    },
+    "early_fail_15s": 26,
+    "capsized_wind_min": 10.0,
+    "capsized": 30
+   },
+   "ref_clean": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      54,
+      77
+     ],
+     "5-7": [
+      43,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      97,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "ref": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      47,
+      77
+     ],
+     "5-7": [
+      43,
+      63
+     ],
+     "7-": [
+      0,
+      0
+     ]
+    },
+    "width": {
+     "open": [
+      90,
+      100
+     ],
+     "20-40": [
+      0,
+      0
+     ],
+     "10-20": [
+      0,
+      40
+     ],
+     "5-10": [
+      0,
+      0
+     ]
+    },
+    "early_fail_15s": 0,
+    "capsized_wind_min": null,
+    "capsized": 0
+   },
+   "fresh": {
+    "general": false,
+    "feasible_general": false,
+    "wind": {
+     "0-5": [
+      33,
+      77
+     ],
+     "5-7": [
+      47,
+      84
+     ],
+     "7-": [
+      20,
+      89
+     ]
+    },
+    "width": {
+     "open": [
+      33,
+      63
+     ],
+     "20-40": [
+      23,
+      63
+     ],
+     "10-20": [
+      22,
+      62
+     ],
+     "5-10": [
+      22,
+      62
+     ]
+    },
+    "early_fail_15s": 45,
+    "capsized_wind_min": 6.21,
+    "capsized": 35
+   }
+  }
+ },
+ "rule_sailor": {
+  "validation": {
+   "items": [
+    43,
+    100
+   ],
+   "legs": [
+    39,
+    80
+   ],
+   "paths": [
+    4,
+    20
+   ],
+   "routes": [
+    0,
+    0
+   ],
+   "general": false,
+   "feasible_general": false,
+   "wind": {
+    "0-5": [
+     11,
+     23
+    ],
+    "5-7": [
+     17,
+     43
+    ],
+    "7-": [
+     15,
+     34
+    ]
+   },
+   "width": {
+    "open": [
+     14,
+     25
+    ],
+    "20-40": [
+     14,
+     25
+    ],
+    "10-20": [
+     9,
+     25
+    ],
+    "5-10": [
+     6,
+     25
+    ]
+   },
+   "early_fail_15s": 16,
+   "capsized_wind_min": null,
+   "capsized": 0
+  },
+  "test": {
+   "items": [
+    124,
+    255
+   ],
+   "legs": [
+    106,
+    200
+   ],
+   "paths": [
+    16,
+    50
+   ],
+   "routes": [
+    2,
+    5
+   ],
+   "general": false,
+   "feasible_general": false,
+   "wind": {
+    "0-5": [
+     51,
+     96
+    ],
+    "5-7": [
+     35,
+     69
+    ],
+    "7-": [
+     38,
+     90
+    ]
+   },
+   "width": {
+    "open": [
+     38,
+     65
+    ],
+    "20-40": [
+     35,
+     65
+    ],
+    "10-20": [
+     34,
+     63
+    ],
+    "5-10": [
+     17,
+     62
+    ]
+   },
+   "early_fail_15s": 44,
+   "capsized_wind_min": null,
+   "capsized": 0
+  },
+  "shift": {
+   "items": [
+    33,
+    100
+   ],
+   "legs": [
+    31,
+    80
+   ],
+   "paths": [
+    2,
+    20
+   ],
+   "routes": [
+    0,
+    0
+   ],
+   "general": false,
+   "feasible_general": false,
+   "wind": {
+    "0-5": [
+     14,
+     51
+    ],
+    "5-7": [
+     0,
+     0
+    ],
+    "7-": [
+     19,
+     49
+    ]
+   },
+   "width": {
+    "open": [
+     14,
+     25
+    ],
+    "20-40": [
+     10,
+     25
+    ],
+    "10-20": [
+     8,
+     26
+    ],
+    "5-10": [
+     1,
+     24
+    ]
+   },
+   "early_fail_15s": 20,
+   "capsized_wind_min": null,
+   "capsized": 0
+  },
+  "panel": {
+   "items": [
+    24,
+    50
+   ],
+   "legs": [
+    21,
+    40
+   ],
+   "paths": [
+    3,
+    10
+   ],
+   "routes": [
+    0,
+    0
+   ],
+   "general": false,
+   "feasible_general": false,
+   "wind": {
+    "0-5": [
+     9,
+     18
+    ],
+    "5-7": [
+     11,
+     19
+    ],
+    "7-": [
+     4,
+     13
+    ]
+   },
+   "width": {
+    "open": [
+     9,
+     13
+    ],
+    "20-40": [
+     7,
+     13
+    ],
+    "10-20": [
+     6,
+     12
+    ],
+    "5-10": [
+     2,
+     12
+    ]
+   },
+   "early_fail_15s": 8,
+   "capsized_wind_min": null,
+   "capsized": 0
+  },
+  "ref_clean": {
+   "items": [
+    90,
+    140
+   ],
+   "legs": [
+    0,
+    0
+   ],
+   "paths": [
+    0,
+    0
+   ],
+   "routes": [
+    90,
+    140
+   ],
+   "general": false,
+   "feasible_general": false,
+   "wind": {
+    "0-5": [
+     51,
+     77
+    ],
+    "5-7": [
+     39,
+     63
+    ],
+    "7-": [
+     0,
+     0
+    ]
+   },
+   "width": {
+    "open": [
+     90,
+     100
+    ],
+    "20-40": [
+     0,
+     0
+    ],
+    "10-20": [
+     0,
+     40
+    ],
+    "5-10": [
+     0,
+     0
+    ]
+   },
+   "early_fail_15s": 40,
+   "capsized_wind_min": null,
+   "capsized": 0
+  },
+  "ref": {
+   "items": [
+    88,
+    140
+   ],
+   "legs": [
+    0,
+    0
+   ],
+   "paths": [
+    0,
+    0
+   ],
+   "routes": [
+    88,
+    140
+   ],
+   "general": false,
+   "feasible_general": false,
+   "wind": {
+    "0-5": [
+     47,
+     77
+    ],
+    "5-7": [
+     41,
+     63
+    ],
+    "7-": [
+     0,
+     0
+    ]
+   },
+   "width": {
+    "open": [
+     88,
+     100
+    ],
+    "20-40": [
+     0,
+     0
+    ],
+    "10-20": [
+     0,
+     40
+    ],
+    "5-10": [
+     0,
+     0
+    ]
+   },
+   "early_fail_15s": 40,
+   "capsized_wind_min": null,
+   "capsized": 0
+  },
+  "fresh": {
+   "items": [
+    108,
+    250
+   ],
+   "legs": [
+    97,
+    200
+   ],
+   "paths": [
+    11,
+    50
+   ],
+   "routes": [
+    0,
+    0
+   ],
+   "general": false,
+   "feasible_general": false,
+   "wind": {
+    "0-5": [
+     35,
+     77
+    ],
+    "5-7": [
+     40,
+     84
+    ],
+    "7-": [
+     33,
+     89
+    ]
+   },
+   "width": {
+    "open": [
+     41,
+     63
+    ],
+    "20-40": [
+     31,
+     63
+    ],
+    "10-20": [
+     21,
+     62
+    ],
+    "5-10": [
+     15,
+     62
+    ]
+   },
+   "early_fail_15s": 49,
+   "capsized_wind_min": null,
+   "capsized": 0
+  }
+ },
+ "planner_feasibility": {
+  "upwind|5.0": [
+   1,
+   6
+  ],
+  "close|5.0": [
+   1,
+   6
+  ],
+  "upwind|7.5": [
+   6,
+   6
+  ],
+  "close|7.5": [
+   6,
+   6
+  ]
+ },
+ "noise_sweep": {
+  "z_m8ppo_zeroshot_s0": {
+   "ckpt": 0,
+   "0.0": 31,
+   "1.0": 32,
+   "2.0": 26,
+   "3.0": 20,
+   "4.0": 18
+  },
+  "z_m8ppo_zeroshot_s1": {
+   "ckpt": 0,
+   "0.0": 32,
+   "1.0": 30,
+   "2.0": 23,
+   "3.0": 18,
+   "4.0": 13
+  },
+  "z_m8ppo_zeroshot_s2": {
+   "ckpt": 0,
+   "0.0": 32,
+   "1.0": 32,
+   "2.0": 27,
+   "3.0": 22,
+   "4.0": 21
+  }
+ },
+ "nav2": {
+  "channels/final_m9_ppo_s0.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s0 selected"
+  },
+  "channels/final_m9_ppo_s1.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s1 selected"
+  },
+  "channels/final_m9_ppo_s2.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s2 selected"
+  },
+  "channels/final_m9_ppo_s3.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s3 selected"
+  },
+  "channels/final_m9_ppo_s4.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s4 selected"
+  },
+  "channels/final_m9_ppo_s5.json": {
+   "reached": 9,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s5 selected"
+  },
+  "channels/final_m9_ppo_s6.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s6 selected"
+  },
+  "channels/final_m9_ppo_s7.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s7 selected"
+  },
+  "channels/final_m9_ppo_s8.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s8 selected"
+  },
+  "channels/final_m9_ppo_s9.json": {
+   "reached": 5,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s9 selected"
+  },
+  "final_m9_ppo_s0.json": {
+   "reached": 9,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s0 selected"
+  },
+  "final_m9_ppo_s1.json": {
+   "reached": 9,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s1 selected"
+  },
+  "final_m9_ppo_s2.json": {
+   "reached": 9,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s2 selected"
+  },
+  "final_m9_ppo_s3.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s3 selected"
+  },
+  "final_m9_ppo_s4.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s4 selected"
+  },
+  "final_m9_ppo_s5.json": {
+   "reached": 8,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s5 selected"
+  },
+  "final_m9_ppo_s6.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s6 selected"
+  },
+  "final_m9_ppo_s7.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s7 selected"
+  },
+  "final_m9_ppo_s8.json": {
+   "reached": 10,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s8 selected"
+  },
+  "final_m9_ppo_s9.json": {
+   "reached": 3,
+   "n": 10,
+   "policy": "/home/chesium/sailgym/runs/ese3990/M9/train/m9_ppo_s9 selected"
+  }
+ }
+}

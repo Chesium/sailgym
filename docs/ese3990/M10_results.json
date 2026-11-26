@@ -1,0 +1,1365 @@
+{
+ "label": "M10 race-course follower (post-hoc, exploratory). Held-out rows use panel-selected checkpoints; race-ready = >= 95% of a split's courses finished, >= 90% in every kind x wind-band cell, <= 1% capsizes, fouls on <= 2% of roundings. Paired races: a win is finishing with no foul before the opponent on the same reset seed. Rust endings throughout.",
+ "freeze": "experiments/ese3990/configs/M10_freeze.json",
+ "manifest": "experiments/ese3990/configs/M10_courses.json",
+ "budget": {
+  "created": "2026-11-26",
+  "rule": "budget_s = 60 + 2 * k[kind|band] * length; k = max(cell mean, band pool) of RuleSailor s/m over finished calibration courses",
+  "source": "runs/ese3990/M10/calibration_rule.json",
+  "k": {
+   "wl|3-5": 2.0208,
+   "wl|5-7": 2.0356,
+   "wl|7-10": 2.8207,
+   "triangle|3-5": 1.5598,
+   "triangle|5-7": 2.0429,
+   "triangle|7-10": 2.3124,
+   "trapezoid|3-5": 1.6879,
+   "trapezoid|5-7": 1.8652,
+   "trapezoid|7-10": 2.7131,
+   "random|3-5": 1.5598,
+   "random|5-7": 1.8652,
+   "random|7-10": 2.4177
+  },
+  "rulesailor_finished": {
+   "wl|3-5": [
+    5,
+    8
+   ],
+   "wl|5-7": [
+    4,
+    8
+   ],
+   "wl|7-10": [
+    2,
+    8
+   ],
+   "triangle|3-5": [
+    8,
+    8
+   ],
+   "triangle|5-7": [
+    7,
+    8
+   ],
+   "triangle|7-10": [
+    4,
+    8
+   ],
+   "trapezoid|3-5": [
+    7,
+    8
+   ],
+   "trapezoid|5-7": [
+    2,
+    8
+   ],
+   "trapezoid|7-10": [
+    2,
+    8
+   ],
+   "random|3-5": [
+    7,
+    8
+   ],
+   "random|5-7": [
+    4,
+    8
+   ],
+   "random|7-10": [
+    3,
+    8
+   ]
+  }
+ },
+ "heldout": {
+  "m10_ppo": {
+   "files": [
+    "runs/ese3990/M10/heldout/results_m10_ppo.json",
+    "runs/ese3990/M10/heldout/fresh/results_m10_ppo.json"
+   ],
+   "seeds": 10,
+   "validation": {
+    "finished": [
+     463,
+     720
+    ],
+    "race_ready": 0,
+    "capsized": 112,
+    "fouls": [
+     373,
+     2260
+    ],
+    "exact": 720,
+    "vs_rule": {
+     "wins": [
+      331,
+      720
+     ],
+     "median_time_ratio": 0.537602143836846,
+     "both_finished": 365
+    },
+    "vs_opp": {
+     "wins": [
+      173,
+      720
+     ],
+     "median_time_ratio": 1.0141132172149467,
+     "both_finished": 398
+    }
+   },
+   "test": {
+    "finished": [
+     888,
+     1440
+    ],
+    "race_ready": 0,
+    "capsized": 280,
+    "fouls": [
+     690,
+     4250
+    ],
+    "exact": 1440,
+    "vs_rule": {
+     "wins": [
+      644,
+      1440
+     ],
+     "median_time_ratio": 0.5207373970420475,
+     "both_finished": 672
+    },
+    "vs_opp": {
+     "wins": [
+      347,
+      1440
+     ],
+     "median_time_ratio": 1.009076666053997,
+     "both_finished": 783
+    }
+   },
+   "shift": {
+    "finished": [
+     0,
+     320
+    ],
+    "race_ready": 0,
+    "capsized": 134,
+    "fouls": [
+     18,
+     990
+    ],
+    "exact": 320,
+    "vs_rule": {
+     "wins": [
+      0,
+      320
+     ],
+     "median_time_ratio": null,
+     "both_finished": 0
+    },
+    "vs_opp": {
+     "wins": [
+      0,
+      320
+     ],
+     "median_time_ratio": null,
+     "both_finished": 0
+    }
+   },
+   "fresh": {
+    "finished": [
+     889,
+     1440
+    ],
+    "race_ready": 0,
+    "capsized": 260,
+    "fouls": [
+     620,
+     4310
+    ],
+    "exact": 1440,
+    "vs_rule": {
+     "wins": [
+      666,
+      1440
+     ],
+     "median_time_ratio": 0.5326344569980372,
+     "both_finished": 670
+    },
+    "vs_opp": {
+     "wins": [
+      393,
+      1440
+     ],
+     "median_time_ratio": 1.0017610751107082,
+     "both_finished": 769
+    }
+   }
+  },
+  "z_m9_zeroshot": {
+   "files": [
+    "runs/ese3990/M10/heldout/results_z_m9_zeroshot.json",
+    "runs/ese3990/M10/heldout/fresh/results_z_m9_zeroshot.json"
+   ],
+   "seeds": 10,
+   "validation": {
+    "finished": [
+     445,
+     720
+    ],
+    "race_ready": 0,
+    "capsized": 143,
+    "fouls": [
+     335,
+     2260
+    ],
+    "exact": 720,
+    "vs_rule": {
+     "wins": [
+      316,
+      720
+     ],
+     "median_time_ratio": 0.4968184312108802,
+     "both_finished": 366
+    },
+    "vs_opp": {
+     "wins": [
+      0,
+      720
+     ],
+     "median_time_ratio": 1.0,
+     "both_finished": 445
+    }
+   },
+   "test": {
+    "finished": [
+     872,
+     1440
+    ],
+    "race_ready": 0,
+    "capsized": 310,
+    "fouls": [
+     603,
+     4250
+    ],
+    "exact": 1440,
+    "vs_rule": {
+     "wins": [
+      650,
+      1440
+     ],
+     "median_time_ratio": 0.5309943203527618,
+     "both_finished": 669
+    },
+    "vs_opp": {
+     "wins": [
+      0,
+      1440
+     ],
+     "median_time_ratio": 1.0,
+     "both_finished": 872
+    }
+   },
+   "shift": {
+    "finished": [
+     0,
+     320
+    ],
+    "race_ready": 0,
+    "capsized": 127,
+    "fouls": [
+     12,
+     990
+    ],
+    "exact": 320,
+    "vs_rule": {
+     "wins": [
+      0,
+      320
+     ],
+     "median_time_ratio": null,
+     "both_finished": 0
+    },
+    "vs_opp": {
+     "wins": [
+      0,
+      320
+     ],
+     "median_time_ratio": null,
+     "both_finished": 0
+    }
+   },
+   "fresh": {
+    "finished": [
+     860,
+     1440
+    ],
+    "race_ready": 0,
+    "capsized": 312,
+    "fouls": [
+     580,
+     4310
+    ],
+    "exact": 1440,
+    "vs_rule": {
+     "wins": [
+      649,
+      1440
+     ],
+     "median_time_ratio": 0.5715922725373513,
+     "both_finished": 661
+    },
+    "vs_opp": {
+     "wins": [
+      0,
+      1440
+     ],
+     "median_time_ratio": 1.0,
+     "both_finished": 860
+    }
+   }
+  }
+ },
+ "rule_sailor_either": {
+  "validation": {
+   "finished": [
+    54,
+    72
+   ],
+   "cells": {
+    "wl|3-5": [
+     4,
+     6
+    ],
+    "wl|5-7": [
+     5,
+     6
+    ],
+    "wl|7-10": [
+     4,
+     6
+    ],
+    "triangle|3-5": [
+     4,
+     6
+    ],
+    "triangle|5-7": [
+     5,
+     6
+    ],
+    "triangle|7-10": [
+     5,
+     6
+    ],
+    "trapezoid|3-5": [
+     6,
+     6
+    ],
+    "trapezoid|5-7": [
+     3,
+     6
+    ],
+    "trapezoid|7-10": [
+     2,
+     6
+    ],
+    "random|3-5": [
+     6,
+     6
+    ],
+    "random|5-7": [
+     4,
+     6
+    ],
+    "random|7-10": [
+     6,
+     6
+    ]
+   },
+   "capsized": 0,
+   "reasons": {
+    "truncated": 16,
+    "finished": 54,
+    "mark_missed": 2
+   }
+  },
+  "test": {
+   "finished": [
+    99,
+    144
+   ],
+   "cells": {
+    "wl|3-5": [
+     7,
+     12
+    ],
+    "wl|5-7": [
+     9,
+     12
+    ],
+    "wl|7-10": [
+     5,
+     12
+    ],
+    "triangle|3-5": [
+     9,
+     12
+    ],
+    "triangle|5-7": [
+     10,
+     12
+    ],
+    "triangle|7-10": [
+     10,
+     12
+    ],
+    "trapezoid|3-5": [
+     8,
+     12
+    ],
+    "trapezoid|5-7": [
+     7,
+     12
+    ],
+    "trapezoid|7-10": [
+     9,
+     12
+    ],
+    "random|3-5": [
+     10,
+     12
+    ],
+    "random|5-7": [
+     8,
+     11
+    ],
+    "random|7-10": [
+     7,
+     13
+    ]
+   },
+   "capsized": 0,
+   "reasons": {
+    "finished": 99,
+    "truncated": 38,
+    "out_of_bounds": 2,
+    "mark_missed": 5
+   }
+  },
+  "shift": {
+   "finished": [
+    0,
+    32
+   ],
+   "cells": {
+    "wl|3-5": [
+     0,
+     4
+    ],
+    "wl|7-10": [
+     0,
+     4
+    ],
+    "triangle|3-5": [
+     0,
+     4
+    ],
+    "triangle|7-10": [
+     0,
+     4
+    ],
+    "trapezoid|3-5": [
+     0,
+     4
+    ],
+    "trapezoid|7-10": [
+     0,
+     4
+    ],
+    "random|3-5": [
+     0,
+     4
+    ],
+    "random|7-10": [
+     0,
+     4
+    ]
+   },
+   "capsized": 8,
+   "reasons": {
+    "out_of_bounds": 6,
+    "truncated": 18,
+    "capsized": 8
+   }
+  },
+  "panel": {
+   "finished": [
+    35,
+    48
+   ],
+   "cells": {
+    "wl|3-5": [
+     4,
+     4
+    ],
+    "wl|5-7": [
+     3,
+     4
+    ],
+    "wl|7-10": [
+     2,
+     4
+    ],
+    "triangle|3-5": [
+     3,
+     4
+    ],
+    "triangle|5-7": [
+     2,
+     4
+    ],
+    "triangle|7-10": [
+     3,
+     4
+    ],
+    "trapezoid|3-5": [
+     3,
+     4
+    ],
+    "trapezoid|5-7": [
+     4,
+     4
+    ],
+    "trapezoid|7-10": [
+     4,
+     4
+    ],
+    "random|3-5": [
+     3,
+     4
+    ],
+    "random|5-7": [
+     2,
+     4
+    ],
+    "random|7-10": [
+     2,
+     4
+    ]
+   },
+   "capsized": 1,
+   "reasons": {
+    "finished": 35,
+    "truncated": 12,
+    "capsized": 1
+   }
+  },
+  "fresh": {
+   "finished": [
+    98,
+    144
+   ],
+   "cells": {
+    "wl|3-5": [
+     8,
+     12
+    ],
+    "wl|5-7": [
+     6,
+     12
+    ],
+    "wl|7-10": [
+     5,
+     12
+    ],
+    "triangle|3-5": [
+     11,
+     12
+    ],
+    "triangle|5-7": [
+     9,
+     12
+    ],
+    "triangle|7-10": [
+     11,
+     12
+    ],
+    "trapezoid|3-5": [
+     8,
+     12
+    ],
+    "trapezoid|5-7": [
+     9,
+     12
+    ],
+    "trapezoid|7-10": [
+     7,
+     12
+    ],
+    "random|3-5": [
+     11,
+     12
+    ],
+    "random|5-7": [
+     6,
+     12
+    ],
+    "random|7-10": [
+     7,
+     12
+    ]
+   },
+   "capsized": 1,
+   "reasons": {
+    "finished": 98,
+    "truncated": 35,
+    "out_of_bounds": 2,
+    "capsized": 1,
+    "mark_missed": 8
+   }
+  }
+ },
+ "regress9": {
+  "arm": {
+   "all": [
+    1309,
+    2550
+   ],
+   "m8_like": [
+    636,
+    860
+   ],
+   "obstacles": [
+    222,
+    560
+   ],
+   "paths": [
+    183,
+    500
+   ]
+  },
+  "m9_ppo": {
+   "all": [
+    1421,
+    2550
+   ],
+   "m8_like": [
+    708,
+    860
+   ],
+   "obstacles": [
+    249,
+    560
+   ],
+   "paths": [
+    192,
+    500
+   ]
+  }
+ },
+ "nav2": {
+  "channels/final_m10_ppo_s0.json": [
+   7,
+   10
+  ],
+  "channels/final_m10_ppo_s1.json": [
+   9,
+   10
+  ],
+  "channels/final_m10_ppo_s2.json": [
+   10,
+   10
+  ],
+  "channels/final_m10_ppo_s3.json": [
+   8,
+   10
+  ],
+  "channels/final_m10_ppo_s4.json": [
+   10,
+   10
+  ],
+  "channels/final_m10_ppo_s5.json": [
+   8,
+   10
+  ],
+  "channels/final_m10_ppo_s6.json": [
+   9,
+   10
+  ],
+  "channels/final_m10_ppo_s7.json": [
+   9,
+   10
+  ],
+  "channels/final_m10_ppo_s8.json": [
+   10,
+   10
+  ],
+  "channels/final_m10_ppo_s9.json": [
+   5,
+   10
+  ],
+  "final_m10_ppo_s0.json": [
+   9,
+   10
+  ],
+  "final_m10_ppo_s1.json": [
+   10,
+   10
+  ],
+  "final_m10_ppo_s2.json": [
+   8,
+   10
+  ],
+  "final_m10_ppo_s3.json": [
+   9,
+   10
+  ],
+  "final_m10_ppo_s4.json": [
+   10,
+   10
+  ],
+  "final_m10_ppo_s5.json": [
+   9,
+   10
+  ],
+  "final_m10_ppo_s6.json": [
+   8,
+   10
+  ],
+  "final_m10_ppo_s7.json": [
+   8,
+   10
+  ],
+  "final_m10_ppo_s8.json": [
+   8,
+   10
+  ],
+  "final_m10_ppo_s9.json": [
+   3,
+   10
+  ]
+ },
+ "pilots": {
+  "p1_fixed_s100": {
+   "decisions": 16009132,
+   "stage": null,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    1,
+    2,
+    1,
+    20
+   ]
+  },
+  "p1_fixed_s101": {
+   "decisions": 20018677,
+   "stage": null,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "p1_fixed_s102": {
+   "decisions": 20017393,
+   "stage": null,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    3,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "p2_warm_s100": {
+   "decisions": 16007834,
+   "stage": 3.0,
+   "panel": [
+    17,
+    27,
+    25,
+    23,
+    16
+   ],
+   "fouls": [
+    41,
+    42,
+    26,
+    18,
+    24
+   ]
+  },
+  "p2_warm_s101": {
+   "decisions": 16007468,
+   "stage": 4.0,
+   "panel": [
+    29,
+    32,
+    31,
+    32,
+    30
+   ],
+   "fouls": [
+    35,
+    28,
+    29,
+    25,
+    37
+   ]
+  },
+  "p2_warm_s102": {
+   "decisions": 16007558,
+   "stage": 4.0,
+   "panel": [
+    33,
+    29,
+    33,
+    31,
+    24
+   ],
+   "fouls": [
+    28,
+    27,
+    15,
+    23,
+    36
+   ]
+  },
+  "p3_noinputs_s100": {
+   "decisions": 20009370,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "p3_noinputs_s101": {
+   "decisions": 16010718,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    3,
+    4,
+    3,
+    1
+   ]
+  },
+  "p3_noinputs_s102": {
+   "decisions": 20022044,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "p4_gustonly_s100": {
+   "decisions": 16001038,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    0,
+    0,
+    0,
+    6
+   ]
+  },
+  "p4_gustonly_s101": {
+   "decisions": 16011860,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "p4_gustonly_s102": {
+   "decisions": 16009228,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  "p5_course_s100": {
+   "decisions": 8025068,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    0,
+    0
+   ]
+  },
+  "p5_course_s101": {
+   "decisions": 12037853,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    2,
+    2,
+    1
+   ]
+  },
+  "p5_course_s102": {
+   "decisions": 8024745,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    3,
+    0
+   ]
+  },
+  "p_base_s100": {
+   "decisions": 20021985,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "p_base_s101": {
+   "decisions": 20021075,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "p_base_s102": {
+   "decisions": 16009495,
+   "stage": 0.0,
+   "panel": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fouls": [
+    1,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "w_base_s100": {
+   "decisions": 12036512,
+   "stage": 3.0,
+   "panel": [
+    26,
+    20,
+    32,
+    32
+   ],
+   "fouls": [
+    29,
+    50,
+    38,
+    32
+   ]
+  },
+  "w_base_s101": {
+   "decisions": 12035811,
+   "stage": 3.0,
+   "panel": [
+    39,
+    41,
+    40,
+    42
+   ],
+   "fouls": [
+    10,
+    25,
+    14,
+    26
+   ]
+  },
+  "w_base_s102": {
+   "decisions": 12036313,
+   "stage": 3.0,
+   "panel": [
+    36,
+    34,
+    30,
+    34
+   ],
+   "fouls": [
+    12,
+    16,
+    20,
+    8
+   ]
+  },
+  "w_fixed_s100": {
+   "decisions": 12036854,
+   "stage": null,
+   "panel": [
+    26,
+    27,
+    28,
+    31
+   ],
+   "fouls": [
+    29,
+    28,
+    41,
+    15
+   ]
+  },
+  "w_fixed_s101": {
+   "decisions": 12036643,
+   "stage": null,
+   "panel": [
+    39,
+    40,
+    40,
+    25
+   ],
+   "fouls": [
+    10,
+    16,
+    29,
+    38
+   ]
+  },
+  "w_fixed_s102": {
+   "decisions": 12037036,
+   "stage": null,
+   "panel": [
+    36,
+    34,
+    25,
+    23
+   ],
+   "fouls": [
+    12,
+    25,
+    55,
+    45
+   ]
+  },
+  "w_lr3e5_s100": {
+   "decisions": 12036001,
+   "stage": 3.0,
+   "panel": [
+    26,
+    29,
+    31,
+    32
+   ],
+   "fouls": [
+    29,
+    13,
+    14,
+    34
+   ]
+  },
+  "w_lr3e5_s101": {
+   "decisions": 12035736,
+   "stage": 3.0,
+   "panel": [
+    39,
+    42,
+    41,
+    41
+   ],
+   "fouls": [
+    10,
+    15,
+    15,
+    7
+   ]
+  },
+  "w_lr3e5_s102": {
+   "decisions": 12036150,
+   "stage": 3.0,
+   "panel": [
+    36,
+    37,
+    39,
+    37
+   ],
+   "fouls": [
+    12,
+    17,
+    16,
+    19
+   ]
+  }
+ },
+ "feasibility": {
+  "rule|7.5|upwind": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|7.5|upwind": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|7.5|close": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|7.5|close": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|7.5|reach": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|7.5|reach": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|7.5|broad": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|7.5|broad": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|7.5|run": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|7.5|run": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|9.0|upwind": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|9.0|upwind": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|9.0|close": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|9.0|close": {
+   "finished": 1,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|9.0|reach": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|9.0|reach": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|9.0|broad": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|9.0|broad": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|9.0|run": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|9.0|run": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|10.0|upwind": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|10.0|upwind": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|10.0|close": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|10.0|close": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|10.0|reach": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|10.0|reach": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|10.0|broad": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|10.0|broad": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "rule|10.0|run": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|10.0|run": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "label": "M10 race-course follower (post-hoc, exploratory). Written 2026-11-26 05:27 +08, after pilots, before any main run and before any held-out result.",
+ "manifests": {
+  "configs/M10_courses.json": "61f2d7033c99d33b8447992ea883be7719dd325d41829609d8d91d262c7ca997",
+  "configs/M10_budget.json": "b7626645dd6b70b14ec77d21ad913705f7af157939fd320c54f5012169796671"
+ },
+ "task": "m10_race.RaceVec: Rust routes with sided marks (radius 2-3 m) and a +-10 m gate finish; Rust endings only; gust/shifty wind per reset seed; M9 sensor noise; time limit 60 s + 2 k[kind|band] x length (RuleSailor-calibrated); fouls (within radius + 1 m) recorded, not endings",
+ "interface": {
+  "carrots": "entry point (mark + side x (radius + 8 m) x left(incoming leg); Rust passage advances it) and exit point (same offset from the outgoing leg; advances on its line); legs over 100 m split",
+  "reanchor_m": 50.0,
+  "race_inputs": "side of the current mark, cos/sin of the turn to the next leg",
+  "rust_progress": "decoded from guidance.leg_bearing_vs_wind + the true wind (exact; tested)"
+ },
+ "main_arm": {
+  "name": "m10_ppo",
+  "command": "m10_race.py train m10_ppo --seed S --hidden 256 --geo --p-upwind 0.5 --noise-scale 0 --d-curriculum 0 1 --lr 3e-5 --decisions 40e6 --eval-every 4e6 --init runs/ese3990/M10/warm/ppo_m9_sS.npz",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "warm_parent": "M9 m9_ppo_sS panel-selected checkpoint, three zero input rows for the race inputs (m10_race.warm10)",
+  "checkpoint": "panel-selected (M8's select: most panel finishes, ties to the later)",
+  "choice_rule": "round-2 pilot arm with the highest mean of its last three panel evaluations at 12M (seeds 100-102)",
+  "evidence": "w_lr3e5 36.6 (30.7, 41.3, 37.7), w_base 33.9, step 0 33.7, w_fixed 30.3. Round 1 (old interface): every from-scratch arm 0/48 at 8-20M; p2_warm flat then degrading."
+ },
+ "reference_arms": {
+  "z_m9_zeroshot": "M9 m9_ppo s0-9 through the M10 interface, no M10 training",
+  "rule_sailor_either": "RuleSailor on the same marks with Rounding::Either (it cannot round to a side), same reset seeds"
+ },
+ "cut": {
+  "from_scratch_main_arm": "no lift in 15 pilot runs (0/48 panel, 0.00 training finish at 8-20M); the time-cost reward trap on long budgets",
+  "sac": "plan's first cut",
+  "polar_reference": "needs its own multi-speed sweep",
+  "planner_sided_roundings": "the frozen planner has no rounding objective"
+ },
+ "bar": "fresh set: race-ready (>= 95% finished, >= 90% every kind x band cell, <= 1% capsizes, fouls <= 2% of roundings) on >= 8/10 seeds; pooled wins >= 60% of paired races vs RuleSailor (Either) and median elapsed-time ratio <= 1.0; Nav2 lake >= 9/10 goals on seed 0 and M9's M8-like subset >= 80%",
+ "splits": "validation, test, shift for m10_ppo and z_m9_zeroshot; fresh (seed 10109, 144 courses, written after main training) scored once for both and RuleSailor",
+ "stage2": "rule-based tactician only if the stage-1 bar is met",
+ "replay": "every held-out episode re-stepped from stored actions"
+}

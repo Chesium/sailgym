@@ -1,0 +1,43 @@
+{
+ "label": "M9 Nav-ready path follower (post-hoc, exploratory). Written 2026-11-25 15:28 +08, after pilots, before any main run and before reading any held-out result.",
+ "manifests": {
+  "experiments/ese3990/configs/M9_paths.json": "cfb53cd6b0b398e67e7d489bf9cab39cd0c78f831df9f892100761c28429b4b4",
+  "experiments/ese3990/configs/M9_paths_ref.json": "6ab846436b298fc4caf229c37af076a7a36cd108eb5528b48adf2f8be3a0ae0d",
+  "experiments/ese3990/configs/M9_nav2_world.json": "171bfc99dc917fdb78e0aa0a27a34af46de7bbdb217ca52136e05b0eca546d5e",
+  "experiments/ese3990/configs/M9_nav2_world_channels.json": "82e25a63ee0417ddf2cfa9cb127d6d03227464da2acc928ad0845bf91ca99343"
+ },
+ "task": "m9_path.PathVec: sub-goal legs (sub_max 100 m) in M8's leg frame; K=10 rays (0, +-30, +-60, +-90, +-135, 180 deg), 50 m clip; gust wind per episode (wind_seed); sensor noise (pos, heading, wind direction) on the policy's view only; Python-side endings for leaving navigable water, finishing and missing the final gate (declared stopgap, see handoff)",
+ "main_arm": {
+  "name": "m9_ppo",
+  "command": "m9_path.py train m9_ppo --seed S --hidden 256 --geo --p-upwind 0.5 --lr 1e-4 --noise-scale 0 --decisions 10e6 --init runs/ese3990/M9/warm/ppo_f9_sS.npz",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "warm_parent": "M8 f9_ppo_runhard_lr1e5_158to168_sS, panel-selected checkpoint, mapped by m9_path.warm_start (edges -> +-90 deg rays, other rays zero)",
+  "checkpoint": "panel-selected (most M9 panel finishes; ties to the later checkpoint), as in M8",
+  "choice_rule": "pilot arm with the highest mean of its last three panel evaluations at 10M (seeds 100-102)",
+  "evidence": "last-3 panel means at 10M (50 items, 3 seeds): p3w_noise0 33.1, p2w_sub150 32.4, p6_std1 31.2, p6_std1_hard 30.0, p5_warm_lr1e4 29.6 (8-9M), p6_hard 29.0, p2w_sub50 28.0, p5_warm_lr3e4 27.6; warm start at step 0 31.3; from-scratch p_base 4.9 at 20M. All warm arms are within panel noise of the step-0 policy; the rule is applied as stated.",
+  "budget_decisions": 10000000
+ },
+ "reference_arms": {
+  "z_m8ppo_zeroshot": "M8 f9 s0-9 mapped into M9, no M9 training (decisions 0)",
+  "z_m8sac_zeroshot": "M8 s17 (two-stage SAC) s0-9 mapped into M9, no M9 training",
+  "rule_sailor": "RuleSailor with a Rust route on every split"
+ },
+ "sac": "main runs cut (plan cut order). Warm-started SAC lost M8's skill at lr 3e-4 and 3e-5 (panel 33 -> 10-21 within 1-3M); from scratch is about 8 h at this throughput. SAC is reported as the zero-shot reference arm only.",
+ "general_rule": ">= 90% of a split's single legs and >= 70% in every bearing x width cell of single legs (m9_path.path_summary); paths and routes counted separately",
+ "secondary_rule_feasible_widths": "pre-registered here, citing the planner feasibility check (half-width 5 m: 2/12 beats; 7.5 m: 12/12): the same rule restricted to single legs in the open, 20-40 and 10-20 m classes",
+ "bar": "plan: PPO >= 8/10 seeds general on the fresh set and >= 90% of paths; SAC >= 4/10 (SAC cut)",
+ "splits": "validation, test, shift, ref_clean, ref for every arm; fresh (m9_path.py fresh, seed 9109: 10 legs per bearing x width cell + 50 paths) written after main training ends, scored once for every arm",
+ "nav2": "primary: m9_ppo seed 0 panel-selected checkpoint on the lake world (plan acceptance >= 9/10 goals); all 10 seeds reported on both worlds; channels world exploratory",
+ "replay": "every held-out episode re-stepped from stored actions; exact state hash, outcome and time required"
+}

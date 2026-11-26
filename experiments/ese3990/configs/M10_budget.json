@@ -1,0 +1,69 @@
+{
+ "created": "2026-11-26",
+ "rule": "budget_s = 60 + 2 * k[kind|band] * length; k = max(cell mean, band pool) of RuleSailor s/m over finished calibration courses",
+ "source": "runs/ese3990/M10/calibration_rule.json",
+ "k": {
+  "wl|3-5": 2.0208,
+  "wl|5-7": 2.0356,
+  "wl|7-10": 2.8207,
+  "triangle|3-5": 1.5598,
+  "triangle|5-7": 2.0429,
+  "triangle|7-10": 2.3124,
+  "trapezoid|3-5": 1.6879,
+  "trapezoid|5-7": 1.8652,
+  "trapezoid|7-10": 2.7131,
+  "random|3-5": 1.5598,
+  "random|5-7": 1.8652,
+  "random|7-10": 2.4177
+ },
+ "rulesailor_finished": {
+  "wl|3-5": [
+   5,
+   8
+  ],
+  "wl|5-7": [
+   4,
+   8
+  ],
+  "wl|7-10": [
+   2,
+   8
+  ],
+  "triangle|3-5": [
+   8,
+   8
+  ],
+  "triangle|5-7": [
+   7,
+   8
+  ],
+  "triangle|7-10": [
+   4,
+   8
+  ],
+  "trapezoid|3-5": [
+   7,
+   8
+  ],
+  "trapezoid|5-7": [
+   2,
+   8
+  ],
+  "trapezoid|7-10": [
+   2,
+   8
+  ],
+  "random|3-5": [
+   7,
+   8
+  ],
+  "random|5-7": [
+   4,
+   8
+  ],
+  "random|7-10": [
+   3,
+   8
+  ]
+ }
+}

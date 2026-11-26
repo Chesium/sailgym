@@ -1,7 +1,7 @@
 # Learning versus Planning for Sailboat Control
 
 **ESE3990 project plan · Shimin Chen · revised 2026-11-14**  
-**Status:** M0–M4 are complete (see the [M0](M0_report.md), [M1](M1_report.md), [M2](M2_report.md), [M3](M3_report.md) and [M4](M4_report.md) reports). The frozen R comparison includes three PPO/SAC training seeds, three MPC search seeds and RuleSailor; all 2,840 final-evaluation episodes replay exactly. **M4U** (upwind comparison with an expert-data arm): all 12 learner runs and the MPC validation sweep are done; the held-out evaluation is running. **M4X** (added 2026-11-14) tests two explanations of the upwind results with post-hoc, exploratory arms. M4X was closed early on 2026-11-17: readings settled, held-out audit and generated files skipped. **M4P** (added and completed 2026-11-17) asks, with no learning, whether random exploration with different noise and action intervals ever produces a tack on U. Per-decision white noise never tacks; correlated or held noise tacks in up to 25% of episodes, but no random episode makes real upwind progress or finishes ([M4P report](M4P_report.md)). **M5** (added 2026-11-17; stage 1 completed the same day, see [M5 report](M5_report.md)) tested two training-side changes on U without demonstrations, for PPO and SAC alike: 0.5 s decision blocks and randomised training starts. No cell finishes (0/6,319 held-out episodes), so the declared reading calls for a second stage. M5b completed on November 18. All four arms missed the threshold and [M5 closes](M5b_report.md). The [first M6 campaign](M6_first_report.md) completed on November 19. Both 400k-decision pilots stalled at the 1–3 m start band. The [M6 tuning campaign](M6_tune_report.md) (November 19, post-hoc) changed only the learner side: fixed feature scaling, 0.5 s decisions, 2 × 256 networks and a set-point action head. From-scratch PPO then finished 450/500 test episodes at 10M decisions on 10 seeds, with 9/10 seeds perfect. SAC finished 183/250 test episodes at 10M decisions on 5 seeds, with 4/5 passing. **M7** (November 20, post-hoc) narrows U to a ±10 m channel, which needs a second tack. Unchanged, the M6 recipe fails with PPO (0/10) and learns with SAC on 4/10 seeds. A width curriculum that starts in open-water U makes PPO as consistent as M6. At 40M decisions, 9/10 seeds are perfect on validation and test (180/200, 450/500, shift 134/200) ([M7 report](M7_channel_report.md)). **M8** (November 20–25, post-hoc) trains one general leg follower: any bearing, length and corridor, with leg-relative inputs. A tuned PPO recipe (sailing-angle inputs, more beats, low-lr fine-tunes) reaches 556/600 validation and is general on 9/10 seeds on validation and shift. SAC with 1 s held actions, 2 × 512 networks and a distance input capped after 40M is general on 6/10 seeds on every split. On a fresh held-out set frozen after all tuning, PPO is general on 9/10 seeds and SAC on 6/10, matching M7 ([M8 report](M8_report.md)).. BPTT-WM moves to after Dec 3. Final presentation/packaging remains MLast. PPO/SAC retain the common 1M-decision main budget; prior unequal pilot resources and MPC's exact-model privilege remain explicit.
+**Status:** M0–M4 are complete (see the [M0](M0_report.md), [M1](M1_report.md), [M2](M2_report.md), [M3](M3_report.md) and [M4](M4_report.md) reports). The frozen R comparison includes three PPO/SAC training seeds, three MPC search seeds and RuleSailor; all 2,840 final-evaluation episodes replay exactly. **M4U** (upwind comparison with an expert-data arm): all 12 learner runs and the MPC validation sweep are done; the held-out evaluation is running. **M4X** (added 2026-11-14) tests two explanations of the upwind results with post-hoc, exploratory arms. M4X was closed early on 2026-11-17: readings settled, held-out audit and generated files skipped. **M4P** (added and completed 2026-11-17) asks, with no learning, whether random exploration with different noise and action intervals ever produces a tack on U. Per-decision white noise never tacks; correlated or held noise tacks in up to 25% of episodes, but no random episode makes real upwind progress or finishes ([M4P report](M4P_report.md)). **M5** (added 2026-11-17; stage 1 completed the same day, see [M5 report](M5_report.md)) tested two training-side changes on U without demonstrations, for PPO and SAC alike: 0.5 s decision blocks and randomised training starts. No cell finishes (0/6,319 held-out episodes), so the declared reading calls for a second stage. M5b completed on November 18. All four arms missed the threshold and [M5 closes](M5b_report.md). The [first M6 campaign](M6_first_report.md) completed on November 19. Both 400k-decision pilots stalled at the 1–3 m start band. The [M6 tuning campaign](M6_tune_report.md) (November 19, post-hoc) changed only the learner side: fixed feature scaling, 0.5 s decisions, 2 × 256 networks and a set-point action head. From-scratch PPO then finished 450/500 test episodes at 10M decisions on 10 seeds, with 9/10 seeds perfect. SAC finished 183/250 test episodes at 10M decisions on 5 seeds, with 4/5 passing. **M7** (November 20, post-hoc) narrows U to a ±10 m channel, which needs a second tack. Unchanged, the M6 recipe fails with PPO (0/10) and learns with SAC on 4/10 seeds. A width curriculum that starts in open-water U makes PPO as consistent as M6. At 40M decisions, 9/10 seeds are perfect on validation and test (180/200, 450/500, shift 134/200) ([M7 report](M7_channel_report.md)). **M8** (November 20–25, post-hoc) trains one general leg follower: any bearing, length and corridor, with leg-relative inputs. A tuned PPO recipe (sailing-angle inputs, more beats, low-lr fine-tunes) reaches 556/600 validation and is general on 9/10 seeds on validation and shift. SAC with 1 s held actions, 2 × 512 networks and a distance input capped after 40M is general on 6/10 seeds on every split. On a fresh held-out set frozen after all tuning, PPO is general on 9/10 seeds and SAC on 6/10, matching M7 ([M8 report](M8_report.md)). **M9** (November 25, post-hoc) turns the M8 leg follower into a Nav2-drivable path follower through a sub-goal contract and free-space rays. Through Nav2 (NavFn planner, BT navigator, the follower serving `follow_path`), the boat reaches 9/10 goals on the primary run and ≥ 9/10 on 8/10 seeds. M8's skill carries over to curved paths, gusts and noise (82–84% on M8-like held-out items, 91–93% on M8's routes). The held-out bar is missed (0/10 general on the fresh set, 36% of paths): 10M of warm fine-tuning did not learn obstacles, wind to 9 m/s or 5–10 m water, and SAC main runs were cut ([M9 report](M9_report.md)). **M10** (November 26, post-hoc) is a race-course follower on Rust-scored courses with sided mark roundings, in 3–10 m/s gusty and shifty wind. Warm-started from M9 (from-scratch pilots never lifted off), it takes 0.53× RuleSailor's time where both finish. It misses the bar: 0/10 seeds race-ready on the fresh set (61.7% finished; capsizes at 7–10 m/s, fouls on 14% of roundings), 46% paired wins, and M9's M8-like subset down to 74%. Nav2 lake seed 0 reaches 9/10 ([M10 report](M10_report.md)). BPTT-WM moves to after Dec 3. Final presentation/packaging remains MLast. PPO/SAC retain the common 1M-decision main budget; prior unequal pilot resources and MPC's exact-model privilege remain explicit.
 **Working question:** In a fast physics-based sailing simulator, how do on-policy learning, off-policy learning, and decision-time planning trade off task success, experience, computation, and robustness?
 
 The main comparison is **from-scratch PPO versus from-scratch SAC versus true-model CEM-MPC**, with the existing RuleSailor as an engineering reference. SailGym is the sole environment. **BPTT through a learned world model is future work after the Dec 3 presentation** (amended 2026-11-14; reasons in [M4X](#m4x--explain-the-upwind-failures-let-learning-shorten-planning--812-h)).
@@ -886,6 +886,235 @@ If no width qualifies, use the widest and report M8 as capacity-limited. If P3 s
 **Later rungs, not planned here.**
 - *Navigation*: station keeping (hold inside a box for N minutes); a ROS 2 node that takes waypoints and publishes rudder and sheet commands against the simulator; then sensor noise (the field exists at 0), currents and waves, which are deferred in v2. A Microtransat-scale voyage needs a different boat model and is outside this simulator's validity.
 - *Racing*: paired races under per-episode gust seeds against RuleSailor or a ghost; then a timed start line; fleets only if live multi-boat physics is built.
+
+### M9 · Nav-ready path follower: any path, any navigable water, real wind, a Nav2 interface · planning draft
+
+Added 2026-11-25, after M8. **Started and completed 2026-11-25:** the user gave the start gate before MLast. See the [M9 report](M9_report.md) and the [run record](../handoffs/ese3990-m9.md). In summary, the interface works (Nav2 SIL 9/10 goals; M8's skill carries through sub-goals and rays), but the bar is missed (0/10 general on the fresh set, 36% of paths). Episode endings are Python-side (the declared stopgap, not replaced), the main PPO arm is warm-started from M8, and SAC main runs were cut. *(Original gate: user approval, after MLast's Dec 3 deliverables.)* Every row will be post-hoc and labeled exploratory, and none merges into an earlier table. M9 turns M8's leg follower into the inner loop a waypoint planner can drive. Racing builds on it in [M10](#m10--race-course-follower-marks-rounded-to-a-side-the-full-wind-range-speed-against-rulesailor--planning-draft). M9 is not a racing milestone.
+
+**Question.** Can one from-scratch policy follow an arbitrary planned path through arbitrary navigable water well enough for a ROS 2 / Nav2 stack to drive it? That means curved and multi-segment paths, corridors of any width, off-centre paths, obstacles, changing wind, noisy state, and kilometre-scale routes.
+
+**Evidence that motivates M9.**
+
+| Observation | Source |
+|---|---|
+| On a fresh held-out set frozen after tuning, M8's PPO (f9) is general on 9/10 seeds (1425/1500) and SAC's two-stage recipe on 6/10 (1370/1500) | [M8 report](M8_report.md) |
+| M8 policies generalize between trained corridor widths but not below them. PPO f9 finishes 97% at ±20 m and 93% at ±12 m (untrained), 85% at ±10 m, 51% at ±7.5 m and 17% at ±5 m; failures below ±10 m are almost all corridor exits | width probe, `runs/ese3990/M8/width_probe/` |
+| Distance to the goal must stay inside the trained range. SAC hovered at the start of every 150 m corridor beat; capping the distance input at 70 m turned 0/20 into 20/20. PPO was trained only on D ≤ 150 m | M8 run record, Nov 24 |
+| Training uses uniform wind only. M6 policies survived the gust field (449/450), but no M8 policy has been tested in gusts, and every episode currently gets the same gust realization (fixed scenario seed) | plan, "Changing wind as a contest"; M8 |
+| Rust bounds are `Unbounded` or an axis-aligned `Rect`. M8 corridors work only because the leg frame makes them axis-aligned; curved corridors, polygons and obstacles have no termination geometry | `crates/sailgym-env/src/outcome.rs` |
+| The sensor `noise` field exists but is zero everywhere; no noise model is built | `crates/sailgym-agent/src/sensor/mod.rs` |
+| ROS 2 Jazzy is installed on the workstation; Nav2 is not | `/opt/ros/jazzy` |
+
+**Contract: sail to the next sub-goal on the path.** The controller receives the planned path (poses), the estimated boat state and a wind estimate. A *carrot adapter* turns the path into M8-style legs:
+- the leg runs from the boat's last passed anchor on the path to a sub-goal 30–100 m further along it, or to the goal if that is closer;
+- the sub-goal advances when its gate line is crossed, as in M8's `RouteVec`.
+
+The distance input therefore never leaves the trained range, which was M8's SAC lesson. The policy also sees *path-relative* cross-track error, so curved paths need no new skill, only denser sub-goals.
+
+**Observation: free-space rays instead of two wall distances.** M8's `edge_left`/`edge_right` describe only a centred, constant-width corridor. M9 uses K rays (K = 8 to 12, fixed angles in the leg frame), each the distance to the nearest non-navigable point, clipped at 50 m. In simulation the rays come from the scenario's navigable-water geometry; under Nav2 they come from the local costmap. For a straight centred corridor the rays carry the same information as M8's two edges, so M8's task is a special case. The leg-relative kinematic and wind features are unchanged (M8's 23 with `--geo`).
+
+**Geometry and termination (Rust).** Leaving navigable water must stay a Rust termination, as `out_of_bounds` is now. Proposal: a new `Bounds` variant, either a navigable-water polygon (outer boundary plus holes) or a rectangle plus obstacle discs, evaluated in the existing termination order. This changes `crates/sailgym-env` and the v2 normative surface, so it goes through the repo's own PRD and ownership process (`CLAUDE.md`, F13). If that is not possible before training, the stopgap is a Python-side termination check in the ESE3990 wrapper, recorded as a deviation and replaced before any held-out claim.
+
+**Training distribution, drawn by a generator frozen with the manifests:**
+- **Bearing to the wind:** uniform over 360°, as M8, with M8's beat oversampling.
+- **Corridors:** half-width continuous in [5, 40] m, plus open water. The path is offset from the corridor centre by up to 0.6 W, the width changes linearly along the leg by up to ±50%, and 0–3 obstacle discs (radius 2–8 m) sit within 20 m of the path. The feasibility check (below) sets the true lower width bound.
+- **Paths:** straight legs as M8, plus multi-segment polylines (2–6 segments, 20–150 m, turns up to ±150°) followed through the carrot adapter during training. Later sub-goals start under way.
+- **Wind:** the gust field with a per-episode scenario seed; mean speed 3–9 m/s; a slow mean-direction shift of up to ±20° per episode.
+- **Sensing:** Gaussian noise on position (σ 0.5–2 m), heading (2–5°) and wind direction (5–10°), plus 0–0.5 s action latency, applied learner-side to the policy's inputs only. Physics and termination keep the true state.
+
+The reward keeps M8's form (time cost, ±10 terminal, potential to the current sub-goal), and γ is unchanged.
+
+**Learners.** PPO uses M8's recipe:
+- the sailing-angle inputs, beat oversampling and a 0.25 narrow-corridor share;
+- a from-scratch run with the learning rate annealed 3e-4 → 3e-5, then low-lr (1e-5) fine-tunes;
+- the hard-cell oversampling options (`--p-hard`, `--hard-beta`, `--hard-width`).
+
+SAC uses M8's two-stage recipe (1 s held actions, 2 × 512, 40M uncapped, then a distance cap). In M9 the cap is redundant with the carrot range, so it is kept only if pilots show it still helps. The open-water-first curriculum is not used (it failed in M8).
+
+**Pilots** (seeds 100–102, panel only):
+
+| Pilot | Question |
+|---|---|
+| P1 rays vs edges | On straight centred corridors, do rays match M8's edge features at equal budget? |
+| P2 carrot range | At sub-goal distances of 30–50 m, 50–100 m and 100–150 m, which gives the best path following on curved paths? |
+| P3 noise | At what noise and latency level does panel performance fall below 90% of noise-free? This sets the frozen noise ranges |
+| P4 width floor | With training widths down to 5 m, does the 5–7.5 m bin learn at all? Read together with the planner feasibility check |
+
+**No-learning feasibility, before the freeze:** RuleSailor (obstacle-blind) on all validation items, and the CEM-MPC planner (H160_K32) on narrow-corridor (5–10 m), obstacle and gust subsets. Bins the planner cannot finish are dropped or marked infeasible, and recorded.
+
+**Evaluation sets, generated and frozen before any pilot:**
+- *Single legs:* validation 75, test 150, plus a fresh set frozen after all tuning and scored once. Stratified over bearing bin × width class (open, 20–40, 10–20, 5–10 m) × path offset (centred / off-centre), with obstacles present on a third. Shift: wind 2.5 or 10 m/s, double the noise.
+- *Paths:* random polylines in corridors with obstacles (2–6 segments); the M7 80 m and 160 m channels; 1–3 km routes made of chained random paths; windward–leeward and triangle as reference routes.
+- *References:* RuleSailor everywhere; the planner on the validation subsets.
+
+**Bar, declared before results.** A seed is **general** if it finishes ≥ 90% of a split's single legs and ≥ 70% in every bearing × width-class cell. M9 meets its bar on the *fresh* set if PPO is general on ≥ 8/10 seeds and finishes ≥ 90% of path items. SAC is reported against ≥ 4/10. Also reported: cross-track error, minimum clearance to obstacles, corridor exits and capsizes, finish time against RuleSailor, gust sensitivity, and query latency.
+
+| Observation | Reading |
+|---|---|
+| Single legs and paths pass on the fresh set | The Nav2 inner loop works in simulation; integrate |
+| Single legs pass, paths fail at sub-goal switches | Carrot adapter or under-way starts; tune the carrot range |
+| Narrow bins (5–10 m) fail while the planner succeeds | Exploration or representation limit, as at M8's ±10 m; oversample narrow hard cells |
+| Gust or noise shift fails, clean passes | Robustness gap; widen the training ranges |
+| Obstacle items fail with clean corridors passing | Ray representation or density; revisit K or the ray angles |
+
+**Nav2 integration (software in the loop).**
+1. Install Nav2 for Jazzy (`ros-jazzy-navigation2`).
+2. Write a ROS 2 node that steps `sailgym_core` and publishes odometry, tf and the measured wind.
+3. Write a Nav2 controller (a `FollowPath` controller plugin, or a node serving the same action) that runs the carrot adapter and the frozen policy and publishes rudder and sheet commands.
+
+Acceptance: Nav2 plans through a costmap built from the scenario geometry, and the boat reaches ≥ 9/10 goals in simulation with no planner-specific tuning. Hardware, currents and waves are out of scope (deferred in v2).
+
+**Checklist**
+- [x] Start gate: the user's goal "start and finish M9" (2026-11-25), before MLast.
+- [x] *(Python stopgap, declared; Rust variant not done)* Rust: a navigable-water `Bounds` variant (polygon with holes, or obstacle discs) through the repo's PRD process, with termination tests; or the declared Python stopgap.
+- [x] Per-episode wind seeds; check that two seeds give different gust realizations and that one seed replays exactly.
+- [x] *(latency cut)* New files: the geometry generator, ray features, the carrot adapter, the noise and latency wrapper, and path routes. Unit tests:
+  - rays equal M8's edges on a straight centred corridor;
+  - a one-segment path through the carrot adapter equals the single leg;
+  - stored episodes replay exactly with noise seeds recorded.
+- [x] Freeze the manifests, the generator seed and the path list before any pilot (reference paths added in a second frozen file before use).
+- [x] *(planner on narrow straight corridors only)* No-learning feasibility (RuleSailor everywhere; the planner on narrow, obstacle and gust subsets).
+- [x] Pilots P1–P4; write `configs/M9_freeze.json` before main runs.
+- [x] *(SAC main runs cut; zero-shot SAC reported instead)* Main runs: PPO 10 seeds, SAC 10 seeds. Retain failed runs. Fresh set frozen after the last tuning step and scored once.
+- [x] Nav2 software-in-the-loop demo.
+- [x] `M9_report.md`, results JSON and handoff `docs/handoffs/ese3990-m9.md`.
+
+**Cost estimate.**
+
+| Work item | Estimate |
+|---|---|
+| Rust geometry variant (with the PRD process) | about 1 day |
+| Generator, rays, carrot adapter, noise and tests | about 1 day |
+| Nav2 bridge | 1–2 days |
+| Pilots | about 3 h CPU |
+| Main runs | PPO about 4 h CPU (10 × about 150M); SAC about 4 h GPU (10 × 50M) |
+
+**Cut order:** SAC main runs, then km-scale routes, then latency, then obstacles (keep variable-width corridors).
+
+**Later rung:** M10, the race-course follower, is planned in its own section below.
+
+### M10 · Race-course follower: marks rounded to a side, the full wind range, speed against RuleSailor · planning draft
+
+Added 2026-11-26, after M9. **Started and completed 2026-11-26**, at the user's goal "start and finish M10" (before MLast); see the [M10 report](M10_report.md) and the [run record](../handoffs/ese3990-m10.md). In summary, races are Rust-scored end to end (sided marks, `mark_missed` cuts, exact leg decoding), and on courses both finish the follower takes 0.53× RuleSailor's time. The bar is missed: 0/10 seeds race-ready on the fresh set (61.7% finished; capsizes at 7–10 m/s, fouls on 14% of roundings), 46% paired wins, and M9's M8-like subset down to 74%. Nav2 lake seed 0 reaches 9/10. The main arm is warm-started from M9 because no from-scratch pilot lifted off; SAC, the polar reference and stage 2 were not run. *(Original gate: user approval, default after MLast's Dec 3 deliverables.)* Every row will be post-hoc and labeled exploratory, and none merges into an earlier table. M10 serves both of the project's application goals at once: Olympic-style course racing, and long-range navigation under Nav2. It trains the two skills M9 showed both goals lack, sailing in strong wind and seeing a mark or obstacle, on a task where every episode ends in Rust. It also adds a speed objective. Tactics are a conditional second stage, and fleets are out of scope.
+
+**Question.** Can one policy sail full race courses (windward–leeward, triangle, trapezoid and random 3–5-mark courses, with marks rounded to the required side) in 3–10 m/s gusty, shifty wind? Can it do so without capsizing, and faster than RuleSailor in paired races on identical wind? And does it keep M9's Nav2 behaviour?
+
+**Evidence that motivates M10.**
+
+| Observation | Source |
+|---|---|
+| The sub-goal + ray interface carries M8's skill to curved paths, gusts, noise and Nav2: 82–84% on M8-like held-out items, 91–93% on M8's routes, and Nav2 SIL 9/10 goals | [M9 report](M9_report.md) |
+| What M9 failed is what M8 never trained: 41–42% finished at 7–9 m/s (115–154 capsizes per split of about 2500 episodes; M8 trained at 4.5–5.5 m/s), and 38–44% with obstacles against 59–61% without | M9 report, "Where the follower fails" |
+| 10M of warm fine-tuning from M8 did not move the panel beyond noise: fine-tuned 1383/2500 on the fresh set, zero-shot 1369/2500. PPO from scratch on M9's full distribution lifted off on 1/3 seeds by 20M | M9 report, pilots |
+| Very narrow water (5–10 m half-width) is partly infeasible (the planner beats 2/12 times at 5 m) and matters for neither application: racing is in open water, and Nav2's inflation keeps planned paths off the shore | M9 feasibility; M9 Nav2 runs |
+| Rust already scores races. `sailgym-course` has marks with a radius, `Rounding::Port`/`Starboard`/`Either`/`Gate`, laps, and ordered passage that rejects a corner cut on the wrong side (F15.3). A sided-mark route passed as JSON to `Spec(route_json=…)` is accepted (checked 2026-11-26), so no Rust change is needed | `crates/sailgym-course/src/{route,passage}.rs` |
+| M9's endings were Python-side, a declared stopgap that was never replaced. Races ending in Rust remove that caveat | M9 run record |
+| M8's PPO is 7–15% slower than RuleSailor on reaches and runs; no learned policy has been timed against RuleSailor on identical wind | M8 report |
+| `sailgym-bench`'s `trim_sweep` measures the model's own settled polar at one wind speed. A target-speed (polar) reference can be built from it without touching physics | `crates/sailgym-bench/src/bin/trim_sweep.rs` |
+
+**Task: a course is a Rust route.**
+- **Courses:**
+  - windward–leeward, 2 laps;
+  - triangle;
+  - trapezoid;
+  - random courses of 3–5 marks with random sides.
+
+  The windward leg is 150–400 m and the course axis is oriented to the mean wind ± 20°. A gate finish line is the last mark. Marks have a radius of 2–3 m and a required side.
+- **Episode endings are all Rust:** finish (the full route passed in order), capsize, an outer box, and a time limit of 2 × RuleSailor's mean time for that course type and wind band, measured before the freeze. A wrong-side crossing is not a passage, so the boat must come back and round correctly, as in a real race.
+- **Mark contact** is a foul: it is recorded per rounding and scored as a lost paired race, but it does not end the episode. Contact is measured in Python from the true state (hull within the mark radius). Because it is a report and not an ending, Rust remains the only authority on episode boundaries.
+- **Wind:** the gust field with a per-episode reset seed, mean 3–10 m/s. **Persistent shifts** come from the existing gust field's scenario inputs (larger `variation`, longer `length_scale` and `time_scale`) and not from a physics change. Before the freeze, the shift distribution these settings produce is measured (target: ±10–20° oscillations over 1–3 min) and recorded. These are scenario inputs, not physical coefficients (v1 brief §43, v2 F14.9).
+- **Sensing:** M9's noise model at its frozen ranges, which P3 of M9 showed costs nothing. Latency stays cut.
+- **Not in M10:** corridors under 10 m half-width, dense obstacle fields, timed starts, other boats, right-of-way, currents and waves.
+
+**Interface: M9's sub-goal contract, with the sub-goal driven by Rust progress.**
+- **Sub-goal:** the next mark's **rounding point**, the mark offset by (radius + 3 m) to the required side, as the sub-goal leg's gate. The adapter advances only when Rust's ordered passage advances (read from the env's progress), so Python never decides a passage.
+- **Rays:** M9's K = 10 rays, with marks drawn as discs (and the outer box as land), so the boat sees the mark it must round.
+- **Two new inputs:** the side of the current mark (±1), and cos/sin of the turn angle to the following leg, so the policy can round wide-in, tight-out.
+- **Reward:** unchanged (U's time cost, ±10 terminal, potential to the sub-goal plus the course length remaining). γ unchanged. No speed bonus: time already costs, and speed is *measured* against RuleSailor, not shaped.
+
+**No-learning feasibility, before the freeze:**
+- RuleSailor (with the Rust route) and the frozen planner (H160_K32) on single legs at 7–10 m/s, every bearing bin. Does the model allow capsize-free sailing at the top of the range? If even the planner capsizes in a bin, that wind band is dropped or capped, and recorded.
+- RuleSailor on every course type, which also sets the time limits.
+- The planner on single sided roundings (port and starboard, from upwind and downwind approaches).
+- The polar (target-speed) table from `trim_sweep` at 3, 5, 7 and 9 m/s, for the speed reference.
+
+**Learners.**
+- **PPO main arm, from scratch at a real budget** (10 seeds × 100M): M8's recipe (2 × 256, sailing-angle inputs, beat oversampling, lr 3e-4 → 3e-5, then low-lr 1e-5 fine-tunes), with a **wind-range curriculum**. Training starts at 4.5–5.5 m/s and widens the band toward 3–10 m/s each time the panel finish rate passes 80%. M7 showed a curriculum is what made PPO consistent there; M9 showed a fixed wide band does not lift.
+- **PPO warm arm** from `m9_ppo`, same curriculum, 40M, with M8's low-lr chain. M9's 10M warm fine-tunes were flat, so this arm checks whether the curriculum changes that.
+- **SAC:** optional, M8's two-stage recipe from scratch on the GPU. Cut first.
+
+**Pilots** (seeds 100–102, panel only, 20–30M):
+
+| Pilot | Question |
+|---|---|
+| P1 wind curriculum | A fixed 3–10 m/s band vs the widening curriculum: which lifts off, and does the curriculum reach 7–10 m/s without capsizing? |
+| P2 scratch vs warm | At equal budget, from scratch vs warm from `m9_ppo` |
+| P3 rounding inputs | Rounding point only, vs rounding point plus side and next-leg angle: fewer fouls and tighter roundings? |
+| P4 shifts | Training with persistent shifts vs gusts only, scored on shifty panels |
+
+**Evaluation sets, generated and frozen before any pilot:**
+- *Courses:* validation 60 and test 150, stratified over course type × wind band (3–5, 5–7, 7–10 m/s) × shift level (gusts only / persistent shifts), each with its own reset seed. A fresh set is frozen after the last tuning step and scored once.
+- *Shift:* wind 2.5 or 12 m/s, doubled noise.
+- *Paired races:* every test and fresh course is also sailed by RuleSailor on the same reset seed, and by the polar reference where defined.
+- *Regression checks on M9's frozen splits:* the M8-like subset of M9's test split, M9's obstacle items, and the Nav2 lake world (primary seed and all seeds), all with the M10 policy.
+
+**Bar, declared before results.** A seed is **race-ready** on a split if it finishes ≥ 95% of courses, with ≥ 90% in every course-type × wind-band cell, ≤ 1% capsizes and fouls on ≤ 2% of roundings. M10 meets its bar on the **fresh** set if:
+- PPO is race-ready on **≥ 8/10 seeds**;
+- pooled over seeds, it **wins ≥ 60% of paired races** against RuleSailor (fouls count as losses), and its median elapsed-time ratio to RuleSailor is ≤ 1.0;
+- it keeps navigation: Nav2 lake ≥ 9/10 goals on the primary seed, and M9's M8-like subset ≥ 80%.
+
+Also reported:
+- elapsed time against the polar reference (the % of target speed per leg type);
+- rounding distance and the time lost per rounding;
+- capsizes by wind band;
+- gust and shift sensitivity;
+- M9 obstacle items (does seeing marks teach avoidance?).
+
+| Observation | Reading |
+|---|---|
+| Race-ready and faster than RuleSailor on fresh | The inner loop is race-grade; run the tactics stage |
+| Race-ready but slower than RuleSailor | Boat handling is fine but speed is not; look at % of polar by leg type before any reward change |
+| Fails only at 7–10 m/s, by capsize | The curriculum did not teach depowering; check whether the planner was capsize-free in that band |
+| Fails at roundings (fouls, wrong side, overstanding) | Rounding inputs or the rounding-point offset; P3's alternative |
+| Courses pass, but Nav2 or M9 regressions fail | The race distribution narrowed the skill; mix M9 paths back into training |
+
+**Stage 2 (conditional on the bar): a tactical outer layer.** It runs only if stage 1 meets its bar. A **rule-based** tactician sets intermediate sub-goals:
+- tack on a header beyond a threshold;
+- go to the layline with a margin;
+- on runs, gybe on lifts.
+
+The frozen inner policy sails them. It is scored by paired races with and without the tactician on identical shifty wind. Learned tactics, the timed start and fleets are later rungs (M11+), and fleets need live multi-boat physics first.
+
+**Timing.** The Dec 3 presentation and MLast (7–10 h) come first, and M9's Nav2 demo is the presentation's navigation result. If MLast is on track, a **time-boxed slice before Dec 3** is possible: the course generator, the frozen manifests, the feasibility checks, the paired-race harness and pilot P1, scored only on the panel. The main runs and the bar come after Dec 3.
+
+**Checklist**
+- [x] Start gate: the user's goal "start and finish M10" (2026-11-26), before MLast.
+- [x] *(adapter reads Rust progress by decoding the guidance column; added re-anchoring and exit carrots)* New files only: the course generator (route JSON with sided marks, laps and a gate finish), the Rust-progress sub-goal adapter, mark rays, foul detection, the shift settings and their measured distribution, and the paired-race harness. Unit tests:
+  - a sided-mark route built in Python is accepted, and a wrong-side crossing does not advance passage;
+  - the adapter's sub-goal index equals Rust's passage index at every step of a RuleSailor course;
+  - an M9 straight leg through the M10 adapter equals M9's;
+  - paired races share the reset seed and replay exactly.
+- [x] Freeze the manifests, the generator seed, the shift settings and the time limits before any pilot.
+- [x] *(planner on sided roundings and the polar table cut)* No-learning feasibility (RuleSailor and the planner at 7–10 m/s; RuleSailor on every course type; the planner on sided roundings; the polar table).
+- [x] *(P1, P3 and P4 unanswerable: no from-scratch arm lifted off; a second warm round chose the recipe)* Pilots P1–P4; write `configs/M10_freeze.json` before the main runs.
+- [x] *(from-scratch arm and SAC cut; warm arm 10 × 40M plus a zero-shot reference arm)* Main runs: PPO from scratch, 10 seeds; PPO warm, 10 seeds; SAC optional. Retain failed runs. Fresh set frozen after the last tuning step and scored once.
+- [x] Regression checks: M9's M8-like subset, M9's obstacle items, and Nav2 lake with the M10 policy.
+- [x] *(not run: the bar was missed)* Stage 2 tactician, only if stage 1 meets its bar.
+- [x] `M10_report.md`, results JSON and handoff `docs/handoffs/ese3990-m10.md`.
+
+**Cost estimate.**
+
+| Work item | Estimate |
+|---|---|
+| Course generator, adapter, mark rays, fouls, harness and tests | about 1 day |
+| Feasibility (RuleSailor, planner, polar) | 2–3 h, mostly unattended |
+| Pilots | about 4 h CPU |
+| Main runs | PPO about 6–8 h CPU wall (10 × 100M from scratch, plus 10 × 40M warm); SAC about 6 h GPU if kept |
+| Held-out, paired races, regressions, Nav2 | about 1 h |
+| Stage 2 tactician and its paired races | about 0.5 day |
+| Report | about 0.5 day |
+
+**Cut order:** SAC, then stage 2, then the trapezoid and random courses (keep windward–leeward and triangle), then the shift split. Never cut: Rust endings, paired races on identical seeds, and the fresh set.
 
 ### MLast · Freeze, explain and present · 7–10 h
 
