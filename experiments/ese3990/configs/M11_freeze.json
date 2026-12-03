@@ -1,0 +1,37 @@
+{
+ "label": "M11 skill school (post-hoc, exploratory). Written 2026-11-27 04:30 +08, after pilots, before any main run and before any held-out read.",
+ "manifests": {
+  "configs/M11_blocks_panel.json": "d0b6545c2333e99b15d196974170a0b9e8b67ce6780edd328353a1e404e5b911",
+  "configs/M11_fresh_courses.json": "0e85b449e53b861b10ad5efdb34b18d37001239c4926f725c34984188a080a96",
+  "configs/M11_fresh_paths.json": "7759e7027560ace9fc1395346f1a9c276c519c6da1175f152ee6c31aaf9cfe0f"
+ },
+ "task": "m11_blocks.BlockVec: blocks (legs <= 250 m, items <= ~300 m) in MIX proportions; M10's interface; Rust endings plus M9's Python stopgap for corridors and hazards; budgets 30 s + 3 s/m; wind 3-10 m/s, half gust/half shifty; training noise 0",
+ "main_arm": {
+  "name": "m11_scratch",
+  "command": "m11_blocks.py train m11_scratch --seed S --hidden 256 --geo --p-upwind 0.5 --noise-scale 0 --p-obst 0.4 --anneal 0.1 --decisions 100e6 --eval-every 4e6",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "choice_rule": "from-scratch pilot arm with the highest mean of its runs' last three block-panel evaluations at 24M (seeds 100-102); M8's lr anneal 3e-4 -> 3e-5 added as the plan's recipe",
+  "evidence": "b_obst 19.1 (34.3, 0.7, 22.3), b_strong 12.7 (0.0, 0.7, 37.3), b_base 0.4. Lift-off on 3/9 from-scratch seeds; composition (P4): M10 race panel 8, 11 (b_obst) and 31 (b_strong s102) of 48."
+ },
+ "warm_arm": {
+  "name": "m11_warm",
+  "command": "m11_blocks.py train m11_warm --seed S --hidden 256 --geo --p-upwind 0.5 --noise-scale 0 --lr 3e-5 --decisions 40e6 --eval-every 4e6 --init runs/ese3990/M11/warm/ppo_m10_sS.npz",
+  "evidence": "b_warm last-3 44.0, 48.3, 48.0 (step 0: 41, 41, 46); P4 race panel 41, 40, 41/48, path panel 35, 32, 35/50 (M8-like 19-20/23); 7-10 m/s race panel 10-11/16 finished, 1-5 capsizes"
+ },
+ "checkpoint": "block-panel selected (M8's select)",
+ "fallback_arm": "not triggered: at the pilot read the lifted policies capsize on 0-5 of 16 strong-wind race-panel courses (M10 fresh: about half)",
+ "rust_bounds_prd": "not done (optional; the user's decision, not given)",
+ "bar": "fresh sets, main arm, all of: capsizes <= 5% of 7-10 m/s courses; fouls <= 5% of roundings; >= 85% races finished; >= 85% M9 M8-like slice and >= 60% M9 obstacle items; Nav2 lake >= 9/10 on >= 8/10 seeds; median elapsed time <= 1.0x M10's main arm on races both finish",
+ "evaluation": "races: M10 validation, test, shift, fresh_races; paths: M9 validation, test, ref, fresh_paths; references on the fresh sets: m10_ppo, m9_ppo, RuleSailor (Either); Nav2 lake and channels for every main seed; every episode replayed"
+}

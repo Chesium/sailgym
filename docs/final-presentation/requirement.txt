@@ -1,0 +1,11 @@
+On Thursday we will have our last lecture, where you will have the opportunity to present your final project. The structure of each presentation is as follows: 2min presentation & 4min questions.
+
+The 2min presentation should be structured as follows: 
+
+Problem statement (30seconds)
+
+Methodology (1min)
+
+Results (30 seconds).
+
+The 4min of questions can be about anything that we covered in class, but I will specifically focus on the second part of the class (algorithms). The more interesting is your project, the more time I will spend asking questions about it (that's under your control!).  It might be that after 4min I'm not yet satisfied with your answers, so I will ask for a further conversation in my office to finalize your grade.

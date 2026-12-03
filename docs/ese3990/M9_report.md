@@ -12,7 +12,7 @@
 
   Results:
   - The pre-registered primary run (seed 0, lake world) reached **9/10 goals**, against the plan's ≥ 9/10.
-  - Over all ten seeds, 8/10 reach ≥ 9/10 goals on the lake (87/100 goals in total). In the exploratory channel world, 9/10 seeds do (94/100 goals).
+  - Over all ten seeds, 8/10 reach ≥ 9/10 goals on the lake (88/100 goals in total; first written as 87, a mis-sum corrected on 2026-11-26). In the exploratory channel world, 9/10 seeds do (94/100 goals).
 - **M8's skill transfers through the new interface.** Sub-goal legs plus free-space rays carry it to curved paths, gusts and sensor noise:
   - M8's reference routes: 91–93% finished, including the M7 10 m channels;
   - on the held-out items that resemble M8's task (no obstacles, wind under 7 m/s, half-width ≥ 10 m or open): 82–84%.
@@ -151,7 +151,7 @@ Every warm arm stays within panel noise of its step-0 policy. M8's rule (the arm
 
 | Seed (selected ckpt) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Lake, goals reached /10 | **9** | 9 | 9 | 10 | 10 | 8 | 10 | 10 | 10 | 3 | 87/100 |
+| Lake, goals reached /10 | **9** | 9 | 9 | 10 | 10 | 8 | 10 | 10 | 10 | 3 | 88/100 |
 | Channels, goals reached /10 | 10 | 10 | 10 | 10 | 10 | 9 | 10 | 10 | 10 | 5 | 94/100 |
 
 - Failures other than seed 9's are five missed final gates (mark missed) and one shore contact.

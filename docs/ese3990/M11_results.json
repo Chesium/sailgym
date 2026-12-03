@@ -1,0 +1,6447 @@
+{
+ "label": "M11 skill school (post-hoc, exploratory). Training on short blocks only; evaluation on composed tasks (M10 races with Rust endings; M9 paths with M9's Python stopgap). Block-panel-selected checkpoints. The bar is pooled over 10 seeds on the fresh sets.",
+ "freeze": "experiments/ese3990/configs/M11_freeze.json",
+ "arms": {
+  "m11_scratch": {
+   "pooled": {
+    "races:validation": {
+     "finished": [
+      125,
+      720
+     ],
+     "clean": 92,
+     "capsized": 1,
+     "capsized_strong": [
+      1,
+      240
+     ],
+     "fouls": [
+      100,
+      2260
+     ],
+     "by_band": {
+      "3-5": [
+       40,
+       240
+      ],
+      "5-7": [
+       44,
+       240
+      ],
+      "7-10": [
+       41,
+       240
+      ]
+     },
+     "reasons": {
+      "out_of_bounds": 546,
+      "truncated": 29,
+      "capsized": 1,
+      "finished": 125,
+      "mark_missed": 19
+     }
+    },
+    "races:test": {
+     "finished": [
+      245,
+      1440
+     ],
+     "clean": 188,
+     "capsized": 1,
+     "capsized_strong": [
+      1,
+      490
+     ],
+     "fouls": [
+      163,
+      4250
+     ],
+     "by_band": {
+      "3-5": [
+       79,
+       480
+      ],
+      "5-7": [
+       89,
+       470
+      ],
+      "7-10": [
+       77,
+       490
+      ]
+     },
+     "reasons": {
+      "out_of_bounds": 1062,
+      "truncated": 87,
+      "capsized": 1,
+      "finished": 245,
+      "mark_missed": 45
+     }
+    },
+    "races:shift": {
+     "finished": [
+      21,
+      320
+     ],
+     "clean": 15,
+     "capsized": 25,
+     "capsized_strong": [
+      25,
+      160
+     ],
+     "fouls": [
+      51,
+      990
+     ],
+     "by_band": {
+      "3-5": [
+       10,
+       160
+      ],
+      "5-7": [
+       0,
+       0
+      ],
+      "7-10": [
+       11,
+       160
+      ]
+     },
+     "reasons": {
+      "out_of_bounds": 202,
+      "truncated": 56,
+      "capsized": 25,
+      "finished": 21,
+      "mark_missed": 16
+     }
+    },
+    "races:fresh_races": {
+     "finished": [
+      259,
+      1440
+     ],
+     "clean": 195,
+     "capsized": 5,
+     "capsized_strong": [
+      5,
+      480
+     ],
+     "fouls": [
+      183,
+      4300
+     ],
+     "by_band": {
+      "3-5": [
+       90,
+       480
+      ],
+      "5-7": [
+       89,
+       480
+      ],
+      "7-10": [
+       80,
+       480
+      ]
+     },
+     "reasons": {
+      "out_of_bounds": 1058,
+      "truncated": 80,
+      "capsized": 5,
+      "finished": 259,
+      "mark_missed": 38
+     }
+    },
+    "paths:validation": {
+     "all": [
+      157,
+      1000
+     ],
+     "m8_like": [
+      70,
+      340
+     ],
+     "obstacles": [
+      24,
+      170
+     ],
+     "paths": [
+      18,
+      200
+     ]
+    },
+    "paths:test": {
+     "all": [
+      405,
+      2550
+     ],
+     "m8_like": [
+      179,
+      860
+     ],
+     "obstacles": [
+      80,
+      560
+     ],
+     "paths": [
+      41,
+      500
+     ]
+    },
+    "paths:ref": {
+     "all": [
+      216,
+      1400
+     ],
+     "m8_like": [
+      216,
+      1400
+     ],
+     "obstacles": [
+      0,
+      0
+     ],
+     "paths": [
+      0,
+      0
+     ]
+    },
+    "paths:fresh_paths": {
+     "all": [
+      379,
+      2500
+     ],
+     "m8_like": [
+      201,
+      960
+     ],
+     "obstacles": [
+      66,
+      540
+     ],
+     "paths": [
+      44,
+      500
+     ]
+    }
+   },
+   "bar": {
+    "capsized_7_10": [
+     [
+      5,
+      480
+     ],
+     true
+    ],
+    "fouls_per_rounding": [
+     [
+      183,
+      4300
+     ],
+     true
+    ],
+    "races_finished": [
+     [
+      259,
+      1440
+     ],
+     false
+    ],
+    "m8_like": [
+     [
+      201,
+      960
+     ],
+     false
+    ],
+    "obstacles": [
+     [
+      66,
+      540
+     ],
+     false
+    ],
+    "nav2_lake": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      9,
+      0
+     ],
+     false
+    ],
+    "median_ratio_vs_m10": [
+     1.2330423514969422,
+     false
+    ]
+   },
+   "bar_met": false,
+   "wins_vs_rule": [
+    195,
+    1440
+   ],
+   "nav2": {
+    "lake": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     9,
+     0
+    ],
+    "channels": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     5,
+     0
+    ]
+   },
+   "runs": {
+    "m11_scratch_s0": {
+     "ckpt": 100018641,
+     "races:validation": {
+      "finished": [
+       0,
+       72
+      ],
+      "clean": 0,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       24
+      ],
+      "fouls": [
+       0,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        24
+       ],
+       "5-7": [
+        0,
+        24
+       ],
+       "7-10": [
+        0,
+        24
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 65,
+       "truncated": 6,
+       "capsized": 1
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       49
+      ],
+      "fouls": [
+       1,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        47
+       ],
+       "7-10": [
+        0,
+        49
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 129,
+       "truncated": 15
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       16
+      ],
+      "fouls": [
+       0,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 27,
+       "truncated": 4,
+       "capsized": 1
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       48
+      ],
+      "fouls": [
+       0,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        48
+       ],
+       "7-10": [
+        0,
+        48
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 130,
+       "truncated": 13,
+       "capsized": 1
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       2,
+       100
+      ],
+      "m8_like": [
+       0,
+       34
+      ],
+      "obstacles": [
+       1,
+       17
+      ],
+      "paths": [
+       0,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       5,
+       255
+      ],
+      "m8_like": [
+       2,
+       86
+      ],
+      "obstacles": [
+       0,
+       56
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       0,
+       140
+      ],
+      "m8_like": [
+       0,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       3,
+       250
+      ],
+      "m8_like": [
+       1,
+       96
+      ],
+      "obstacles": [
+       1,
+       54
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     },
+     "vs_rule": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     }
+    },
+    "m11_scratch_s1": {
+     "ckpt": 28002197,
+     "races:validation": {
+      "finished": [
+       0,
+       72
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       24
+      ],
+      "fouls": [
+       0,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        24
+       ],
+       "5-7": [
+        0,
+        24
+       ],
+       "7-10": [
+        0,
+        24
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 59,
+       "truncated": 13
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       49
+      ],
+      "fouls": [
+       1,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        47
+       ],
+       "7-10": [
+        0,
+        49
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 108,
+       "truncated": 36
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       16
+      ],
+      "fouls": [
+       2,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 25,
+       "truncated": 6,
+       "capsized": 1
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       48
+      ],
+      "fouls": [
+       0,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        48
+       ],
+       "7-10": [
+        0,
+        48
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 103,
+       "truncated": 41
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       3,
+       100
+      ],
+      "m8_like": [
+       1,
+       34
+      ],
+      "obstacles": [
+       2,
+       17
+      ],
+      "paths": [
+       0,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       8,
+       255
+      ],
+      "m8_like": [
+       6,
+       86
+      ],
+      "obstacles": [
+       0,
+       56
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       0,
+       140
+      ],
+      "m8_like": [
+       0,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       9,
+       250
+      ],
+      "m8_like": [
+       4,
+       96
+      ],
+      "obstacles": [
+       1,
+       54
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     },
+     "vs_rule": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     }
+    },
+    "m11_scratch_s2": {
+     "ckpt": 56004512,
+     "races:validation": {
+      "finished": [
+       0,
+       72
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       24
+      ],
+      "fouls": [
+       2,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        24
+       ],
+       "5-7": [
+        0,
+        24
+       ],
+       "7-10": [
+        0,
+        24
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 72
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       49
+      ],
+      "fouls": [
+       2,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        47
+       ],
+       "7-10": [
+        0,
+        49
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 141,
+       "truncated": 3
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       16
+      ],
+      "fouls": [
+       0,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 27,
+       "truncated": 5
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       48
+      ],
+      "fouls": [
+       2,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        48
+       ],
+       "7-10": [
+        0,
+        48
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 140,
+       "truncated": 4
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       1,
+       100
+      ],
+      "m8_like": [
+       0,
+       34
+      ],
+      "obstacles": [
+       0,
+       17
+      ],
+      "paths": [
+       0,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       2,
+       255
+      ],
+      "m8_like": [
+       0,
+       86
+      ],
+      "obstacles": [
+       0,
+       56
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       0,
+       140
+      ],
+      "m8_like": [
+       0,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       0,
+       250
+      ],
+      "m8_like": [
+       0,
+       96
+      ],
+      "obstacles": [
+       0,
+       54
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     },
+     "vs_rule": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     }
+    },
+    "m11_scratch_s3": {
+     "ckpt": 96001046,
+     "races:validation": {
+      "finished": [
+       0,
+       72
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       24
+      ],
+      "fouls": [
+       2,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        24
+       ],
+       "5-7": [
+        0,
+        24
+       ],
+       "7-10": [
+        0,
+        24
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 71,
+       "truncated": 1
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       49
+      ],
+      "fouls": [
+       4,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        47
+       ],
+       "7-10": [
+        0,
+        49
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 141,
+       "truncated": 3
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       16
+      ],
+      "fouls": [
+       1,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 26,
+       "truncated": 5,
+       "capsized": 1
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       48
+      ],
+      "fouls": [
+       5,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        48
+       ],
+       "7-10": [
+        0,
+        48
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 140,
+       "truncated": 4
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       24,
+       100
+      ],
+      "m8_like": [
+       14,
+       34
+      ],
+      "obstacles": [
+       3,
+       17
+      ],
+      "paths": [
+       1,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       62,
+       255
+      ],
+      "m8_like": [
+       26,
+       86
+      ],
+      "obstacles": [
+       12,
+       56
+      ],
+      "paths": [
+       1,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       40,
+       140
+      ],
+      "m8_like": [
+       40,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       60,
+       250
+      ],
+      "m8_like": [
+       34,
+       96
+      ],
+      "obstacles": [
+       11,
+       54
+      ],
+      "paths": [
+       5,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     },
+     "vs_rule": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     }
+    },
+    "m11_scratch_s4": {
+     "ckpt": 44010356,
+     "races:validation": {
+      "finished": [
+       0,
+       72
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       24
+      ],
+      "fouls": [
+       1,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        24
+       ],
+       "5-7": [
+        0,
+        24
+       ],
+       "7-10": [
+        0,
+        24
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 70,
+       "truncated": 2
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       49
+      ],
+      "fouls": [
+       2,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        47
+       ],
+       "7-10": [
+        0,
+        49
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 135,
+       "truncated": 9
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 4,
+      "capsized_strong": [
+       4,
+       16
+      ],
+      "fouls": [
+       0,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 24,
+       "truncated": 4,
+       "capsized": 4
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       48
+      ],
+      "fouls": [
+       2,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        48
+       ],
+       "7-10": [
+        0,
+        48
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 139,
+       "truncated": 4,
+       "capsized": 1
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       4,
+       100
+      ],
+      "m8_like": [
+       1,
+       34
+      ],
+      "obstacles": [
+       1,
+       17
+      ],
+      "paths": [
+       0,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       6,
+       255
+      ],
+      "m8_like": [
+       5,
+       86
+      ],
+      "obstacles": [
+       1,
+       56
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       0,
+       140
+      ],
+      "m8_like": [
+       0,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       7,
+       250
+      ],
+      "m8_like": [
+       4,
+       96
+      ],
+      "obstacles": [
+       0,
+       54
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     },
+     "vs_rule": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     }
+    },
+    "m11_scratch_s5": {
+     "ckpt": 100014830,
+     "races:validation": {
+      "finished": [
+       0,
+       72
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       24
+      ],
+      "fouls": [
+       1,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        24
+       ],
+       "5-7": [
+        0,
+        24
+       ],
+       "7-10": [
+        0,
+        24
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 70,
+       "truncated": 2
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       49
+      ],
+      "fouls": [
+       5,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        47
+       ],
+       "7-10": [
+        0,
+        49
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 138,
+       "truncated": 5,
+       "capsized": 1
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 3,
+      "capsized_strong": [
+       3,
+       16
+      ],
+      "fouls": [
+       0,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 25,
+       "truncated": 4,
+       "capsized": 3
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       48
+      ],
+      "fouls": [
+       3,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        48
+       ],
+       "7-10": [
+        0,
+        48
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 140,
+       "truncated": 3,
+       "capsized": 1
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       1,
+       100
+      ],
+      "m8_like": [
+       0,
+       34
+      ],
+      "obstacles": [
+       0,
+       17
+      ],
+      "paths": [
+       0,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       4,
+       255
+      ],
+      "m8_like": [
+       1,
+       86
+      ],
+      "obstacles": [
+       1,
+       56
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       0,
+       140
+      ],
+      "m8_like": [
+       0,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       1,
+       250
+      ],
+      "m8_like": [
+       0,
+       96
+      ],
+      "obstacles": [
+       0,
+       54
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     },
+     "vs_rule": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     }
+    },
+    "m11_scratch_s6": {
+     "ckpt": 100013296,
+     "races:validation": {
+      "finished": [
+       62,
+       72
+      ],
+      "clean": 47,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       24
+      ],
+      "fouls": [
+       35,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        21,
+        24
+       ],
+       "5-7": [
+        21,
+        24
+       ],
+       "7-10": [
+        20,
+        24
+       ]
+      },
+      "reasons": {
+       "finished": 62,
+       "mark_missed": 9,
+       "truncated": 1
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       127,
+       144
+      ],
+      "clean": 106,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       49
+      ],
+      "fouls": [
+       45,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        40,
+        48
+       ],
+       "5-7": [
+        45,
+        47
+       ],
+       "7-10": [
+        42,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 127,
+       "mark_missed": 16,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       13,
+       32
+      ],
+      "clean": 9,
+      "capsized": 6,
+      "capsized_strong": [
+       6,
+       16
+      ],
+      "fouls": [
+       17,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        7,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        6,
+        16
+       ]
+      },
+      "reasons": {
+       "truncated": 7,
+       "finished": 13,
+       "capsized": 6,
+       "mark_missed": 6
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       132,
+       144
+      ],
+      "clean": 108,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       48
+      ],
+      "fouls": [
+       53,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        44,
+        48
+       ],
+       "5-7": [
+        44,
+        48
+       ],
+       "7-10": [
+        44,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 132,
+       "out_of_bounds": 1,
+       "mark_missed": 11
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       50,
+       100
+      ],
+      "m8_like": [
+       23,
+       34
+      ],
+      "obstacles": [
+       7,
+       17
+      ],
+      "paths": [
+       6,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       128,
+       255
+      ],
+      "m8_like": [
+       56,
+       86
+      ],
+      "obstacles": [
+       26,
+       56
+      ],
+      "paths": [
+       16,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       60,
+       140
+      ],
+      "m8_like": [
+       60,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       116,
+       250
+      ],
+      "m8_like": [
+       63,
+       96
+      ],
+      "obstacles": [
+       18,
+       54
+      ],
+      "paths": [
+       14,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 70,
+      "n": 144,
+      "median_ratio": 1.5104734801000714
+     },
+     "vs_rule": {
+      "wins": 108,
+      "n": 144,
+      "median_ratio": 0.6974232697624321
+     }
+    },
+    "m11_scratch_s7": {
+     "ckpt": 8022697,
+     "races:validation": {
+      "finished": [
+       0,
+       72
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       24
+      ],
+      "fouls": [
+       1,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        24
+       ],
+       "5-7": [
+        0,
+        24
+       ],
+       "7-10": [
+        0,
+        24
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 69,
+       "truncated": 1,
+       "mark_missed": 2
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       49
+      ],
+      "fouls": [
+       5,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        47
+       ],
+       "7-10": [
+        0,
+        49
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 134,
+       "truncated": 7,
+       "mark_missed": 3
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       16
+      ],
+      "fouls": [
+       0,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 27,
+       "truncated": 3,
+       "mark_missed": 2
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       48
+      ],
+      "fouls": [
+       4,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        48
+       ],
+       "7-10": [
+        0,
+        48
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 132,
+       "truncated": 6,
+       "mark_missed": 6
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       15,
+       100
+      ],
+      "m8_like": [
+       9,
+       34
+      ],
+      "obstacles": [
+       2,
+       17
+      ],
+      "paths": [
+       0,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       47,
+       255
+      ],
+      "m8_like": [
+       23,
+       86
+      ],
+      "obstacles": [
+       11,
+       56
+      ],
+      "paths": [
+       2,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       16,
+       140
+      ],
+      "m8_like": [
+       16,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       42,
+       250
+      ],
+      "m8_like": [
+       29,
+       96
+      ],
+      "obstacles": [
+       5,
+       54
+      ],
+      "paths": [
+       1,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     },
+     "vs_rule": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     }
+    },
+    "m11_scratch_s8": {
+     "ckpt": 100038314,
+     "races:validation": {
+      "finished": [
+       63,
+       72
+      ],
+      "clean": 45,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       24
+      ],
+      "fouls": [
+       58,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        19,
+        24
+       ],
+       "5-7": [
+        23,
+        24
+       ],
+       "7-10": [
+        21,
+        24
+       ]
+      },
+      "reasons": {
+       "finished": 63,
+       "truncated": 1,
+       "mark_missed": 8
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       118,
+       144
+      ],
+      "clean": 82,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       49
+      ],
+      "fouls": [
+       96,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        39,
+        48
+       ],
+       "5-7": [
+        44,
+        47
+       ],
+       "7-10": [
+        35,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 118,
+       "truncated": 2,
+       "mark_missed": 24
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       8,
+       32
+      ],
+      "clean": 6,
+      "capsized": 6,
+      "capsized_strong": [
+       6,
+       16
+      ],
+      "fouls": [
+       30,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        3,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        5,
+        16
+       ]
+      },
+      "reasons": {
+       "truncated": 11,
+       "mark_missed": 7,
+       "capsized": 6,
+       "finished": 8
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       127,
+       144
+      ],
+      "clean": 87,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       48
+      ],
+      "fouls": [
+       113,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        46,
+        48
+       ],
+       "5-7": [
+        45,
+        48
+       ],
+       "7-10": [
+        36,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 127,
+       "mark_missed": 17
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       57,
+       100
+      ],
+      "m8_like": [
+       22,
+       34
+      ],
+      "obstacles": [
+       8,
+       17
+      ],
+      "paths": [
+       11,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       142,
+       255
+      ],
+      "m8_like": [
+       59,
+       86
+      ],
+      "obstacles": [
+       29,
+       56
+      ],
+      "paths": [
+       22,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       100,
+       140
+      ],
+      "m8_like": [
+       100,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       139,
+       250
+      ],
+      "m8_like": [
+       65,
+       96
+      ],
+      "obstacles": [
+       30,
+       54
+      ],
+      "paths": [
+       24,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 43,
+      "n": 144,
+      "median_ratio": 1.1165227843951295
+     },
+     "vs_rule": {
+      "wins": 87,
+      "n": 144,
+      "median_ratio": 0.6034628211798156
+     }
+    },
+    "m11_scratch_s9": {
+     "ckpt": 8023532,
+     "races:validation": {
+      "finished": [
+       0,
+       72
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       24
+      ],
+      "fouls": [
+       0,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        24
+       ],
+       "5-7": [
+        0,
+        24
+       ],
+       "7-10": [
+        0,
+        24
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 70,
+       "truncated": 2
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 0,
+      "capsized_strong": [
+       0,
+       49
+      ],
+      "fouls": [
+       2,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        47
+       ],
+       "7-10": [
+        0,
+        49
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 136,
+       "mark_missed": 2,
+       "truncated": 6
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 3,
+      "capsized_strong": [
+       3,
+       16
+      ],
+      "fouls": [
+       1,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 21,
+       "truncated": 7,
+       "capsized": 3,
+       "mark_missed": 1
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       0,
+       144
+      ],
+      "clean": 0,
+      "capsized": 2,
+      "capsized_strong": [
+       2,
+       48
+      ],
+      "fouls": [
+       1,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        48
+       ],
+       "5-7": [
+        0,
+        48
+       ],
+       "7-10": [
+        0,
+        48
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 133,
+       "capsized": 2,
+       "truncated": 5,
+       "mark_missed": 4
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       0,
+       100
+      ],
+      "m8_like": [
+       0,
+       34
+      ],
+      "obstacles": [
+       0,
+       17
+      ],
+      "paths": [
+       0,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       1,
+       255
+      ],
+      "m8_like": [
+       1,
+       86
+      ],
+      "obstacles": [
+       0,
+       56
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       0,
+       140
+      ],
+      "m8_like": [
+       0,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       2,
+       250
+      ],
+      "m8_like": [
+       1,
+       96
+      ],
+      "obstacles": [
+       0,
+       54
+      ],
+      "paths": [
+       0,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     },
+     "vs_rule": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": null
+     }
+    }
+   }
+  },
+  "m11_warm": {
+   "pooled": {
+    "races:validation": {
+     "finished": [
+      595,
+      720
+     ],
+     "clean": 450,
+     "capsized": 65,
+     "capsized_strong": [
+      65,
+      240
+     ],
+     "fouls": [
+      355,
+      2260
+     ],
+     "by_band": {
+      "3-5": [
+       213,
+       240
+      ],
+      "5-7": [
+       234,
+       240
+      ],
+      "7-10": [
+       148,
+       240
+      ]
+     },
+     "reasons": {
+      "finished": 595,
+      "truncated": 18,
+      "mark_missed": 39,
+      "capsized": 65,
+      "out_of_bounds": 3
+     }
+    },
+    "races:test": {
+     "finished": [
+      1207,
+      1440
+     ],
+     "clean": 914,
+     "capsized": 91,
+     "capsized_strong": [
+      85,
+      490
+     ],
+     "fouls": [
+      707,
+      4250
+     ],
+     "by_band": {
+      "3-5": [
+       418,
+       480
+      ],
+      "5-7": [
+       453,
+       470
+      ],
+      "7-10": [
+       336,
+       490
+      ]
+     },
+     "reasons": {
+      "finished": 1207,
+      "mark_missed": 89,
+      "truncated": 45,
+      "capsized": 91,
+      "out_of_bounds": 8
+     }
+    },
+    "races:shift": {
+     "finished": [
+      1,
+      320
+     ],
+     "clean": 0,
+     "capsized": 81,
+     "capsized_strong": [
+      81,
+      160
+     ],
+     "fouls": [
+      25,
+      990
+     ],
+     "by_band": {
+      "3-5": [
+       1,
+       160
+      ],
+      "5-7": [
+       0,
+       0
+      ],
+      "7-10": [
+       0,
+       160
+      ]
+     },
+     "reasons": {
+      "truncated": 96,
+      "out_of_bounds": 125,
+      "capsized": 81,
+      "mark_missed": 17,
+      "finished": 1
+     }
+    },
+    "races:fresh_races": {
+     "finished": [
+      1219,
+      1440
+     ],
+     "clean": 979,
+     "capsized": 97,
+     "capsized_strong": [
+      94,
+      480
+     ],
+     "fouls": [
+      604,
+      4300
+     ],
+     "by_band": {
+      "3-5": [
+       432,
+       480
+      ],
+      "5-7": [
+       470,
+       480
+      ],
+      "7-10": [
+       317,
+       480
+      ]
+     },
+     "reasons": {
+      "finished": 1219,
+      "mark_missed": 75,
+      "capsized": 97,
+      "truncated": 35,
+      "out_of_bounds": 14
+     }
+    },
+    "paths:validation": {
+     "all": [
+      657,
+      1000
+     ],
+     "m8_like": [
+      285,
+      340
+     ],
+     "obstacles": [
+      87,
+      170
+     ],
+     "paths": [
+      118,
+      200
+     ]
+    },
+    "paths:test": {
+     "all": [
+      1585,
+      2550
+     ],
+     "m8_like": [
+      728,
+      860
+     ],
+     "obstacles": [
+      279,
+      560
+     ],
+     "paths": [
+      250,
+      500
+     ]
+    },
+    "paths:ref": {
+     "all": [
+      1277,
+      1400
+     ],
+     "m8_like": [
+      1277,
+      1400
+     ],
+     "obstacles": [
+      0,
+      0
+     ],
+     "paths": [
+      0,
+      0
+     ]
+    },
+    "paths:fresh_paths": {
+     "all": [
+      1558,
+      2500
+     ],
+     "m8_like": [
+      828,
+      960
+     ],
+     "obstacles": [
+      235,
+      540
+     ],
+     "paths": [
+      260,
+      500
+     ]
+    }
+   },
+   "bar": {
+    "capsized_7_10": [
+     [
+      94,
+      480
+     ],
+     false
+    ],
+    "fouls_per_rounding": [
+     [
+      604,
+      4300
+     ],
+     false
+    ],
+    "races_finished": [
+     [
+      1219,
+      1440
+     ],
+     false
+    ],
+    "m8_like": [
+     [
+      828,
+      960
+     ],
+     true
+    ],
+    "obstacles": [
+     [
+      235,
+      540
+     ],
+     false
+    ],
+    "nav2_lake": [
+     [
+      10,
+      8,
+      9,
+      10,
+      10,
+      9,
+      9,
+      8,
+      9,
+      8
+     ],
+     false
+    ],
+    "median_ratio_vs_m10": [
+     0.964559652413373,
+     true
+    ]
+   },
+   "bar_met": false,
+   "wins_vs_rule": [
+    979,
+    1440
+   ],
+   "nav2": {
+    "lake": [
+     10,
+     8,
+     9,
+     10,
+     10,
+     9,
+     9,
+     8,
+     9,
+     8
+    ],
+    "channels": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     9,
+     10,
+     9,
+     10,
+     10
+    ]
+   },
+   "runs": {
+    "m11_warm_s0": {
+     "ckpt": 40036433,
+     "races:validation": {
+      "finished": [
+       60,
+       72
+      ],
+      "clean": 47,
+      "capsized": 5,
+      "capsized_strong": [
+       5,
+       24
+      ],
+      "fouls": [
+       31,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        21,
+        24
+       ],
+       "5-7": [
+        22,
+        24
+       ],
+       "7-10": [
+        17,
+        24
+       ]
+      },
+      "reasons": {
+       "finished": 60,
+       "truncated": 2,
+       "mark_missed": 5,
+       "capsized": 5
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       121,
+       144
+      ],
+      "clean": 96,
+      "capsized": 7,
+      "capsized_strong": [
+       7,
+       49
+      ],
+      "fouls": [
+       44,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        37,
+        48
+       ],
+       "5-7": [
+        46,
+        47
+       ],
+       "7-10": [
+        38,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 121,
+       "mark_missed": 13,
+       "truncated": 3,
+       "capsized": 7
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 12,
+      "capsized_strong": [
+       12,
+       16
+      ],
+      "fouls": [
+       3,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "truncated": 10,
+       "out_of_bounds": 5,
+       "capsized": 12,
+       "mark_missed": 5
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       119,
+       144
+      ],
+      "clean": 95,
+      "capsized": 8,
+      "capsized_strong": [
+       8,
+       48
+      ],
+      "fouls": [
+       63,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        43,
+        48
+       ],
+       "5-7": [
+        46,
+        48
+       ],
+       "7-10": [
+        30,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 119,
+       "mark_missed": 16,
+       "capsized": 8,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       65,
+       100
+      ],
+      "m8_like": [
+       28,
+       34
+      ],
+      "obstacles": [
+       9,
+       17
+      ],
+      "paths": [
+       13,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       175,
+       255
+      ],
+      "m8_like": [
+       74,
+       86
+      ],
+      "obstacles": [
+       38,
+       56
+      ],
+      "paths": [
+       30,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       135,
+       140
+      ],
+      "m8_like": [
+       135,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       159,
+       250
+      ],
+      "m8_like": [
+       84,
+       96
+      ],
+      "obstacles": [
+       23,
+       54
+      ],
+      "paths": [
+       29,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 55,
+      "n": 144,
+      "median_ratio": 1.0958028111429092
+     },
+     "vs_rule": {
+      "wins": 95,
+      "n": 144,
+      "median_ratio": 0.5810798018310508
+     }
+    },
+    "m11_warm_s1": {
+     "ckpt": 20038181,
+     "races:validation": {
+      "finished": [
+       61,
+       72
+      ],
+      "clean": 51,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       24
+      ],
+      "fouls": [
+       27,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        22,
+        24
+       ],
+       "5-7": [
+        24,
+        24
+       ],
+       "7-10": [
+        15,
+        24
+       ]
+      },
+      "reasons": {
+       "mark_missed": 10,
+       "finished": 61,
+       "capsized": 1
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       126,
+       144
+      ],
+      "clean": 98,
+      "capsized": 2,
+      "capsized_strong": [
+       2,
+       49
+      ],
+      "fouls": [
+       44,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        46,
+        48
+       ],
+       "5-7": [
+        47,
+        47
+       ],
+       "7-10": [
+        33,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 126,
+       "mark_missed": 13,
+       "out_of_bounds": 3,
+       "capsized": 2
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 5,
+      "capsized_strong": [
+       5,
+       16
+      ],
+      "fouls": [
+       2,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 20,
+       "truncated": 5,
+       "capsized": 5,
+       "mark_missed": 2
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       129,
+       144
+      ],
+      "clean": 101,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       48
+      ],
+      "fouls": [
+       52,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        47,
+        48
+       ],
+       "5-7": [
+        48,
+        48
+       ],
+       "7-10": [
+        34,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 129,
+       "mark_missed": 12,
+       "out_of_bounds": 2,
+       "capsized": 1
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       70,
+       100
+      ],
+      "m8_like": [
+       28,
+       34
+      ],
+      "obstacles": [
+       11,
+       17
+      ],
+      "paths": [
+       14,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       164,
+       255
+      ],
+      "m8_like": [
+       72,
+       86
+      ],
+      "obstacles": [
+       31,
+       56
+      ],
+      "paths": [
+       26,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       132,
+       140
+      ],
+      "m8_like": [
+       132,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       160,
+       250
+      ],
+      "m8_like": [
+       80,
+       96
+      ],
+      "obstacles": [
+       27,
+       54
+      ],
+      "paths": [
+       24,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 83,
+      "n": 144,
+      "median_ratio": 0.9578930731640638
+     },
+     "vs_rule": {
+      "wins": 101,
+      "n": 144,
+      "median_ratio": 0.44393256159289624
+     }
+    },
+    "m11_warm_s2": {
+     "ckpt": 36029892,
+     "races:validation": {
+      "finished": [
+       66,
+       72
+      ],
+      "clean": 53,
+      "capsized": 5,
+      "capsized_strong": [
+       5,
+       24
+      ],
+      "fouls": [
+       18,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        23,
+        24
+       ],
+       "5-7": [
+        24,
+        24
+       ],
+       "7-10": [
+        19,
+        24
+       ]
+      },
+      "reasons": {
+       "mark_missed": 1,
+       "finished": 66,
+       "capsized": 5
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       135,
+       144
+      ],
+      "clean": 111,
+      "capsized": 6,
+      "capsized_strong": [
+       6,
+       49
+      ],
+      "fouls": [
+       42,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        48,
+        48
+       ],
+       "5-7": [
+        47,
+        47
+       ],
+       "7-10": [
+        40,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 135,
+       "mark_missed": 3,
+       "capsized": 6
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 10,
+      "capsized_strong": [
+       10,
+       16
+      ],
+      "fouls": [
+       4,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 10,
+       "truncated": 12,
+       "capsized": 10
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       131,
+       144
+      ],
+      "clean": 113,
+      "capsized": 8,
+      "capsized_strong": [
+       8,
+       48
+      ],
+      "fouls": [
+       33,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        46,
+        48
+       ],
+       "5-7": [
+        48,
+        48
+       ],
+       "7-10": [
+        37,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 131,
+       "mark_missed": 5,
+       "capsized": 8
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       64,
+       100
+      ],
+      "m8_like": [
+       30,
+       34
+      ],
+      "obstacles": [
+       6,
+       17
+      ],
+      "paths": [
+       12,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       171,
+       255
+      ],
+      "m8_like": [
+       74,
+       86
+      ],
+      "obstacles": [
+       36,
+       56
+      ],
+      "paths": [
+       30,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       132,
+       140
+      ],
+      "m8_like": [
+       132,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       172,
+       250
+      ],
+      "m8_like": [
+       87,
+       96
+      ],
+      "obstacles": [
+       29,
+       54
+      ],
+      "paths": [
+       29,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 107,
+      "n": 144,
+      "median_ratio": 0.8879321544955623
+     },
+     "vs_rule": {
+      "wins": 113,
+      "n": 144,
+      "median_ratio": 0.4339065137855095
+     }
+    },
+    "m11_warm_s3": {
+     "ckpt": 24007482,
+     "races:validation": {
+      "finished": [
+       64,
+       72
+      ],
+      "clean": 52,
+      "capsized": 3,
+      "capsized_strong": [
+       3,
+       24
+      ],
+      "fouls": [
+       24,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        22,
+        24
+       ],
+       "5-7": [
+        24,
+        24
+       ],
+       "7-10": [
+        18,
+        24
+       ]
+      },
+      "reasons": {
+       "finished": 64,
+       "mark_missed": 4,
+       "capsized": 3,
+       "truncated": 1
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       133,
+       144
+      ],
+      "clean": 109,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       49
+      ],
+      "fouls": [
+       48,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        44,
+        48
+       ],
+       "5-7": [
+        47,
+        47
+       ],
+       "7-10": [
+        42,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 133,
+       "out_of_bounds": 2,
+       "mark_missed": 8,
+       "capsized": 1
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 2,
+      "capsized_strong": [
+       2,
+       16
+      ],
+      "fouls": [
+       1,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 19,
+       "truncated": 8,
+       "mark_missed": 3,
+       "capsized": 2
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       132,
+       144
+      ],
+      "clean": 120,
+      "capsized": 4,
+      "capsized_strong": [
+       4,
+       48
+      ],
+      "fouls": [
+       25,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        47,
+        48
+       ],
+       "5-7": [
+        48,
+        48
+       ],
+       "7-10": [
+        37,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 132,
+       "mark_missed": 8,
+       "capsized": 4
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       69,
+       100
+      ],
+      "m8_like": [
+       30,
+       34
+      ],
+      "obstacles": [
+       9,
+       17
+      ],
+      "paths": [
+       11,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       160,
+       255
+      ],
+      "m8_like": [
+       72,
+       86
+      ],
+      "obstacles": [
+       29,
+       56
+      ],
+      "paths": [
+       27,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       129,
+       140
+      ],
+      "m8_like": [
+       129,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       151,
+       250
+      ],
+      "m8_like": [
+       84,
+       96
+      ],
+      "obstacles": [
+       22,
+       54
+      ],
+      "paths": [
+       24,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 96,
+      "n": 144,
+      "median_ratio": 0.9658802971969791
+     },
+     "vs_rule": {
+      "wins": 120,
+      "n": 144,
+      "median_ratio": 0.45807428837685626
+     }
+    },
+    "m11_warm_s4": {
+     "ckpt": 40037616,
+     "races:validation": {
+      "finished": [
+       53,
+       72
+      ],
+      "clean": 42,
+      "capsized": 18,
+      "capsized_strong": [
+       18,
+       24
+      ],
+      "fouls": [
+       25,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        23,
+        24
+       ],
+       "5-7": [
+        24,
+        24
+       ],
+       "7-10": [
+        6,
+        24
+       ]
+      },
+      "reasons": {
+       "finished": 53,
+       "capsized": 18,
+       "truncated": 1
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       107,
+       144
+      ],
+      "clean": 88,
+      "capsized": 35,
+      "capsized_strong": [
+       32,
+       49
+      ],
+      "fouls": [
+       44,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        46,
+        48
+       ],
+       "5-7": [
+        44,
+        47
+       ],
+       "7-10": [
+        17,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 107,
+       "capsized": 35,
+       "mark_missed": 1,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 3,
+      "capsized_strong": [
+       3,
+       16
+      ],
+      "fouls": [
+       1,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 16,
+       "truncated": 12,
+       "capsized": 3,
+       "mark_missed": 1
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       112,
+       144
+      ],
+      "clean": 100,
+      "capsized": 31,
+      "capsized_strong": [
+       28,
+       48
+      ],
+      "fouls": [
+       38,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        47,
+        48
+       ],
+       "5-7": [
+        45,
+        48
+       ],
+       "7-10": [
+        20,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 112,
+       "capsized": 31,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       60,
+       100
+      ],
+      "m8_like": [
+       27,
+       34
+      ],
+      "obstacles": [
+       8,
+       17
+      ],
+      "paths": [
+       12,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       147,
+       255
+      ],
+      "m8_like": [
+       75,
+       86
+      ],
+      "obstacles": [
+       23,
+       56
+      ],
+      "paths": [
+       19,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       114,
+       140
+      ],
+      "m8_like": [
+       114,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       155,
+       250
+      ],
+      "m8_like": [
+       84,
+       96
+      ],
+      "obstacles": [
+       23,
+       54
+      ],
+      "paths": [
+       24,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 74,
+      "n": 144,
+      "median_ratio": 0.9591334141775945
+     },
+     "vs_rule": {
+      "wins": 100,
+      "n": 144,
+      "median_ratio": 0.5426049761863567
+     }
+    },
+    "m11_warm_s5": {
+     "ckpt": 40037639,
+     "races:validation": {
+      "finished": [
+       55,
+       72
+      ],
+      "clean": 33,
+      "capsized": 9,
+      "capsized_strong": [
+       9,
+       24
+      ],
+      "fouls": [
+       68,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        19,
+        24
+       ],
+       "5-7": [
+        24,
+        24
+       ],
+       "7-10": [
+        12,
+        24
+       ]
+      },
+      "reasons": {
+       "finished": 55,
+       "capsized": 9,
+       "truncated": 2,
+       "mark_missed": 6
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       113,
+       144
+      ],
+      "clean": 63,
+      "capsized": 17,
+      "capsized_strong": [
+       15,
+       49
+      ],
+      "fouls": [
+       154,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        43,
+        48
+       ],
+       "5-7": [
+        43,
+        47
+       ],
+       "7-10": [
+        27,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 113,
+       "mark_missed": 13,
+       "capsized": 17,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 5,
+      "capsized_strong": [
+       5,
+       16
+      ],
+      "fouls": [
+       2,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 13,
+       "capsized": 5,
+       "truncated": 9,
+       "mark_missed": 5
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       119,
+       144
+      ],
+      "clean": 72,
+      "capsized": 11,
+      "capsized_strong": [
+       11,
+       48
+      ],
+      "fouls": [
+       137,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        41,
+        48
+       ],
+       "5-7": [
+        48,
+        48
+       ],
+       "7-10": [
+        30,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 119,
+       "mark_missed": 8,
+       "capsized": 11,
+       "out_of_bounds": 4,
+       "truncated": 2
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       68,
+       100
+      ],
+      "m8_like": [
+       29,
+       34
+      ],
+      "obstacles": [
+       11,
+       17
+      ],
+      "paths": [
+       12,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       165,
+       255
+      ],
+      "m8_like": [
+       74,
+       86
+      ],
+      "obstacles": [
+       31,
+       56
+      ],
+      "paths": [
+       24,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       135,
+       140
+      ],
+      "m8_like": [
+       135,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       164,
+       250
+      ],
+      "m8_like": [
+       82,
+       96
+      ],
+      "obstacles": [
+       31,
+       54
+      ],
+      "paths": [
+       26,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 61,
+      "n": 144,
+      "median_ratio": 0.9907039544709264
+     },
+     "vs_rule": {
+      "wins": 72,
+      "n": 144,
+      "median_ratio": 0.4810737095133333
+     }
+    },
+    "m11_warm_s6": {
+     "ckpt": 32027224,
+     "races:validation": {
+      "finished": [
+       63,
+       72
+      ],
+      "clean": 39,
+      "capsized": 7,
+      "capsized_strong": [
+       7,
+       24
+      ],
+      "fouls": [
+       57,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        24,
+        24
+       ],
+       "5-7": [
+        24,
+        24
+       ],
+       "7-10": [
+        15,
+        24
+       ]
+      },
+      "reasons": {
+       "finished": 63,
+       "capsized": 7,
+       "mark_missed": 1,
+       "out_of_bounds": 1
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       126,
+       144
+      ],
+      "clean": 85,
+      "capsized": 9,
+      "capsized_strong": [
+       8,
+       49
+      ],
+      "fouls": [
+       99,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        47,
+        48
+       ],
+       "5-7": [
+        46,
+        47
+       ],
+       "7-10": [
+        33,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 126,
+       "capsized": 9,
+       "mark_missed": 8,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 11,
+      "capsized_strong": [
+       11,
+       16
+      ],
+      "fouls": [
+       3,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 13,
+       "capsized": 11,
+       "truncated": 8
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       124,
+       144
+      ],
+      "clean": 91,
+      "capsized": 6,
+      "capsized_strong": [
+       6,
+       48
+      ],
+      "fouls": [
+       72,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        46,
+        48
+       ],
+       "5-7": [
+        47,
+        48
+       ],
+       "7-10": [
+        31,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 124,
+       "capsized": 6,
+       "mark_missed": 10,
+       "out_of_bounds": 3,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       67,
+       100
+      ],
+      "m8_like": [
+       28,
+       34
+      ],
+      "obstacles": [
+       6,
+       17
+      ],
+      "paths": [
+       12,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       166,
+       255
+      ],
+      "m8_like": [
+       79,
+       86
+      ],
+      "obstacles": [
+       22,
+       56
+      ],
+      "paths": [
+       26,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       137,
+       140
+      ],
+      "m8_like": [
+       137,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       168,
+       250
+      ],
+      "m8_like": [
+       88,
+       96
+      ],
+      "obstacles": [
+       24,
+       54
+      ],
+      "paths": [
+       30,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 77,
+      "n": 144,
+      "median_ratio": 0.9571759792243799
+     },
+     "vs_rule": {
+      "wins": 91,
+      "n": 144,
+      "median_ratio": 0.5474164791815833
+     }
+    },
+    "m11_warm_s7": {
+     "ckpt": 28014392,
+     "races:validation": {
+      "finished": [
+       65,
+       72
+      ],
+      "clean": 57,
+      "capsized": 4,
+      "capsized_strong": [
+       4,
+       24
+      ],
+      "fouls": [
+       16,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        23,
+        24
+       ],
+       "5-7": [
+        24,
+        24
+       ],
+       "7-10": [
+        18,
+        24
+       ]
+      },
+      "reasons": {
+       "finished": 65,
+       "capsized": 4,
+       "mark_missed": 2,
+       "out_of_bounds": 1
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       131,
+       144
+      ],
+      "clean": 108,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       49
+      ],
+      "fouls": [
+       49,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        47,
+        48
+       ],
+       "5-7": [
+        46,
+        47
+       ],
+       "7-10": [
+        38,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 131,
+       "mark_missed": 9,
+       "out_of_bounds": 3,
+       "capsized": 1
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       1,
+       32
+      ],
+      "clean": 0,
+      "capsized": 10,
+      "capsized_strong": [
+       10,
+       16
+      ],
+      "fouls": [
+       6,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        1,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "truncated": 10,
+       "out_of_bounds": 10,
+       "capsized": 10,
+       "finished": 1,
+       "mark_missed": 1
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       129,
+       144
+      ],
+      "clean": 113,
+      "capsized": 7,
+      "capsized_strong": [
+       7,
+       48
+      ],
+      "fouls": [
+       33,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        47,
+        48
+       ],
+       "5-7": [
+        47,
+        48
+       ],
+       "7-10": [
+        35,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 129,
+       "out_of_bounds": 4,
+       "capsized": 7,
+       "mark_missed": 3,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       73,
+       100
+      ],
+      "m8_like": [
+       32,
+       34
+      ],
+      "obstacles": [
+       10,
+       17
+      ],
+      "paths": [
+       13,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       148,
+       255
+      ],
+      "m8_like": [
+       73,
+       86
+      ],
+      "obstacles": [
+       23,
+       56
+      ],
+      "paths": [
+       22,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       136,
+       140
+      ],
+      "m8_like": [
+       136,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       153,
+       250
+      ],
+      "m8_like": [
+       83,
+       96
+      ],
+      "obstacles": [
+       24,
+       54
+      ],
+      "paths": [
+       25,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 99,
+      "n": 144,
+      "median_ratio": 0.9604634665405587
+     },
+     "vs_rule": {
+      "wins": 113,
+      "n": 144,
+      "median_ratio": 0.4756738907315585
+     }
+    },
+    "m11_warm_s8": {
+     "ckpt": 40003099,
+     "races:validation": {
+      "finished": [
+       66,
+       72
+      ],
+      "clean": 52,
+      "capsized": 4,
+      "capsized_strong": [
+       4,
+       24
+      ],
+      "fouls": [
+       21,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        23,
+        24
+       ],
+       "5-7": [
+        24,
+        24
+       ],
+       "7-10": [
+        19,
+        24
+       ]
+      },
+      "reasons": {
+       "finished": 66,
+       "capsized": 4,
+       "truncated": 1,
+       "out_of_bounds": 1
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       138,
+       144
+      ],
+      "clean": 114,
+      "capsized": 1,
+      "capsized_strong": [
+       1,
+       49
+      ],
+      "fouls": [
+       44,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        46,
+        48
+       ],
+       "5-7": [
+        47,
+        47
+       ],
+       "7-10": [
+        45,
+        49
+       ]
+      },
+      "reasons": {
+       "finished": 138,
+       "capsized": 1,
+       "mark_missed": 3,
+       "truncated": 2
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 7,
+      "capsized_strong": [
+       7,
+       16
+      ],
+      "fouls": [
+       0,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "out_of_bounds": 19,
+       "capsized": 7,
+       "truncated": 6
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       131,
+       144
+      ],
+      "clean": 122,
+      "capsized": 7,
+      "capsized_strong": [
+       7,
+       48
+      ],
+      "fouls": [
+       18,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        46,
+        48
+       ],
+       "5-7": [
+        48,
+        48
+       ],
+       "7-10": [
+        37,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 131,
+       "mark_missed": 4,
+       "capsized": 7,
+       "out_of_bounds": 1,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       69,
+       100
+      ],
+      "m8_like": [
+       30,
+       34
+      ],
+      "obstacles": [
+       9,
+       17
+      ],
+      "paths": [
+       12,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       166,
+       255
+      ],
+      "m8_like": [
+       78,
+       86
+      ],
+      "obstacles": [
+       28,
+       56
+      ],
+      "paths": [
+       27,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       139,
+       140
+      ],
+      "m8_like": [
+       139,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       166,
+       250
+      ],
+      "m8_like": [
+       91,
+       96
+      ],
+      "obstacles": [
+       18,
+       54
+      ],
+      "paths": [
+       30,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 84,
+      "n": 144,
+      "median_ratio": 0.9739780810923413
+     },
+     "vs_rule": {
+      "wins": 122,
+      "n": 144,
+      "median_ratio": 0.5099945034653994
+     }
+    },
+    "m11_warm_s9": {
+     "ckpt": 40021914,
+     "races:validation": {
+      "finished": [
+       42,
+       72
+      ],
+      "clean": 24,
+      "capsized": 9,
+      "capsized_strong": [
+       9,
+       24
+      ],
+      "fouls": [
+       68,
+       226
+      ],
+      "by_band": {
+       "3-5": [
+        13,
+        24
+       ],
+       "5-7": [
+        20,
+        24
+       ],
+       "7-10": [
+        9,
+        24
+       ]
+      },
+      "reasons": {
+       "truncated": 11,
+       "finished": 42,
+       "capsized": 9,
+       "mark_missed": 10
+      },
+      "exact": 72
+     },
+     "races:test": {
+      "finished": [
+       77,
+       144
+      ],
+      "clean": 42,
+      "capsized": 12,
+      "capsized_strong": [
+       12,
+       49
+      ],
+      "fouls": [
+       139,
+       425
+      ],
+      "by_band": {
+       "3-5": [
+        14,
+        48
+       ],
+       "5-7": [
+        40,
+        47
+       ],
+       "7-10": [
+        23,
+        49
+       ]
+      },
+      "reasons": {
+       "truncated": 37,
+       "finished": 77,
+       "mark_missed": 18,
+       "capsized": 12
+      },
+      "exact": 144
+     },
+     "races:shift": {
+      "finished": [
+       0,
+       32
+      ],
+      "clean": 0,
+      "capsized": 16,
+      "capsized_strong": [
+       16,
+       16
+      ],
+      "fouls": [
+       3,
+       99
+      ],
+      "by_band": {
+       "3-5": [
+        0,
+        16
+       ],
+       "5-7": [
+        0,
+        0
+       ],
+       "7-10": [
+        0,
+        16
+       ]
+      },
+      "reasons": {
+       "truncated": 16,
+       "capsized": 16
+      },
+      "exact": 32
+     },
+     "races:fresh_races": {
+      "finished": [
+       93,
+       144
+      ],
+      "clean": 52,
+      "capsized": 14,
+      "capsized_strong": [
+       14,
+       48
+      ],
+      "fouls": [
+       133,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        22,
+        48
+       ],
+       "5-7": [
+        45,
+        48
+       ],
+       "7-10": [
+        26,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 93,
+       "truncated": 28,
+       "mark_missed": 9,
+       "capsized": 14
+      },
+      "exact": 144
+     },
+     "paths:validation": {
+      "all": [
+       52,
+       100
+      ],
+      "m8_like": [
+       23,
+       34
+      ],
+      "obstacles": [
+       8,
+       17
+      ],
+      "paths": [
+       7,
+       20
+      ],
+      "exact": 100
+     },
+     "paths:test": {
+      "all": [
+       123,
+       255
+      ],
+      "m8_like": [
+       57,
+       86
+      ],
+      "obstacles": [
+       18,
+       56
+      ],
+      "paths": [
+       19,
+       50
+      ],
+      "exact": 255
+     },
+     "paths:ref": {
+      "all": [
+       88,
+       140
+      ],
+      "m8_like": [
+       88,
+       140
+      ],
+      "obstacles": [
+       0,
+       0
+      ],
+      "paths": [
+       0,
+       0
+      ],
+      "exact": 140
+     },
+     "paths:fresh_paths": {
+      "all": [
+       110,
+       250
+      ],
+      "m8_like": [
+       65,
+       96
+      ],
+      "obstacles": [
+       14,
+       54
+      ],
+      "paths": [
+       19,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 49,
+      "n": 144,
+      "median_ratio": 0.98464900943728
+     },
+     "vs_rule": {
+      "wins": 52,
+      "n": 144,
+      "median_ratio": 1.270705194427617
+     }
+    }
+   }
+  },
+  "m10_ppo": {
+   "pooled": {
+    "races:fresh_races": {
+     "finished": [
+      940,
+      1440
+     ],
+     "clean": 686,
+     "capsized": 239,
+     "capsized_strong": [
+      214,
+      480
+     ],
+     "fouls": [
+      709,
+      4300
+     ],
+     "by_band": {
+      "3-5": [
+       384,
+       480
+      ],
+      "5-7": [
+       401,
+       480
+      ],
+      "7-10": [
+       155,
+       480
+      ]
+     },
+     "reasons": {
+      "finished": 940,
+      "mark_missed": 129,
+      "capsized": 239,
+      "truncated": 98,
+      "out_of_bounds": 34
+     }
+    },
+    "paths:fresh_paths": {
+     "all": [
+      1359,
+      2500
+     ],
+     "m8_like": [
+      762,
+      960
+     ],
+     "obstacles": [
+      198,
+      540
+     ],
+     "paths": [
+      193,
+      500
+     ]
+    }
+   },
+   "bar": {
+    "capsized_7_10": [
+     [
+      214,
+      480
+     ],
+     false
+    ],
+    "fouls_per_rounding": [
+     [
+      709,
+      4300
+     ],
+     false
+    ],
+    "races_finished": [
+     [
+      940,
+      1440
+     ],
+     false
+    ],
+    "m8_like": [
+     [
+      762,
+      960
+     ],
+     false
+    ],
+    "obstacles": [
+     [
+      198,
+      540
+     ],
+     false
+    ],
+    "median_ratio_vs_m10": [
+     1.0,
+     true
+    ]
+   },
+   "bar_met": false,
+   "wins_vs_rule": [
+    686,
+    1440
+   ],
+   "nav2": {},
+   "runs": {
+    "m10_ppo_s0": {
+     "ckpt": 40040582,
+     "races:fresh_races": {
+      "finished": [
+       91,
+       144
+      ],
+      "clean": 52,
+      "capsized": 17,
+      "capsized_strong": [
+       16,
+       48
+      ],
+      "fouls": [
+       120,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        35,
+        48
+       ],
+       "5-7": [
+        42,
+        48
+       ],
+       "7-10": [
+        14,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 91,
+       "mark_missed": 34,
+       "capsized": 17,
+       "truncated": 2
+      },
+      "exact": 144
+     },
+     "paths:fresh_paths": {
+      "all": [
+       121,
+       250
+      ],
+      "m8_like": [
+       65,
+       96
+      ],
+      "obstacles": [
+       21,
+       54
+      ],
+      "paths": [
+       19,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": 1.0
+     },
+     "vs_rule": {
+      "wins": 52,
+      "n": 144,
+      "median_ratio": 0.5338444804840037
+     }
+    },
+    "m10_ppo_s1": {
+     "ckpt": 16007220,
+     "races:fresh_races": {
+      "finished": [
+       118,
+       144
+      ],
+      "clean": 98,
+      "capsized": 14,
+      "capsized_strong": [
+       14,
+       48
+      ],
+      "fouls": [
+       32,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        48,
+        48
+       ],
+       "5-7": [
+        48,
+        48
+       ],
+       "7-10": [
+        22,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 118,
+       "out_of_bounds": 9,
+       "capsized": 14,
+       "mark_missed": 3
+      },
+      "exact": 144
+     },
+     "paths:fresh_paths": {
+      "all": [
+       145,
+       250
+      ],
+      "m8_like": [
+       81,
+       96
+      ],
+      "obstacles": [
+       19,
+       54
+      ],
+      "paths": [
+       20,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": 1.0
+     },
+     "vs_rule": {
+      "wins": 98,
+      "n": 144,
+      "median_ratio": 0.5536446742181939
+     }
+    },
+    "m10_ppo_s2": {
+     "ckpt": 36028111,
+     "races:fresh_races": {
+      "finished": [
+       102,
+       144
+      ],
+      "clean": 75,
+      "capsized": 26,
+      "capsized_strong": [
+       23,
+       48
+      ],
+      "fouls": [
+       54,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        45,
+        48
+       ],
+       "5-7": [
+        42,
+        48
+       ],
+       "7-10": [
+        15,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 102,
+       "mark_missed": 12,
+       "capsized": 26,
+       "out_of_bounds": 3,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "paths:fresh_paths": {
+      "all": [
+       145,
+       250
+      ],
+      "m8_like": [
+       75,
+       96
+      ],
+      "obstacles": [
+       26,
+       54
+      ],
+      "paths": [
+       24,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": 1.0
+     },
+     "vs_rule": {
+      "wins": 75,
+      "n": 144,
+      "median_ratio": 0.5994096221878353
+     }
+    },
+    "m10_ppo_s3": {
+     "ckpt": 40000197,
+     "races:fresh_races": {
+      "finished": [
+       110,
+       144
+      ],
+      "clean": 102,
+      "capsized": 13,
+      "capsized_strong": [
+       13,
+       48
+      ],
+      "fouls": [
+       20,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        41,
+        48
+       ],
+       "5-7": [
+        47,
+        48
+       ],
+       "7-10": [
+        22,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 110,
+       "out_of_bounds": 8,
+       "mark_missed": 12,
+       "capsized": 13,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "paths:fresh_paths": {
+      "all": [
+       131,
+       250
+      ],
+      "m8_like": [
+       80,
+       96
+      ],
+      "obstacles": [
+       17,
+       54
+      ],
+      "paths": [
+       14,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": 1.0
+     },
+     "vs_rule": {
+      "wins": 102,
+      "n": 144,
+      "median_ratio": 0.5586310931802476
+     }
+    },
+    "m10_ppo_s4": {
+     "ckpt": 12036145,
+     "races:fresh_races": {
+      "finished": [
+       91,
+       144
+      ],
+      "clean": 73,
+      "capsized": 39,
+      "capsized_strong": [
+       33,
+       48
+      ],
+      "fouls": [
+       68,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        43,
+        48
+       ],
+       "5-7": [
+        40,
+        48
+       ],
+       "7-10": [
+        8,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 91,
+       "truncated": 3,
+       "mark_missed": 9,
+       "capsized": 39,
+       "out_of_bounds": 2
+      },
+      "exact": 144
+     },
+     "paths:fresh_paths": {
+      "all": [
+       139,
+       250
+      ],
+      "m8_like": [
+       79,
+       96
+      ],
+      "obstacles": [
+       19,
+       54
+      ],
+      "paths": [
+       19,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": 1.0
+     },
+     "vs_rule": {
+      "wins": 73,
+      "n": 144,
+      "median_ratio": 0.6131508337011956
+     }
+    },
+    "m10_ppo_s5": {
+     "ckpt": 32015845,
+     "races:fresh_races": {
+      "finished": [
+       93,
+       144
+      ],
+      "clean": 47,
+      "capsized": 28,
+      "capsized_strong": [
+       23,
+       48
+      ],
+      "fouls": [
+       163,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        37,
+        48
+       ],
+       "5-7": [
+        42,
+        48
+       ],
+       "7-10": [
+        14,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 93,
+       "mark_missed": 19,
+       "capsized": 28,
+       "out_of_bounds": 2,
+       "truncated": 2
+      },
+      "exact": 144
+     },
+     "paths:fresh_paths": {
+      "all": [
+       133,
+       250
+      ],
+      "m8_like": [
+       71,
+       96
+      ],
+      "obstacles": [
+       23,
+       54
+      ],
+      "paths": [
+       18,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": 1.0
+     },
+     "vs_rule": {
+      "wins": 47,
+      "n": 144,
+      "median_ratio": 0.5695104258833571
+     }
+    },
+    "m10_ppo_s6": {
+     "ckpt": 32017577,
+     "races:fresh_races": {
+      "finished": [
+       100,
+       144
+      ],
+      "clean": 55,
+      "capsized": 17,
+      "capsized_strong": [
+       17,
+       48
+      ],
+      "fouls": [
+       100,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        41,
+        48
+       ],
+       "5-7": [
+        43,
+        48
+       ],
+       "7-10": [
+        16,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 100,
+       "out_of_bounds": 4,
+       "mark_missed": 22,
+       "capsized": 17,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "paths:fresh_paths": {
+      "all": [
+       143,
+       250
+      ],
+      "m8_like": [
+       83,
+       96
+      ],
+      "obstacles": [
+       21,
+       54
+      ],
+      "paths": [
+       22,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": 1.0
+     },
+     "vs_rule": {
+      "wins": 55,
+      "n": 144,
+      "median_ratio": 0.6048548340313588
+     }
+    },
+    "m10_ppo_s7": {
+     "ckpt": 36029011,
+     "races:fresh_races": {
+      "finished": [
+       116,
+       144
+      ],
+      "clean": 91,
+      "capsized": 19,
+      "capsized_strong": [
+       18,
+       48
+      ],
+      "fouls": [
+       55,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        45,
+        48
+       ],
+       "5-7": [
+        45,
+        48
+       ],
+       "7-10": [
+        26,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 116,
+       "mark_missed": 7,
+       "capsized": 19,
+       "out_of_bounds": 1,
+       "truncated": 1
+      },
+      "exact": 144
+     },
+     "paths:fresh_paths": {
+      "all": [
+       141,
+       250
+      ],
+      "m8_like": [
+       81,
+       96
+      ],
+      "obstacles": [
+       18,
+       54
+      ],
+      "paths": [
+       21,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": 1.0
+     },
+     "vs_rule": {
+      "wins": 91,
+      "n": 144,
+      "median_ratio": 0.5412939022633932
+     }
+    },
+    "m10_ppo_s8": {
+     "ckpt": 4011999,
+     "races:fresh_races": {
+      "finished": [
+       104,
+       144
+      ],
+      "clean": 84,
+      "capsized": 23,
+      "capsized_strong": [
+       21,
+       48
+      ],
+      "fouls": [
+       46,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        40,
+        48
+       ],
+       "5-7": [
+        46,
+        48
+       ],
+       "7-10": [
+        18,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 104,
+       "truncated": 6,
+       "out_of_bounds": 4,
+       "capsized": 23,
+       "mark_missed": 7
+      },
+      "exact": 144
+     },
+     "paths:fresh_paths": {
+      "all": [
+       158,
+       250
+      ],
+      "m8_like": [
+       87,
+       96
+      ],
+      "obstacles": [
+       20,
+       54
+      ],
+      "paths": [
+       24,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": 1.0
+     },
+     "vs_rule": {
+      "wins": 84,
+      "n": 144,
+      "median_ratio": 0.6004408100636548
+     }
+    },
+    "m10_ppo_s9": {
+     "ckpt": 0,
+     "races:fresh_races": {
+      "finished": [
+       15,
+       144
+      ],
+      "clean": 9,
+      "capsized": 43,
+      "capsized_strong": [
+       36,
+       48
+      ],
+      "fouls": [
+       51,
+       430
+      ],
+      "by_band": {
+       "3-5": [
+        9,
+        48
+       ],
+       "5-7": [
+        6,
+        48
+       ],
+       "7-10": [
+        0,
+        48
+       ]
+      },
+      "reasons": {
+       "finished": 15,
+       "truncated": 81,
+       "capsized": 43,
+       "mark_missed": 4,
+       "out_of_bounds": 1
+      },
+      "exact": 144
+     },
+     "paths:fresh_paths": {
+      "all": [
+       103,
+       250
+      ],
+      "m8_like": [
+       60,
+       96
+      ],
+      "obstacles": [
+       14,
+       54
+      ],
+      "paths": [
+       12,
+       50
+      ],
+      "exact": 250
+     },
+     "vs_ref": {
+      "wins": 0,
+      "n": 144,
+      "median_ratio": 1.0
+     },
+     "vs_rule": {
+      "wins": 9,
+      "n": 144,
+      "median_ratio": 1.4358417327596866
+     }
+    }
+   }
+  }
+ },
+ "m9_ppo_fresh_paths": {
+  "all": [
+   1454,
+   2500
+  ],
+  "m8_like": [
+   806,
+   960
+  ],
+  "obstacles": [
+   216,
+   540
+  ],
+  "paths": [
+   223,
+   500
+  ]
+ },
+ "rule_sailor_fresh_races": {
+  "finished": [
+   100,
+   144
+  ],
+  "capsized": 0
+ },
+ "feasibility": {
+  "rule|9.0|rounding": {
+   "finished": 7,
+   "capsized": 0,
+   "n": 8
+  },
+  "rule|9.0|short": {
+   "finished": 3,
+   "capsized": 0,
+   "n": 8
+  },
+  "rule|10.0|rounding": {
+   "finished": 4,
+   "capsized": 0,
+   "n": 8
+  },
+  "rule|10.0|short": {
+   "finished": 5,
+   "capsized": 0,
+   "n": 8
+  },
+  "planner|W10|9.0|upwind": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|W10|9.0|close": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|W10|9.0|reach": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|W10|9.0|broad": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|W10|9.0|run": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|W10|10.0|upwind": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|W10|10.0|close": {
+   "finished": 0,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|W10|10.0|reach": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|W10|10.0|broad": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  },
+  "planner|W10|10.0|run": {
+   "finished": 2,
+   "capsized": 0,
+   "n": 2
+  }
+ },
+ "pilots_block_panel": {
+  "b_base_s100": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "b_base_s101": [
+   0,
+   0,
+   1,
+   2,
+   4,
+   4,
+   1,
+   1,
+   4,
+   1,
+   1,
+   0,
+   1
+  ],
+  "b_base_s102": [
+   0,
+   1,
+   1,
+   1,
+   3,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1
+  ],
+  "b_obst_s100": [
+   0,
+   6,
+   17,
+   15,
+   20,
+   30,
+   29,
+   29,
+   27,
+   37,
+   38,
+   30,
+   35
+  ],
+  "b_obst_s101": [
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   2,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "b_obst_s102": [
+   0,
+   11,
+   10,
+   9,
+   10,
+   19,
+   18,
+   20,
+   31,
+   25,
+   25,
+   19,
+   23
+  ],
+  "b_strong_s100": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "b_strong_s101": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   2,
+   0
+  ],
+  "b_strong_s102": [
+   0,
+   4,
+   14,
+   31,
+   27,
+   27,
+   37,
+   29,
+   31,
+   33,
+   30,
+   41,
+   41
+  ],
+  "b_warm_s100": [
+   41,
+   41,
+   43,
+   43,
+   43,
+   43,
+   46,
+   45,
+   46,
+   46,
+   40,
+   45,
+   47
+  ],
+  "b_warm_s101": [
+   41,
+   41,
+   44,
+   44,
+   44,
+   48,
+   50,
+   45,
+   47,
+   48,
+   50,
+   47,
+   48
+  ],
+  "b_warm_s102": [
+   46,
+   45,
+   47,
+   46,
+   42,
+   45,
+   47,
+   47,
+   44,
+   47,
+   48,
+   50,
+   46
+  ]
+ },
+ "p4_logs": {
+  "b_base_s100": [
+   "b_base_s100 panel 0/48 exact 48",
+   "b_base_s100 panel {'all': [1, 50], 'm8_like': [0, 23], 'obstacles': [0, 9], 'paths': [0, 10]} exact 50"
+  ],
+  "b_base_s101": [
+   "b_base_s101 panel 0/48 exact 48",
+   "b_base_s101 panel {'all': [3, 50], 'm8_like': [2, 23], 'obstacles': [0, 9], 'paths': [0, 10]} exact 50"
+  ],
+  "b_base_s102": [
+   "b_base_s102 panel 0/48 exact 48",
+   "b_base_s102 panel {'all': [0, 50], 'm8_like': [0, 23], 'obstacles': [0, 9], 'paths': [0, 10]} exact 50"
+  ],
+  "b_obst_s100": [
+   "b_obst_s100 panel 8/48 exact 48",
+   "b_obst_s100 panel {'all': [20, 50], 'm8_like': [13, 23], 'obstacles': [2, 9], 'paths': [3, 10]} exact 50"
+  ],
+  "b_obst_s101": [
+   "b_obst_s101 panel 0/48 exact 48",
+   "b_obst_s101 panel {'all': [1, 50], 'm8_like': [0, 23], 'obstacles': [0, 9], 'paths': [0, 10]} exact 50"
+  ],
+  "b_obst_s102": [
+   "b_obst_s102 panel 11/48 exact 48",
+   "b_obst_s102 panel {'all': [20, 50], 'm8_like': [13, 23], 'obstacles': [2, 9], 'paths': [3, 10]} exact 50"
+  ],
+  "b_strong_s100": [
+   "b_strong_s100 panel 0/48 exact 48",
+   "b_strong_s100 panel {'all': [0, 50], 'm8_like': [0, 23], 'obstacles': [0, 9], 'paths': [0, 10]} exact 50"
+  ],
+  "b_strong_s101": [
+   "b_strong_s101 panel 0/48 exact 48",
+   "b_strong_s101 panel {'all': [2, 50], 'm8_like': [2, 23], 'obstacles': [0, 9], 'paths': [0, 10]} exact 50"
+  ],
+  "b_strong_s102": [
+   "b_strong_s102 panel 31/48 exact 48",
+   "b_strong_s102 panel {'all': [25, 50], 'm8_like': [14, 23], 'obstacles': [4, 9], 'paths': [3, 10]} exact 50"
+  ],
+  "b_warm_s100": [
+   "b_warm_s100 panel 41/48 exact 48",
+   "b_warm_s100 panel {'all': [35, 50], 'm8_like': [20, 23], 'obstacles': [6, 9], 'paths': [5, 10]} exact 50"
+  ],
+  "b_warm_s101": [
+   "b_warm_s101 panel 40/48 exact 48",
+   "b_warm_s101 panel {'all': [32, 50], 'm8_like': [19, 23], 'obstacles': [3, 9], 'paths': [3, 10]} exact 50"
+  ],
+  "b_warm_s102": [
+   "b_warm_s102 panel 41/48 exact 48",
+   "b_warm_s102 panel {'all': [35, 50], 'm8_like': [19, 23], 'obstacles': [7, 9], 'paths': [5, 10]} exact 50"
+  ]
+ }
+}

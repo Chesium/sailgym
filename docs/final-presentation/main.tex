@@ -1,0 +1,1158 @@
+% ESE3990 final presentation (2-minute talk + 4 minutes of questions).
+% Build: make (build/main.pdf, without the grey source notes) or make notes
+% (build/main-notes.pdf, with them). Narration:
+% narrative-refactor-script.md; frame plan: narrative-refactor.md §6.
+% The preamble is the intermediate deck's. Figures are the project reports'
+% (../ese3990/figs) and the midterm deck's, with their internal titles cropped
+% off and relabelled here; nothing is re-plotted. The slides use no internal
+% milestone names: script.md lists where each slide's numbers come from.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{booktabs}
+\usepackage{array} % >{\raggedright} in p columns
+\usepackage{adjustbox} % \adjincludegraphics: crop one panel of a report figure
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% --- NUS corporate colours (nus.edu.sg/identity/guidelines/corporate-colours)
+\definecolor{nusblue}{HTML}{003D7C}
+\definecolor{nusorange}{HTML}{EF7C00}
+
+% --- One colour per controller, on every slide and figure (make_figures.py
+%     uses the same hex values). RuleSailor is also dashed in graphs.
+\definecolor{colPPO}{HTML}{5FAE5F}
+\definecolor{colSAC}{HTML}{1F66CC}
+\definecolor{colMPC}{HTML}{C71585}
+\definecolor{colRule}{HTML}{6B6B6B}
+\newcommand{\PPO}{\textcolor{colPPO}{PPO}}
+\newcommand{\SAC}{\textcolor{colSAC}{SAC}}
+\newcommand{\MPC}{\textcolor{colMPC}{MPC}}
+\newcommand{\CEM}{\textcolor{colMPC}{CEM-MPC}}
+\newcommand{\Rule}{\textcolor{colRule}{RuleSailor}}
+% A block titled in its controller's colour.
+\newenvironment{algblock}[3]{%
+  \setbeamercolor{block title}{fg=white,bg=#2}%
+  \setbeamercolor{block body}{bg=#2!8}%
+  \begin{block}{#1 \hfill\normalfont\scriptsize #3}}{\end{block}}
+
+% --- Course drawings in world metres (x east, y north), as the web frontend
+%     draws them: a circle of the course half-width with the gate bar between
+%     the two posts Rust's route builder returns.
+\definecolor{gatecol}{HTML}{B22222}
+\definecolor{hullline}{HTML}{2B3A45}
+\definecolor{sailred}{HTML}{D64D3F}
+\newcommand{\gate}[3]{%
+  \draw[gatecol,line width=0.5pt] #1 circle (5);
+  \draw[gatecol,line width=1.4pt] #2 -- #3;}
+\definecolor{windblue}{HTML}{56B4E9}
+\newcommand{\wind}[2]{% top of the arrow, length (m): a wide sky-blue arrow
+  \draw[-{Triangle[width=7pt,length=5pt]},line width=3pt,windblue] #1 -- ++(0,-#2)
+    node[below,font=\scriptsize,windblue!70!black] {wind};}
+
+% --- Language colours (GitHub linguist) for the pipeline on slide 3
+\definecolor{rustc}{HTML}{DEA584}
+\definecolor{pyc}{HTML}{3572A5}
+\newcommand{\rust}{\textcolor{rustc!60!black}{Rust}}
+\newcommand{\python}{\textcolor{pyc}{Python}}
+% The official Rust logo (rustdoc's rust-logo.svg), transcribed to TikZ.
+\newsavebox{\rustlogo}
+\sbox{\rustlogo}{\begin{tikzpicture}[x=0.0042cm,y=-0.0042cm,baseline=-0.65ex]
+  \fill[black] (0,0) circle (47.5);
+  \fill[rustc!25] (0,0) circle (38.5);
+  \foreach \a in {0,11.25,...,348.75}
+    \fill[black,rotate=\a,rounded corners=0.5] (45,4.5) -- (52.5,0) -- (45,-4.5) -- cycle;
+  \foreach \a in {0,72,...,288}
+    \fill[black,rotate=\a,rounded corners=1] (-10,-45) -- (0,-32) -- (10,-45) -- cycle;
+  \foreach \a in {0,72,...,288} \fill[rustc!25,rotate=\a] (0,-40) circle (3);
+  \fill[black,even odd rule]
+    (-9,-15) -- (4,-15) .. controls (12,-15) and (12,-7) .. (4,-7) -- (-9,-7) -- cycle
+    (-40,22) -- (0,22) -- (0,11) -- (-9,11) -- (-9,3) -- (1,3)
+      .. controls (12,3) and (6,22) .. (15,22) -- (40,22) -- (40,3) -- (34,3) -- (34,5)
+      .. controls (34,13) and (25,12) .. (24,7) .. controls (23,2) and (19,-2) .. (18,-2)
+      .. controls (33,-10) and (24,-26) .. (12,-26) -- (-35,-26) -- (-35,-15) -- (-25,-15)
+      -- (-25,11) -- (-40,11) -- cycle;
+\end{tikzpicture}}
+
+% --- Pseudo-code, without extra packages
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\cmt}[1]{\hfill\textcolor{black!50}{$\triangleright$ #1}}
+\newcommand{\ind}{\hspace*{1.1em}}
+% One numbered line at an indent level; each level draws a vertical scope rule
+% (as in algorithm2e's vlined style). Lines are paragraphs with no skip, so the
+% strut-high rules of consecutive lines join up.
+\newcounter{pline}
+\newcommand{\scoperule}{\hspace*{0.25em}\textcolor{black!35}{\vrule width 0.6pt
+  height\dimexpr\ht\strutbox+0.2pt\relax depth\dimexpr\dp\strutbox+0.2pt\relax}\hspace*{0.85em}}
+\newcommand{\PL}[2]{\stepcounter{pline}\noindent\strut
+  \makebox[1.2em][r]{\tiny\textcolor{black!45}{\thepline}}\hspace*{0.7em}%
+  \ifcase#1\or\scoperule\or\scoperule\scoperule\or\scoperule\scoperule\scoperule\fi
+  #2\par}
+\newenvironment{pseudo}{\par\footnotesize\raggedright\setlength{\parskip}{0pt}%
+  \setlength{\parindent}{0pt}\setcounter{pline}{0}}{\par}
+\tikzset{
+  % ILCA hull 4.23 x 1.37 m (web HULL_OUTLINE), mast 1.2 m forward, 2.72 m
+  % boom eased 30 deg to starboard; pic frame: x forward, y port, metres.
+  boat/.pic={
+    \filldraw[fill=white,draw=hullline,line width=0.4pt,line join=round]
+      (2.115,0) -- (1.777,0.247) -- (1.058,0.521) -- (0.212,0.658) -- (-0.635,0.685)
+      -- (-1.481,0.617) -- (-2.115,0.493) -- (-2.115,-0.493) -- (-1.481,-0.617)
+      -- (-0.635,-0.685) -- (0.212,-0.658) -- (1.058,-0.521) -- (1.777,-0.247) -- cycle;
+    \fill[sailred,opacity=0.35] (1.2,0) .. controls (0.3,-1.25) .. (-1.156,-1.36) -- cycle;
+    \draw[sailred,line width=0.6pt] (1.2,0) -- (-1.156,-1.36);
+    \fill[hullline] (1.2,0) circle (0.13);
+  },
+}
+
+\setbeamercolor{structure}{fg=nusblue}
+\setbeamercolor{title}{fg=white,bg=nusblue}
+\setbeamercolor{frametitle}{fg=white,bg=nusblue}
+\setbeamercolor{item}{fg=nusorange}
+\setbeamercolor{alerted text}{fg=nusorange}
+\setbeamercolor{block title}{fg=white,bg=nusblue}
+\setbeamercolor{block body}{bg=nusblue!6}
+\setbeamercolor{footline}{fg=nusblue!70}
+\setbeamercolor{titlerule}{bg=nusorange}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded]
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.3ex,leftskip=1.2em]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2pt,dp=0pt]{titlerule}\end{beamercolorbox}%
+}
+% Page numbers only on the four talk slides (problem, two method slides,
+% results), as 1/4 to 4/4: \talknumtrue before the first, \talknumfalse after
+% the last, which also checks that there are still 4.
+\newif\iftalknum
+\newcount\talkstart
+\setbeamertemplate{footline}{%
+  \usebeamercolor[fg]{footline}\scriptsize
+  \hspace{1.2em}Shimin Chen \textperiodcentered{} ESE3990\hfill
+  \iftalknum\the\numexpr\value{framenumber}-\talkstart\relax\,/\,4\fi\hspace{1.2em}\vspace{0.8ex}%
+}
+
+% Sources for the frame (reports, citations), centred in the footline; the
+% full entries are on the References slide. Off unless \withnotes is defined
+% before main.tex is read (make notes); slide 5's table note follows it too.
+\newif\ifnotes
+\ifdefined\withnotes \notestrue \fi
+\newcommand{\refnote}[1]{\ifnotes\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south,inner sep=0pt,text width=0.52\paperwidth,align=center,
+        font=\tiny,text=black!55] at ([yshift=0.55ex]current page.south) {#1};
+\end{tikzpicture}\fi}
+
+% G1--G3 (the short backups): muted colours and grey text, so they read as
+% apart from the main slides. Used inside a group around those frames.
+\newcommand{\mutedstyle}{%
+  \colorlet{nusblue}{nusblue!45!gray}\colorlet{nusorange}{nusorange!45!gray}%
+  \colorlet{colPPO}{colPPO!45!gray}\colorlet{colSAC}{colSAC!45!gray}%
+  \colorlet{bad}{bad!45!gray}\colorlet{good}{good!45!gray}%
+  \setbeamercolor{normal text}{fg=black!62}%
+  \setbeamercolor{structure}{fg=nusblue}%
+  \setbeamercolor{frametitle}{fg=white,bg=nusblue}%
+  \setbeamercolor{item}{fg=nusorange}%
+  \setbeamercolor{block title}{fg=white,bg=nusblue}%
+  \setbeamercolor{block body}{bg=nusblue!6}%
+  \setbeamercolor{footline}{fg=nusblue!70}%
+  \setbeamercolor{titlerule}{bg=nusorange}%
+  \usebeamercolor[fg]{normal text}}
+
+% Backup slides: "B6" in the title, and a link back to the index.
+\newcommand{\bk}[1]{\textcolor{nusorange}{#1}\ \textperiodcentered\ }
+\newcommand{\code}[1]{\texttt{#1}}
+\definecolor{bad}{HTML}{C0392B}
+\definecolor{good}{HTML}{1E8449}
+
+% A report figure with its own title strip cropped off (the reports label
+% panels with internal names). \figimg places it as node (im); inside
+% \begin{scope}[figxy] (0,0)-(1,1) spans the cropped image, so the slide adds
+% its own labels and covers in-figure notes.
+\definecolor{figbg}{HTML}{FCFCFB}
+\newcommand{\figimg}[2]{\node[anchor=south west,inner sep=0] (im) at (0,0)
+  {\adjincludegraphics[#1]{#2}};}
+\tikzset{figxy/.style={x={(im.south east)},y={(im.north west)}}}
+\newcommand{\sq}[1]{\textcolor[HTML]{#1}{\rule{0.65em}{0.65em}}}
+
+\graphicspath{{figs/}{../ese3990/figs/}{../intermediate-presentation/figs/}}
+
+\title{Can RL Learn to Sail Upwind?}
+\subtitle{What made tacking learnable for \textbf{PPO} and \textbf{SAC} in \textit{Sailgym}}
+\author{Shimin Chen}
+\institute{ESE3990 \textperiodcentered{} Final presentation}
+\date{3 December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ================================================================ MAIN DECK
+% ---------------------------------------------------------------- 0:05 Clip
+% Placeholder for the 20 s video (sailgym-demo-20s.mp4): in the Google Slides
+% deck the video replaces this still, at the same size and position.
+\begin{frame}{The simulator I built: Rust physics, about 3{,}000$\times$ real time on one core}
+  \centering
+  \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{clip-still.png}\\[1pt]
+  {\scriptsize\textcolor{black!60}{Video, 20\,s, sailed by hand: two tacks. Turning through the wind, the boat slows from about 1.4 to 0.2\,m/s}}
+\end{frame}
+
+\talknumtrue\talkstart=\value{framenumber}
+% ---------------------------------------------------------------- 0:25 Problem
+\begin{frame}{Upwind, a boat must tack: it costs reward now and pays off later}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.085cm,y=0.085cm,>={Stealth[length=2mm]}]
+        % no-go zone at the start
+        \fill[nusorange!18] (0,0) -- (45:15) arc[start angle=45,end angle=135,radius=15] -- cycle;
+        \node[nusorange,font=\scriptsize] at (0,10) {no-go};
+        \wind{(-26,48)}{12}
+        % leg 1: the upwind task, drawn as two tacks; leg 2: an easy reach
+        \draw[nusorange,very thick] (0,0) -- (14,14) -- (-6,34) -- (0,40);
+        \draw[->,nusorange,very thick] (0,40) -- (30,10);
+        \draw[->,black!45,thick] (30,10) -- (0,-10);
+        % gates: posts from sailgym_core.route_waypoints (courses/triangle.json)
+        \gate{(0,40)}{(5,40)}{(-5,40)}
+        \gate{(30,10)}{(26.46,6.46)}{(33.54,13.54)}
+        \gate{(0,-10)}{(-2.77,-5.84)}{(2.77,-14.16)}
+        \pic[scale=1.6] at (0,0) {boat};
+        \node[font=\scriptsize,anchor=east] at (-4,0) {start};
+        % \node[font=\scriptsize,align=right,anchor=east] at (-9,20) {Upwind leg:\\[-1pt]\textbf{the task}};
+        \node[font=\scriptsize,align=left,anchor=west] at (21,31) {Across the wind:\\[-1pt]easy};
+      \end{tikzpicture}\\[2pt]
+      {\scriptsize The task: a gate 40\,m dead upwind, within 180\,s}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \begin{itemize}\small\setlength{\itemsep}{2pt}
+        \item Within about 45$^\circ$ of the wind the boat \textbf{stalls}: it must zig-zag, and each
+              turn through the wind, a \textbf{tack}, loses speed for seconds
+        \item \textbf{The payoff comes late:} a tack stalls progress toward the gate, so it scores
+              below holding course until the finish pays it back
+        \item \textbf{Per-step noise never finds it:} noise at every step averages out; held noise
+              tacks in up to 25\% of episodes
+      \end{itemize}
+      \vspace{0.2em}
+      {\small\textbf{Midterm, upwind:} \PPO{} \textcolor{bad}{0/150}, \SAC{} \textcolor{bad}{0/150}}\\[0.4em]
+      \begin{block}{Question}
+        What made tacking learnable, and how did on-policy \PPO{} and off-policy \SAC{} differ?
+      \end{block}
+    \end{column}
+  \end{columns}
+  \refnote{Reward: \hyperlink{B4}{B4}. Random noise driving the boat, no learning: \hyperlink{B10}{B10}.}
+\end{frame}
+
+% ---------------------------------------------------------------- 0:35 Method (1)
+\begin{frame}{The environment stays fixed; the learner's problem changes}
+  \centering
+  \begin{tikzpicture}[node distance=5mm,
+      box/.style={rounded corners=2pt,align=center,line width=0.8pt,
+                  font=\scriptsize,text width=2.75cm,minimum height=1.05cm,inner sep=2pt},
+      lrn/.style={box,draw=nusorange,fill=nusorange!10},
+      rust/.style={box,draw=rustc,fill=rustc!25}]
+    \node[lrn] (feat) {\textbf{17 inputs}\\fixed scales};
+    \node[lrn,right=of feat] (pol) {\textbf{Policy}, 2$\times$256\\decides every 0.5\,s};
+    \node[lrn,right=of pol] (loop) {\textbf{Proportional controller}\\set-points $\rightarrow$ rates};
+    \node[rust,right=of loop] (sim) {\usebox{\rustlogo}\,\textbf{\rust{} simulator}\\200\,Hz physics, reward;\\two rates at 20\,Hz};
+    \foreach \a/\b in {feat/pol,pol/loop,loop/sim} \draw[-{Stealth},black!70] (\a) -- (\b);
+    \draw[-{Stealth},black!70] (sim.south) -- ++(0,-0.35) -| (feat.south);
+    \node[font=\tiny,text=black!55,anchor=south] at ($(pol.south)!0.5!(loop.south)+(0,-0.37)$) {true boat state};
+    \draw[nusorange,line width=0.8pt] ([yshift=3pt]feat.north west) -- ([yshift=3pt]loop.north east)
+      node[midway,above,font=\scriptsize\bfseries,text=nusorange] {Changed: the learner's side, the same for \PPO{} and \SAC};
+    \draw[rustc!70!black,line width=0.8pt] ([yshift=3pt]sim.north west) -- ([yshift=3pt]sim.north east)
+      node[midway,above,font=\scriptsize\bfseries,text=rustc!60!black] {Fixed since the midterm};
+  \end{tikzpicture}\\[0.6em]
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{algblock}{PPO}{colPPO}{on-policy}
+        \footnotesize Collect fresh experience, take \textbf{clipped} policy-gradient steps
+        with \textbf{GAE} advantages, then discard it.
+      \end{algblock}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{algblock}{SAC}{colSAC}{off-policy}
+        \footnotesize \textbf{Replay buffer}; twin critics with slow-moving average targets;
+        entropy bonus with a learned temperature.
+      \end{algblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.4em}
+  \begin{itemize}\small\setlength{\itemsep}{1pt}
+    \item Both get the same four changes (next slide). From scratch in JAX; 5--10 seeds each;
+          scored on held-out winds and starts
+    \item \textbf{Baseline:} \CEM{} plans with a copy of the true simulator, no learning:
+          \textbf{150/150} held-out runs, so the task is solvable
+  \end{itemize}
+  \refnote{PPO: Schulman et al.\ 2017. SAC: Haarnoja et al.\ 2018a, b. CEM, the cross-entropy method: de Boer et al.\ 2005. Interface details: \hyperlink{B5}{B5}.}
+\end{frame}
+
+% ---------------------------------------------------------------- 0:55 Method (2)
+\begin{frame}{Four changes to the learner's problem; the half-second hold matters most}
+  \begin{columns}[T]
+    \begin{column}{0.65\textwidth}
+      \footnotesize\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.9cm} r@{}}
+        \toprule
+        Change & What it does & Without it \\
+        \midrule
+        \textbf{1. Hold each action 0.5\,s} & The policy decides at 2\,Hz; the simulator still takes
+          commands at 20\,Hz. Exploration noise no longer averages out & \textcolor{bad}{0/4} \\
+        \textbf{2. Fixed input scales} & The old scales came from random play and clipped the
+          states after a tack & 1/2 \\
+        \textbf{3. Set-points, not rates} & Target rudder angle and sheet length; a proportional
+          controller tracks them & 2/5 \\
+        \textbf{4. 2$\times$256 networks} & Learned policies stay stable (at 2$\times$64 they swung
+          between checks) & 1/5 stable \\
+        \midrule
+        \textbf{All four} & & \textbf{9/10} \\
+        \bottomrule
+      \end{tabular}\ifnotes\\[0.3em]
+      {\tiny Without it: seeds that learn with that one change undone (\PPO, 2--5 seeds); learns: at
+       least 17 of 40 check runs finish. 2$\times$64: 4/5 reach that at some check, only 1 stays at
+       40/40. Details and tests: \hyperlink{B6}{B6}.}\fi
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      % white copy by figs/whiten.py; fleet_poster.png is the last frame of figs/fleet.gif
+      % (experiments/ese3990/final_gifs.py), which replaces it in Google Slides
+      {\scriptsize\textbf{Midterm:} \PPO{} and \SAC{} never tack}\\[1pt]
+      \includegraphics[width=\linewidth]{u_tracks_white.png}\\[0.2em]
+      \begin{tikzpicture}
+        \figimg{height=3.3cm}{fleet_poster.png}
+        \node[anchor=north west,font=\scriptsize,align=left,inner sep=0pt]
+          at ([xshift=3pt,yshift=-6pt]im.north east) {\textbf{Now:} one\\\PPO{} seed,\\50 test runs};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 1:30 Results
+\begin{frame}{Both learn to tack, and differ mostly as on- vs off-policy theory predicts}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+      \footnotesize\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+                                            & \PPO              & \SAC \\
+        \midrule
+        Single tack, 10M: seeds that learn  & \textbf{9/10}     & 4/5 \\
+        Uses of each sample                 & 4                 & \textbf{$\approx$256} \\
+        Two tacks, same recipe: seeds       & \textcolor{bad}{0/10} & \textbf{4/10} \\
+        Single tack, 4M: seeds that learn   & \textbf{7/10}     & 1/5 \\
+        Gradient steps per 10M decisions    & \textbf{$\approx$7.8k} & $\approx$1M \\
+        Minutes per seed, 10M decisions     & \textbf{14--18}   & 47--53 \\
+        \midrule
+        Any leg, 2M: check runs of 40       & 0--13             & \textbf{19--24} \\
+        Largest value estimate, midterm     & \textbf{in range} & \textcolor{bad}{$>$2k} \\
+        \bottomrule
+      \end{tabular}\\[0.3em]
+      {\tiny M: million training decisions. Minutes: \PPO{} on a CPU, \SAC{} on a GPU.\\
+       \PPO{} learns two tacks with a curriculum: 9/10 seeds at 40M (\hyperlink{B7}{B7}).\\
+       Any leg: one policy for every leg and wind, same setup; range over seeds.\\
+       Values: midterm configuration; range: achievable returns, within $\pm$22.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \figimg{trim={0 0 {.7805\width} {.198\height}},clip,width=0.531\linewidth}{M6_tune_curves.png}
+        \begin{scope}[figxy]
+          \node[anchor=south,font=\tiny,inner sep=1pt] at (0.57,1) {\PPO, 10 seeds};
+        \end{scope}
+      \end{tikzpicture}%
+      \begin{tikzpicture}
+        \figimg{trim={{.806\width} 0 0 {.198\height}},clip,width=0.469\linewidth}{M6_tune_curves.png}
+        \begin{scope}[figxy]
+          \node[anchor=south,font=\tiny,inner sep=1pt] at (0.47,1) {\SAC, 5 seeds};
+        \end{scope}
+      \end{tikzpicture}\\[-1pt]
+      {\tiny Single tack: finishes of 40 check runs. Dotted: 4M}
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  \centering
+  \colorbox{nusblue}{\parbox{0.9\textwidth}{\centering\color{white}\small
+    \textbf{The algorithm wasn't the bottleneck; the problem the learner saw was.}}}
+  \refnote{Seeds that learn: at least 1 of 20 validation runs finish. Uses: \SAC{} samples batches of 256 once per stored transition; \PPO{} runs 4 epochs. Any leg: 10 and 5 seeds. Values: \SAC's $|Q|$, 3 seeds (\hyperlink{B9}{B9}); \PPO's from its value loss ($\le$0.35). Scoreboard: \hyperlink{B8}{B8}.}
+\end{frame}
+
+\talknumfalse
+\ifnum\numexpr\value{framenumber}-\talkstart\relax=4 \else
+  \errmessage{The talk no longer has 4 numbered slides: update the /4 in the footline}\fi
+% ---------------------------------------------------------------- 1:55 Bonus
+% Last frame of figs/bonus.gif (experiments/ese3990/final_gifs.py); in Google
+% Slides the GIF replaces it, full slide. Spoken: "Also as a bonus ... Nav2".
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \node at (current page.center) {\includegraphics[width=\paperwidth]{bonus_poster.png}};
+  \end{tikzpicture}
+\end{frame}
+
+% ================================================================ SHORT BACKUPS
+% G1--G3: the 1--3 backups that go into the Google Slides deck (export pages
+% 1--10). They condense B1--B10, which stay below for the full PDF.
+
+\begingroup\mutedstyle
+% ---------------------------------------------------------------- G1
+\begin{frame}[label=G1]{\bk{G1}PPO and SAC as implemented: a held action is one transition}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{algblock}{PPO}{colPPO}{on-policy}
+        \begin{pseudo}\scriptsize
+          \PL{0}{Collect 16 environments $\times$ 256 policy steps:}
+          \PL{1}{$u\sim\mathcal N(\mu_\theta(s),\sigma^2)$, $a=\tanh u$ \cmt{set-points}}
+          \PL{1}{hold $a$ 10 decisions: $r=\sum_{i<10}\gamma^i r_i$,\ \ $\Gamma=\gamma^{10}$}
+          \PL{0}{GAE, $\lambda{=}0.95$:\ \ $\delta_t = r_t + \Gamma b_t V(s'_t) - V(s_t)$}
+          \PL{1}{$\hat A_t = \delta_t + \Gamma\lambda c_t \hat A_{t+1}$,\ \ $\hat R_t = \hat A_t + V(s_t)$}
+          \PL{0}{\kw{for} 4 epochs, minibatches of 512:}
+          \PL{1}{$\rho = \pi_\theta(u|s)/\pi_{\text{old}}(u|s)$}
+          \PL{1}{$L = -\min(\rho\hat A,\ \mathrm{clip}(\rho,0.8,1.2)\hat A)$}
+          \PL{1}{\hspace*{1.2em}${}+0.5\,(V-\hat R)^2 - 0.001\,\mathcal H$}
+          \PL{0}{Discard the batch \cmt{on-policy}}
+        \end{pseudo}
+      \end{algblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{algblock}{SAC}{colSAC}{off-policy}
+        \begin{pseudo}\scriptsize
+          \PL{0}{\kw{each} policy step: $a=\tanh(\mu_\theta+\sigma_\theta\varepsilon)$, hold 10}
+          \PL{1}{$\mathcal D \leftarrow \mathcal D \cup \{(s,a,r,s',b)\}$,\ \ $r=\sum_{i<10}\gamma^i r_i$}
+          \PL{1}{\kw{per stored transition:} $B \leftarrow$ 256 rows of $\mathcal D$}
+          \PL{2}{$y = r + \Gamma b\,\big(\min_j \bar Q_j(s',a') - \alpha\log\pi_\theta(a'|s')\big)$}
+          \PL{2}{Critics: min.\ $\sum_j (Q_j(s,a)-y)^2$}
+          \PL{2}{Actor: min.\ $\alpha\log\pi_\theta(\tilde a|s) - \min_j Q_j(s,\tilde a)$}
+          \PL{2}{Temperature: min.\ $-\alpha\,(\log\pi_\theta(\tilde a|s) - 2)$}
+          \PL{2}{$\bar Q_j \leftarrow (1-\tau)\bar Q_j + \tau Q_j$,\ \ $\tau{=}0.005$}
+        \end{pseudo}
+      \end{algblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  {\scriptsize
+   \textbf{Both:} 2$\times$256 tanh MLPs, Adam $3\times10^{-4}$. \PPO: $\log\sigma$ from $-0.5$, no KL stop.
+   \SAC: replay 400k; $\alpha$ learned, 0.2 $\rightarrow$ $\approx$0.002.\\
+   \textbf{Bootstrapping:} $b=0$ only at a finish or failure; at the 180\,s limit $V$ bootstraps from the
+   real last state.\par}
+  \vspace{0.3em}
+  \colorbox{nusblue!8}{\parbox{\dimexpr\textwidth-2\fboxsep}{\centering\scriptsize
+    \textbf{Reward per 20\,Hz decision:}\
+    $r_t = -\Delta t/30\,\mathrm{s}\ \textcolor{good}{+\,10\cdot\mathbf 1[\text{finish}]}\ \textcolor{bad}{-\,10\cdot\mathbf 1[\text{failure}]}
+           + \gamma\Phi(s_{t+1})-\Phi(s_t)$;\ \ $\Phi = -\text{distance}/30\,\mathrm{m}$, potential-based;\ \ $\gamma=0.99975$}}
+  \refnote{Schulman et al.\ 2016, 2017; Haarnoja et al.\ 2018a, b; Fujimoto et al.\ 2018; Ng et al.\ 1999. Lecture: Advanced Topics p.48, p.156--157; Foundations p.514--516.}
+\end{frame}
+
+% ---------------------------------------------------------------- G2
+\begin{frame}[label=G2]{\bk{G2}Why the half-second hold matters most}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{4pt}
+        \item \textbf{Exploration.} Random noise alone, 100 episodes per setting: white noise at
+              every 20\,Hz decision \textcolor{bad}{never tacks}, at any scale. Over one 0.5\,s block,
+              10 independent samples move the rudder $\sqrt{10}\approx3\times$ less than one held
+              sample. Held noise tacks in 11--25\% of episodes
+        \item \textbf{Credit assignment.} GAE looks $1/(1-\gamma\lambda)\approx20$ steps ahead:
+              1\,s at 20\,Hz, shorter than a tack, so $\hat A$ leans on a poor critic; 10\,s with the
+              hold. $\lambda=0.995$ at 20\,Hz did not help
+        \item \textbf{Bootstrap horizon.} Same objective ($\gamma^{10}$ per block, 200\,s), but 400
+              bootstrap steps instead of 4{,}000. \SAC's max $|Q|$: 2{,}200--5{,}000 $\rightarrow$ $\le$11
+        \item A block is an \textbf{n-step target with a fixed action}:
+              $\sum_{i<10}\gamma^i r_i+\gamma^{10}V(s')$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \scriptsize\setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \PPO, one change undone & Learn & $p$ \\
+        \midrule
+        None (final configuration)    & \textbf{9/10} & \\
+        No hold: 20\,Hz               & \textcolor{bad}{0/4} & \textbf{0.005} \\
+        2$\times$64 networks          & 1/5 stable & \textbf{0.017} \\
+        Scales from random runs       & 1/2 & 0.32 \\
+        Rate actions                  & 2/5 & 0.077 \\
+        \quad and initial $\log\sigma$ $-1.5$ & \textbf{5/5} & \\
+        \bottomrule
+      \end{tabular}\\[0.3em]
+      {\tiny Learn: $\ge$17 of 40 check runs finish. $p$: Fisher exact against 9/10, after the
+       fact; 2--5 seeds per row, one factor at a time.}\\[0.5em]
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item \textbf{Hold:} necessary in every configuration tested
+        \item \textbf{Width:} at 2$\times$64 checks swung 32, 24, 7, 40 while training finishes
+              rose 27\%\,$\to$\,94\%: unstable, not forgetting
+        \item \textbf{Scales:} necessary with rate actions. \textbf{Set-points:} replaceable by less
+              initial noise
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \refnote{Lecture: n-step returns, Foundations p.229--232; GAE, Foundations p.514--516; action noise, Advanced Topics p.132.}
+\end{frame}
+
+% ---------------------------------------------------------------- G3
+\begin{frame}[label=G3]{\bk{G3}PPO versus SAC: data reuse, compute and stability}
+  \centering\scriptsize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}ll rr @{\hspace{1.4em}} rr@{}}
+    \toprule
+    & & \multicolumn{2}{c}{\PPO} & \multicolumn{2}{c}{\SAC} \\
+    \cmidrule(r{1.4em}){3-4}\cmidrule{5-6}
+    Task & Decisions & Seeds & Test & Seeds & Test \\
+    \midrule
+    Across the wind (midterm)      & 1M  & 0/3           & 0/150            & \textbf{3/3}  & \textbf{117/150} \\
+    Upwind, one tack               & 4M  & \textbf{7/10} & \textbf{293/500} & 1/5           & 45/250 \\
+    Upwind, one tack               & 10M & \textbf{9/10} & \textbf{450/500} & 4/5           & 183/250 \\
+    Channel, two tacks, same recipe & 10M & \textcolor{bad}{0/10} & & \textbf{4/10} & \textbf{200/500} \\
+    \bottomrule
+  \end{tabular}\\[0.4em]
+  \raggedright
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item \textbf{Reuse:} each \SAC{} transition is sampled $\approx$256 times; \PPO{} uses it in
+              4 epochs, then discards it
+        \item \textbf{Compute:} per 10M decisions, $\approx$1M gradient steps against $\approx$7.8k:
+              47--53\,min (GPU) against 14--18 (CPU)
+        \item \textbf{Timeout trap} (channel): failure ($-10$) $<$ timeout ($\approx-4$), so \PPO{}
+              learns to hover; a curriculum fixes it (9/10, 40M). \SAC{} learned directly
+              \textcolor{black!60}{(replay keeps rare successes?)}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item \textbf{Deadly triad:} off-policy data, bootstrapping, function approximation.
+              Midterm (20\,Hz, 2$\times$64): max $|Q|$ 2{,}223--5{,}040 on 3 seeds, against
+              achievable returns of $-22$ to $+16$; 0/150 test
+        \item Final: max $|Q|\le11$, 50/50 test (1 seed). The soft value's entropy term scales
+              with $\alpha/(1-\gamma)$: 4{,}000 $\rightarrow$ 400 steps
+              \textcolor{black!60}{(cause not isolated)}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.1em}
+  \centering
+  \colorbox{nusblue}{\parbox{0.92\textwidth}{\centering\color{white}\scriptsize
+    \textbf{PPO} stays near the data-collecting policy and pays by discarding data;
+    \textbf{SAC} learns $Q$ off-policy and pays with bootstrapping instability. We saw both costs.}}
+  \refnote{Seeds: $\ge$1 of 20 validation runs finish (row 1: any test finish). Lecture: Advanced Topics p.58, p.96; Foundations p.439.}
+\end{frame}
+
+\endgroup
+
+% ================================================================ BACKUP
+\begin{frame}[label=idx]{Backup slides}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small\textbf{Algorithms}\\[2pt]
+      \footnotesize
+      \begin{tabular}{@{}l@{\hspace{0.6em}}l@{\hspace{0.6em}}r@{}}
+        \hyperlink{B1}{\textcolor{nusorange}{B1}} & \hyperlink{B1}{PPO pseudo-code and settings} & \pageref{B1}\\
+        \hyperlink{B2}{\textcolor{nusorange}{B2}} & \hyperlink{B2}{SAC pseudo-code and settings} & \pageref{B2}\\
+        \hyperlink{B8}{\textcolor{nusorange}{B8}} & \hyperlink{B8}{PPO versus SAC scoreboard} & \pageref{B8}\\
+        \hyperlink{B9}{\textcolor{nusorange}{B9}} & \hyperlink{B9}{SAC critic scale; LayerNorm; value tail} & \pageref{B9}\\
+        \hyperlink{B10}{\textcolor{nusorange}{B10}} & \hyperlink{B10}{Exploration: can noise find a tack?} & \pageref{B10}\\
+      \end{tabular}\\[0.7em]
+      \small\textbf{Tuning effects}\\[2pt]
+      \footnotesize
+      \begin{tabular}{@{}l@{\hspace{0.6em}}l@{\hspace{0.6em}}r@{}}
+        \hyperlink{B5}{\textcolor{nusorange}{B5}} & \hyperlink{B5}{Interface: inputs, scales, set-points, hold} & \pageref{B5}\\
+        \hyperlink{B6}{\textcolor{nusorange}{B6}} & \hyperlink{B6}{Which of the four changes mattered} & \pageref{B6}\\
+        \hyperlink{B7}{\textcolor{nusorange}{B7}} & \hyperlink{B7}{Timeout trap and the width curriculum} & \pageref{B7}\\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small\textbf{Task and protocol}\\[2pt]
+      \footnotesize
+      \begin{tabular}{@{}l@{\hspace{0.6em}}l@{\hspace{0.6em}}r@{}}
+        \hyperlink{B4}{\textcolor{nusorange}{B4}} & \hyperlink{B4}{Reward, shaping, discount, time limits} & \pageref{B4}\\
+        \hyperlink{B13}{\textcolor{nusorange}{B13}} & \hyperlink{B13}{Evaluation protocol} & \pageref{B13}\\
+      \end{tabular}\\[0.7em]
+      \small\textbf{Planner}\\[2pt]
+      \footnotesize
+      \begin{tabular}{@{}l@{\hspace{0.6em}}l@{\hspace{0.6em}}r@{}}
+        \hyperlink{B3}{\textcolor{nusorange}{B3}} & \hyperlink{B3}{CEM-MPC pseudo-code, cost, latency} & \pageref{B3}\\
+      \end{tabular}\\[0.7em]
+      \small\textbf{End task, and limits}\\[2pt]
+      \footnotesize
+      \begin{tabular}{@{}l@{\hspace{0.6em}}l@{\hspace{0.6em}}r@{}}
+        \hyperlink{B11}{\textcolor{nusorange}{B11}} & \hyperlink{B11}{Generalise or memorise?} & \pageref{B11}\\
+        \hyperlink{B12}{\textcolor{nusorange}{B12}} & \hyperlink{B12}{Race courses: what still fails} & \pageref{B12}\\
+        \hyperlink{B14}{\textcolor{nusorange}{B14}} & \hyperlink{B14}{Limits and next steps} & \pageref{B14}\\
+        \hyperlink{refs}{\textcolor{nusorange}{R}} & \hyperlink{refs}{References} & \pageref{refs}\\
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{block}{The claim}
+    \footnotesize Upwind, the learners failed because of the problem they saw, not their algorithm.
+    With four learner-side changes both learn to tack, and they differ mostly as on- versus
+    off-policy theory predicts.
+  \end{block}
+  \refnote{Right-hand numbers are PDF pages. The code in every backup title links back here. G1--G3 (pages \pageref{G1}--\pageref{G3}) condense B1--B10 for the short deck.}
+\end{frame}
+
+% ---------------------------------------------------------------- B1
+\begin{frame}[label=B1]{\hyperlink{idx}{\bk{B1}}PPO as implemented (final configuration)}
+  \begin{columns}[T]
+    \begin{column}{0.60\textwidth}
+      \begin{algblock}{PPO}{colPPO}{on-policy}
+        \begin{pseudo}
+          \PL{0}{Scale the 17 inputs by fixed physical scales, clip $\pm10$}
+          \PL{0}{\kw{repeat} until the budget is spent:}
+          \PL{1}{Collect 16 environments $\times$ 256 policy steps:}
+          \PL{2}{$u\sim\mathcal N(\mu_\theta(s),\sigma^2)$, $a=\tanh u$ \cmt{set-points}}
+          \PL{2}{hold $a$ for 10 decisions: $r=\sum_{i<10}\gamma^i r_i$,\ \ $\Gamma=\gamma^{10}$}
+          \PL{1}{GAE, $\lambda{=}0.95$:}
+          \PL{2}{$\delta_t = r_t + \Gamma b_t V(s'_t) - V(s_t)$}
+          \PL{2}{$\hat A_t = \delta_t + \Gamma\lambda c_t \hat A_{t+1}$,\ \ $\hat R_t = \hat A_t + V(s_t)$}
+          \PL{1}{\kw{for} 4 epochs, minibatches of 512:}
+          \PL{2}{$\rho = \pi_\theta(u|s)/\pi_{\text{old}}(u|s)$;\ \ normalise $\hat A$ per minibatch}
+          \PL{2}{$L = -\min(\rho\hat A,\ \mathrm{clip}(\rho,0.8,1.2)\hat A)$}
+          \PL{2}{\hspace*{1.2em}${}+0.5\,(V-\hat R)^2 - 0.001\,\mathcal H$}
+          \PL{2}{Adam step, $\|\nabla\|\le 1$}
+          \PL{1}{Discard the batch \cmt{on-policy}}
+        \end{pseudo}
+      \end{algblock}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item Actor and critic: 2$\times$256 tanh MLPs; one state-independent $\log\sigma$ per action, initially $-0.5$
+        \item Adam $3\times10^{-4}$, clip $\epsilon=0.2$; \textbf{no} value clipping, \textbf{no} KL early stop
+        \item $b_t=0$ only at a true terminal: at the time limit $V$ bootstraps from the real last state.
+              $c_t=0$ at any episode end
+        \item Measured on one seed: approximate KL median 0.0045 and 5\% of samples clipped (midterm
+              configuration; not logged in the final runs). $\log\sigma$ falls from $-0.5$ to $-1.5$
+        \item 10 million decisions take about 14 minutes on a CPU
+        \item \code{ppo.py}: \code{gae} :161, \code{clipped\_surrogate} :200, \code{loss} :215
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \refnote{PPO: Schulman et al.\ 2017. GAE: Schulman et al.\ 2016. Implementation details: Engstrom et al.\ 2020. Tests: \texttt{tests/test\_ppo.py}.}
+\end{frame}
+
+% ---------------------------------------------------------------- B2
+\begin{frame}[label=B2]{\hyperlink{idx}{\bk{B2}}SAC as implemented (final configuration)}
+  \begin{columns}[T]
+    \begin{column}{0.60\textwidth}
+      \begin{algblock}{SAC}{colSAC}{off-policy}
+        \begin{pseudo}
+          \PL{0}{$\mathcal D \leftarrow$ 5k random policy steps}
+          \PL{0}{\kw{for} every policy step (0.5\,s) in 16 environments:}
+          \PL{1}{$a=\tanh(\mu_\theta(s)+\sigma_\theta(s)\,\varepsilon)$; hold for 10 decisions}
+          \PL{1}{$\mathcal D \leftarrow \mathcal D \cup \{(s,a,r,s',b)\}$,\ \ $r=\sum_{i<10}\gamma^i r_i$}
+          \PL{1}{\kw{per stored transition:} $B \leftarrow$ 256 rows of $\mathcal D$}
+          \PL{2}{$a'\sim\pi_\theta(\cdot|s')$:}
+          \PL{3}{$y = r + \Gamma b\,\big(\min_j \bar Q_j(s',a') - \alpha\log\pi_\theta(a'|s')\big)$}
+          \PL{2}{Critics: min.\ $\sum_j (Q_j(s,a)-y)^2$}
+          \PL{2}{Actor: $\tilde a\sim\pi_\theta(\cdot|s)$,}
+          \PL{3}{min.\ $\alpha\log\pi_\theta(\tilde a|s) - \min_j Q_j(s,\tilde a)$}
+          \PL{2}{Temperature: min.\ $-\alpha\,(\log\pi_\theta(\tilde a|s) + \bar{\mathcal H})$}
+          \PL{2}{$\bar Q_j \leftarrow (1-\tau)\bar Q_j + \tau Q_j$, $\tau{=}0.005$}
+        \end{pseudo}
+      \end{algblock}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item Actor and two critics: 2$\times$256 tanh MLPs; replay 400k; batch 256; one update per
+              stored transition
+        \item $\alpha_0=0.2$, target entropy $\bar{\mathcal H}=-2$ ($-$ action dimension);
+              $\Gamma=\gamma^{10}$
+        \item Same input scaling, set-point actions and 0.5\,s hold as \PPO
+        \item Measured on one seed after 10 million decisions: $\alpha$ fell from 0.2 to about
+              0.002; entropy held at the $-2$ target; $Q$ mean 8.8, max 10.1, within the
+              achievable returns
+        \item Midterm configuration (20\,Hz, 2$\times$64): max $|Q|$ 2{,}200--5{,}000
+              (\hyperlink{B9}{B9})
+        \item \code{sac.py}: \code{soft\_target} :196, \code{actor\_loss} :228,
+              \code{alpha\_loss} :244, \code{polyak} :260
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \refnote{SAC: Haarnoja et al.\ 2018a; learned temperature: Haarnoja et al.\ 2018b. Clipped double Q: Fujimoto et al.\ 2018. Tests: \texttt{tests/test\_sac.py}.}
+\end{frame}
+
+% ---------------------------------------------------------------- B3
+\begin{frame}[label=B3]{\hyperlink{idx}{\bk{B3}}CEM-MPC as implemented: cost and latency}
+  \begin{columns}[T]
+    \begin{column}{0.57\textwidth}
+      \begin{algblock}{CEM-MPC}{colMPC}{planning}
+        \begin{pseudo}
+          \PL{0}{\kw{for} every live decision (20\,Hz):}
+          \PL{1}{$\mu \leftarrow$ last plan shifted by one decision}
+          \PL{1}{$\sigma \leftarrow 0.6$ \cmt{0.5\,s action blocks}}
+          \PL{1}{\kw{for} $i=1,2,3$:}
+          \PL{2}{Sample $K{=}32$ plans $\sim \mathrm{clip}(\mathcal N(\mu,\sigma^2))$}
+          \PL{2}{\kw{in Rust, in parallel}, per plan:}
+          \PL{3}{copy the live episode, run $H$ decisions}
+          \PL{3}{(stop at finish, failure or time limit)}
+          \PL{3}{score $= \sum_t \gamma^t r_t$ \cmt{no value tail}}
+          \PL{2}{Keep the best plan seen}
+          \PL{2}{Elites $E$ = top 4 plans}
+          \PL{2}{$\mu \leftarrow \mathrm{mean}(E)$, $\sigma \leftarrow \max(\mathrm{std}(E), 0.1)$}
+          \PL{1}{Execute the best plan's first decision}
+        \end{pseudo}
+      \end{algblock}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \scriptsize
+      \textbf{Work per decision} $= K\cdot 3\cdot H\cdot 10$ physics steps:\\
+      38{,}400 at $H{=}40$ (2\,s); 153{,}600 at $H{=}160$ (8\,s)\\[0.6em]
+      \setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}llr@{}}
+        \toprule
+        Task, horizon & Finishes & Median \\
+        \midrule
+        Across wind, 2\,s & 150/150 test            & 14\,ms \\
+        Upwind, 2\,s      & \textcolor{bad}{0/60} validation  & 48\,ms \\
+        Upwind, 8\,s      & 60/60 validation        & 193\,ms \\
+        Upwind, 8\,s      & 150/150 test            & \textcolor{bad}{147\,ms} \\
+        \bottomrule
+      \end{tabular}\\[0.3em]
+      Median: compute time per decision. Real-time budget at 20\,Hz: \textbf{50\,ms}\\[0.6em]
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item The 2\,s planner never tacks: a tack costs speed for seconds before it pays off, and
+              there is no value at the horizon
+        \item The same $K$ and refits at 8\,s recover the tack, so it is \textbf{horizon-bound}, not
+              search-bound
+        \item \code{mpc.py}: \code{fit\_elites} :39, \code{act} :70
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \refnote{Cross-entropy method: de Boer et al.\ 2005. CEM planning in RL: Chua et al.\ 2018. Tests: \texttt{tests/test\_mpc.py}, \texttt{test\_branch.py}.}
+\end{frame}
+
+% ---------------------------------------------------------------- B4
+\begin{frame}[label=B4]{\hyperlink{idx}{\bk{B4}}Reward, shaping, discount and time limits}
+  \begin{block}{Reward per 20\,Hz decision (unchanged since the midterm)}
+    \centering\small
+    $r_t = -\dfrac{\Delta t}{30\,\mathrm{s}}
+           \;\textcolor{good}{+\,10\cdot\mathbf 1[\text{finish}]}
+           \;\textcolor{bad}{-\,10\cdot\mathbf 1[\text{failure}]}
+           \;+\;\gamma\,\Phi(s_{t+1})-\Phi(s_t)$,
+    \qquad $\Phi(s) = -(\text{distance to the gate})/30\,\mathrm{m}$
+  \end{block}
+  \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+    \item \textbf{Potential-based shaping} does not change the optimal policy. $\Phi=0$ at a finish
+          or failure; it is kept at the time limit. \textbf{Not sparse, yet a tack costs:} it stalls
+          progress, so it scores below holding course until the finish pays it back. No heel or
+          smoothness terms
+    \item \textbf{Failure} (capsize, out of bounds, gate missed) is a true terminal: no bootstrap.
+          The \textbf{time limit} is not: $V$ bootstraps from the real last state
+    \item \textbf{Discount} per decision: 0.999 across the wind ($1/(1-\gamma)=50$\,s against a 45\,s
+          limit), 0.99975 upwind (200\,s against 180\,s; a finish 100\,s away is worth $10\times0.61$,
+          not $10\times0.14$). Upwind that is 4{,}000 decisions at 20\,Hz, but 400 policy steps with the
+          0.5\,s hold, for the same objective. No discount sweep was run
+    \item The ordering \textcolor{bad}{failure ($-10$)} $<$ timeout ($-4$ to $-5$) $<$
+          \textcolor{good}{finish ($\approx+9$)} does real work: with a failure of $-3$, every
+          episode ended in a quick failure
+  \end{itemize}
+  \refnote{Shaping: Ng, Harada \& Russell 1999. Code: \texttt{sailing.py} (\texttt{TransitionReward}).}
+\end{frame}
+
+% ---------------------------------------------------------------- B5
+\begin{frame}[label=B5]{\hyperlink{idx}{\bk{B5}}The learner's interface: inputs, scales, set-points, hold}
+  \centering
+  \begin{tikzpicture}[node distance=5mm,
+      box/.style={rounded corners=2pt,align=center,line width=0.8pt,draw=black!60,fill=nusblue!6,
+                  font=\scriptsize,text width=2.75cm,minimum height=0.95cm,inner sep=2pt}]
+    \node[box] (feat) {\textbf{17 inputs}\\fixed scales, clip $\pm10$};
+    \node[box,right=of feat] (pol) {\textbf{Policy} 2$\times$256\\queried every 0.5\,s};
+    \node[box,right=of pol] (loop) {\textbf{P controller}, 20\,Hz\\set-points $\rightarrow$ rates};
+    \node[box,right=of loop,draw=rustc,fill=rustc!25] (sim) {\textbf{Simulator}, 200\,Hz\\two rates in $[-1,1]$};
+    \foreach \a/\b in {feat/pol,pol/loop,loop/sim} \draw[-{Stealth},black!70] (\a) -- (\b);
+    \draw[-{Stealth},black!70] (sim.south) -- ++(0,-0.35) -| (feat.south);
+    \node[font=\tiny,text=black!55,anchor=south] at ($(pol.south)!0.5!(loop.south)+(0,-0.37)$) {true boat state};
+  \end{tikzpicture}\\[0.5em]
+  \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+    \item \textbf{Inputs:} offset to the gate (2), heading cos/sin, heel, forward and sideways speed,
+          yaw and roll rates, boom angle cos/sin and rate, rudder angle, sheet length, a capsize
+          warning flag, wind (2)
+    \item \textbf{Scaling before:} mean and standard deviation of 10k random decisions, clip $\pm5$.
+          Those runs stay near the start: for one seed the standard deviation of $\cos(\text{heading})$
+          was 0.14 and of the distance north 6.6\,m, so headings on the other tack and positions
+          within about 12\,m of the gate \textbf{all clipped}
+    \item \textbf{Scaling after:} fixed physical scales (positions 20\,m, cos/sin 0.7, speed
+          1\,m/s, \dots)
+    \item \textbf{Set-point actions:} the policy outputs a rudder angle ($\pm40^\circ$) and a sheet
+          length (1.0--4.5\,m). A proportional controller turns them into rates:
+          $\text{rate}=\mathrm{clip}\big((\text{target}-\text{now})/(\text{max rate}\cdot0.05\,\mathrm s)\big)$.
+          Exploration noise then perturbs angles, not a random walk of rates
+    \item \textbf{Hold:} one policy query per 10 decisions; a transition carries
+          $\sum_{i<10}\gamma^i r_i$ and $\gamma^{10}$
+  \end{itemize}
+  \refnote{The simulator still receives the same two rates as at the midterm: the controller is part of the agent, fixed, not learned. Lecture: observation normalisation and clipping, Advanced Topics p.59 (here it backfired); action space choice, RL for Robotics p.17.}
+\end{frame}
+
+% ---------------------------------------------------------------- B6
+\begin{frame}[label=B6]{\hyperlink{idx}{\bk{B6}}Which of the four changes mattered?}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \scriptsize\setlength{\tabcolsep}{2pt}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \PPO{} configuration (one factor at a time) & Seeds that learn & $p$ \\
+        \midrule
+        \textbf{Final:} fixed scales, 0.5\,s hold, 2$\times$256, set-points & \textbf{9/10} & \\
+        \quad at 20\,Hz, no hold ($\lambda$ 0.95 or 0.995) & \textcolor{bad}{0/4} & \textbf{0.005} \\
+        \quad with 2$\times$64 networks                 & 4/5 (1 holds) & \textbf{0.017} \\
+        \quad with input scales from random runs        & 1/2 & 0.32 \\
+        \quad with rate actions                         & 2/5 & 0.077 \\
+        \quad with rate actions, initial $\log\sigma$ $-1.5$ & \textbf{5/5} & \\
+        Rate actions, random-run scales, 2$\times$64, hold & \textcolor{bad}{0/2} & \\
+        Midterm configuration (rates, 20\,Hz, 2$\times$64) & \textcolor{bad}{0/1}; 0/150 test & \\
+        \bottomrule
+      \end{tabular}\\[0.3em]
+      {\tiny ``Learns'': at least 17 of 40 check runs finish, within 10--20 million decisions. Few seeds per row; not a factorial design.
+       $p$: Fisher exact against 9/10, after the fact (2$\times$64: seeds holding 40/40).}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item \textbf{Hold:} necessary (0/4 at 20\,Hz)
+        \item \textbf{Width:} at 2$\times$64 checks swung (32, 24, 7, 40) as training finishes
+              rose 27\%\,$\to$\,94\%: unstable, not forgetting
+        \item \textbf{Fixed scales:} necessary with rate actions, helpful with set-points
+        \item \textbf{Set-points:} replaceable by less initial noise
+        \item \textbf{Did not help:} random starts (hurt), a smaller failure penalty,
+              mirror-symmetric networks, pink noise, more initial noise
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.1em}
+  \centering
+  \begin{tikzpicture}
+    \figimg{trim={0 0 0 {.198\height}},clip,width=0.80\textwidth}{M6_tune_curves.png}
+    \begin{scope}[figxy]
+      \foreach \x/\t in {0.125/{\PPO, final},0.318/{\PPO, 2$\times$64},0.511/{\PPO, rates, 2$\times$64},
+                         0.705/{\ldots and random-run scales},0.898/{\SAC, final}}
+        \node[anchor=south,font=\tiny,inner sep=1pt] at (\x,1) {\t};
+    \end{scope}
+  \end{tikzpicture}
+  \refnote{Curves: finishes of 40 check runs against training decisions (0--20 million), one line per seed. Dotted line: the midterm budget.}
+\end{frame}
+
+% ---------------------------------------------------------------- B7
+\begin{frame}[label=B7]{\hyperlink{idx}{\bk{B7}}The timeout trap and the width curriculum (two tacks)}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item Same task between walls 20\,m apart: it now takes two tacks. Same recipe:
+              \PPO{} learns on \textcolor{bad}{0/10} seeds, \SAC{} on 4/10
+        \item \textbf{Trap:} failure ($-10$) $<$ timeout ($\approx-4$) $<$ finish. A beginner hits
+              a wall within about 10\,s, so \PPO{} learns to hover until time runs out; its noise
+              shrinks and it never tries a tack again
+        \item Did not help: a 10$\times$ entropy bonus, random starts, rate actions,
+              mirror-symmetric networks
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item \textbf{Curriculum:} open water first; then walls at $\pm30$\,m, moved in 2.5\,m
+              whenever 30 of 40 check runs finish (and back out after two checks with none)
+        \item \PPO{} with it, 40 million decisions: \textbf{9/10} seeds; test \textbf{450/500},
+              shifted conditions 134/200
+        \item \SAC{} without it, 10 million: 4/10 seeds; test 200/500. \SAC{} with it:
+              \textcolor{bad}{0/5}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \centering
+  \begin{tikzpicture}
+    \figimg{trim={0 0 0 {.085\height}},clip,width=0.68\textwidth}{M7_channel_curves.png}
+    \begin{scope}[figxy]
+      \foreach \x/\t in {0.146/{\PPO, same recipe},0.391/{\PPO, curriculum},
+                         0.636/{\PPO, open water first},0.880/{\SAC, same recipe}}
+        \node[anchor=south,font=\tiny,inner sep=1pt] at (\x,1) {\t};
+      \fill[figbg] (0.592,0.424) rectangle (0.688,0.451);
+      \node[font=\fontsize{3.6}{4}\selectfont,text=black!70,inner sep=0pt] at (0.640,0.4375) {open water drawn at 35};
+    \end{scope}
+  \end{tikzpicture}
+  \refnote{Top row: finishes of 40 check runs between the $\pm10$\,m walls. Bottom row: wall distance in training. One line per seed.}
+\end{frame}
+
+% ---------------------------------------------------------------- B8
+\begin{frame}[label=B8]{\hyperlink{idx}{\bk{B8}}PPO versus SAC: SAC reuses data, PPO spends less compute}
+  \centering\footnotesize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}ll rrr @{\hspace{1.2em}} rrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{\PPO} & \multicolumn{3}{c}{\SAC} \\
+    \cmidrule(r{1.3em}){3-5}\cmidrule{6-8}
+    Task & Decisions & Seeds & Test & Shifted & Seeds & Test & Shifted \\
+    \midrule
+    Across the wind (midterm) & 1M         & 0/3  & 0/150   & 0/60    & \textbf{3/3} & \textbf{117/150} & 22/60 \\
+    Upwind, one tack      & 4M         & \textbf{7/10} & \textbf{293/500} & \textbf{66/200} & 1/5 & 45/250 & 0/100 \\
+    Upwind, one tack      & 10M        & \textbf{9/10} & \textbf{450/500} & \textbf{180/200} & 4/5 & 183/250 & 27/100 \\
+    Channel, two tacks    & 40M, 10M   & \textbf{9/10} & \textbf{450/500} & 134/200 & 4/10 & 200/500 & 62/200 \\
+    Any leg, any wind     & 168M, 50M  & \textbf{9/10} & 1425/1500 & 572/600 & 6/10 & 1370/1500 & 543/600 \\
+    \bottomrule
+  \end{tabular}\\[0.3em]
+  {\tiny M: million training decisions (\PPO, then \SAC); budgets differ and are part of the result. Shifted: wind and start headings outside training.\\
+   Seeds that learn: any test finish (row 1); $\ge$1/20 validation finishes (rows 2--4). Row 5: test is a new held-out set; seeds as defined on \hyperlink{B11}{B11}.}
+  \vspace{0.3em}
+  \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+    \item \textbf{Sample efficiency depends on the task:} \SAC{} far ahead at 1M across the wind and on
+          the channel; on the single tack \PPO{} learned first (40/40 at 3--9M against 6--10M)
+    \item \textbf{Reuse against compute:} each \SAC{} transition is used $\approx$256 times (\PPO: 4), at
+          $\approx$1M gradient steps per 10M decisions (\PPO: $\approx$7.8k): 47--53\,min per seed (GPU) against 14--18 (CPU)
+    \item \SAC{} transfers worse upwind (27\% against 90\% shifted). \textbf{Measured; cause not isolated}
+    \item \SAC{} learned the channel directly; \PPO{} needed a curriculum (\hyperlink{B7}{B7}).
+          \textcolor{black!60}{Hypothesis: replay keeps rare successes; \PPO's $\sigma$ collapses onto hovering}
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- B9
+\begin{frame}[label=B9]{\hyperlink{idx}{\bk{B9}}SAC's critic scale; LayerNorm; a value tail for the planner}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \scriptsize\setlength{\tabcolsep}{2.5pt}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Upwind, midterm configuration & max $|Q|$, 3 seeds & Test \\
+        \midrule
+        \SAC                         & 4{,}166 / 2{,}223 / 5{,}040 & 0/150 \\
+        \SAC{} $+$ LayerNorm (LN)    & 6{,}350 / 7{,}353 / 8{,}699 & 0/150 \\
+        \SAC{} $+$ demonstrations    & 6{,}934 / 8{,}499 / 9{,}062 & 5/150 \\
+        \SAC{} $+$ demonstrations $+$ LN & 5{,}014 / 3{,}676 / 5{,}035 & 1/150 \\
+        \midrule
+        \SAC, final configuration, 1 seed & $\le$11 & 50/50 \\
+        \bottomrule
+      \end{tabular}\\[0.4em]
+      {\tiny Achievable discounted returns: $-22$ to $+16$. LN rows: test counts are indicative (not replay-checked).\\
+       Final configuration: the largest of 10 logged values.}
+      \vspace{0.2em}
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item \SAC{} has all three parts of the \textbf{deadly triad}; with $\gamma=0.99975$ at
+              20\,Hz the critic left the achievable range on every seed
+        \item \textbf{LayerNorm did not bound it:} the critic is a tanh MLP, so its features were
+              already bounded
+        \item Final configuration: bounded. The soft value's entropy term scales with
+              $\alpha/(1-\gamma)$; 0.5\,s decisions cut $1/(1-\gamma)$ from 4{,}000 to 400
+              \textcolor{black!60}{(cause not isolated)}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{A value at the planner's horizon}
+        \scriptsize
+        Idea: give the real-time 2\,s planner a learned $V(s_H)$, so that it can see past a tack.\\[0.4em]
+        \begin{tabular}{@{}lr@{}}
+          \toprule
+          Upwind, validation & Finishes \\
+          \midrule
+          \MPC{} 2\,s                  & 0/60 \\
+          \MPC{} 2\,s $+$ learned $V$  & \textcolor{bad}{0/60} \\
+          \MPC{} 8\,s                  & 60/60 \\
+          \bottomrule
+        \end{tabular}\\[0.4em]
+        The planner \textbf{maximises over the value's errors}: it sails away from the gate into
+        states $V$ overrates (22 runs out of bounds, 11 miss the gate).
+        The same failure as planners exploiting model errors.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \refnote{LayerNorm critics: Ball et al.\ 2023. Both experiments followed the midterm and are exploratory. Lecture: the deadly triad, Foundations p.439 and Advanced Topics p.96; an optimiser exploiting critic errors, Advanced Topics p.133.}
+\end{frame}
+
+% ---------------------------------------------------------------- B10
+\begin{frame}[label=B10]{\hyperlink{idx}{\bk{B10}}Exploration: can undirected noise find a tack?}
+  \centering
+  \adjincludegraphics[trim={0 {.031\height} 0 {.061\height}},clip,width=0.80\textwidth]{M4P_tack_grid.png}
+  \vspace{0.2em}
+  \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+    \item No learning: random rate noise drives the upwind task, 100 episodes per cell. Each cell
+          shows the share of episodes with a tack, then with a failure. Rows: noise colour. Columns: how long each
+          sample is held. Panels: noise scale
+    \item \textbf{White noise at every decision, the way the learners explore, never tacks} at
+          any scale: over one 0.5\,s block, 10 independent samples move the rudder about
+          $\sqrt{10}\approx3\times$ less than one held sample. Held or correlated noise can: 11 of 37
+          settings tack in 11--25\% of episodes
+    \item Tacking is not finishing: \textcolor{bad}{0 of 3{,}700} episodes finish. Learning with
+          the hold, random starts or both did not either: \textcolor{bad}{0 of 6{,}319} held-out runs
+    \item Credit assignment: GAE's window $1/(1-\gamma\lambda)\approx20$ steps is 1\,s at 20\,Hz
+          and 10\,s with the hold. $\lambda=0.995$ at 20\,Hz did not help
+  \end{itemize}
+  \refnote{Coloured noise ($1/f^\beta$ spectrum; white, pink, red): Timmer \& K\"onig 1995. Lecture: Gaussian action noise as exploration, Advanced Topics p.132.}
+\end{frame}
+
+% ---------------------------------------------------------------- B11
+\begin{frame}[label=B11]{\hyperlink{idx}{\bk{B11}}Does the policy generalise, or memorise a route?}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \small\textbf{Channel policy: memorised}\\[0.3em]
+      \scriptsize
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Gate distance & As trained & With waypoints \\
+        \midrule
+        40\,m (trained) & 450/500 & 450/500 \\
+        80\,m           & 36/500  & 322/500 \\
+        120\,m          & \textcolor{bad}{0/500} & 246/500 \\
+        160\,m          & \textcolor{bad}{0/500} & 210/500 \\
+        \bottomrule
+      \end{tabular}\\[0.4em]
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item It does not observe the walls: it tacks at positions relative to the gate
+        \item The 40\,m skill does chain if a hand-built layer feeds it a waypoint every 40\,m
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \small\textbf{Any-leg policy: general on new sets}\\[0.3em]
+      \scriptsize
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        150 new legs, scored once & Finished & Seeds passing \\
+        \midrule
+        \PPO, first new set   & 1402/1500 & \textcolor{bad}{6/10} \\
+        \PPO, second new set  & \textbf{1425/1500} & \textbf{9/10} \\
+        \SAC, second new set  & 1370/1500 & 6/10 \\
+        \bottomrule
+      \end{tabular}\\[0.4em]
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item Inputs in the leg's own frame, distances to the corridor edges, the true wind angle
+              and the bearing to the gate; random bearing, length and width in training
+        \item I had tuned while reading held-out numbers, so I generated a new set: validation had
+              said 9/10, \textbf{the new set said 6/10}
+        \item Fixed the weak case (dead downwind in a 10\,m corridor) using only the old sets, then
+              generated a second new set: 9/10
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \refnote{A seed passes if it finishes at least 90\% of legs and 70\% of each of 15 kinds of leg (bearing to the wind $\times$ corridor width).}
+\end{frame}
+
+% ---------------------------------------------------------------- B12
+\begin{frame}[label=B12]{\hyperlink{idx}{\bk{B12}}Race courses: what still fails}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \figimg{trim={0 {.048\height} 0 {.212\height}},clip,width=\linewidth}{M11_fig_wind.png}
+        \begin{scope}[figxy]
+          \fill[figbg] (0.566,0.196) rectangle (0.744,0.250);
+          \node[font=\fontsize{3.6}{4}\selectfont,text=black!70,inner sep=0pt,anchor=west] at (0.570,0.223) {target: at most 5\% (dashed)};
+        \end{scope}
+      \end{tikzpicture}\\[-1pt]
+      {\tiny \sq{2A78D6}\,from scratch (2 seeds)\quad \sq{EB6834}\,fine-tuned\quad
+       \sq{1BAF7A}\,before fine-tuning\quad \sq{EDA100}\,RuleSailor}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item \textbf{Fine-tuning} on short building blocks in the full wind range halved the
+              strong-wind capsizes; still no policy meets every target
+        \item \textbf{Not a physical limit:} in short checks at 9--10\,m/s neither the planner
+              nor RuleSailor capsized
+        \item \textbf{From scratch} on the same blocks, 2 of 10 seeds start learning. Those two
+              never capsize in strong wind
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.4em}
+  \centering\scriptsize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Unseen courses and paths & Target & Before fine-tuning & \textbf{Fine-tuned} & From scratch, 2 seeds \\
+    \midrule
+    Race courses finished              & $\ge$85\% & 940/1440 (65\%) & \textbf{1219/1440 (84.7\%)} & 259/288 (90\%) \\
+    Capsized in 7--10\,m/s wind        & $\le$5\%  & 214/480 (45\%)  & \textcolor{bad}{94/480 (20\%)} & \textcolor{good}{0/96} \\
+    Marks touched, per rounding        & $\le$5\%  & 709/4300 (16\%) & \textcolor{bad}{604/4300 (14\%)} & 166/860 (19\%) \\
+    Paths with obstacles finished      & $\ge$60\% & 198/540 (37\%)  & \textcolor{bad}{235/540 (44\%)} & 48/108 (44\%) \\
+    Navigation goals reached (lake map) & --       & 82/100          & 90/100 & 16/20 \\
+    \bottomrule
+  \end{tabular}
+  \refnote{New held-out sets, scored once; 10 seeds unless noted. Chart: race courses finished (left) and capsized (right), by wind band.}
+\end{frame}
+
+% ---------------------------------------------------------------- B13
+\begin{frame}[label=B13]{\hyperlink{idx}{\bk{B13}}Evaluation protocol}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+        \item \textbf{Fixed before training:} 20 validation, 50 test and 20 shifted conditions per
+              task (shifted: wind speeds and start headings outside the training range)
+        \item \textbf{Checkpoints} are chosen on separate training-distribution check runs, with
+              the deterministic policy
+        \item \textbf{Midterm comparisons:} configurations and code hashes were frozen before any
+              result was opened
+        \item \textbf{Everything since} is tuning informed by earlier results (post-hoc). It is
+              still scored on held-out conditions
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+        \item \textbf{New held-out sets, scored once}, wherever I had tuned while reading held-out
+              numbers (\hyperlink{B11}{B11})
+        \item \textbf{Exact replay:} every stored held-out episode is re-run from its actions and
+              must reproduce the same final state
+        \item \textbf{Seeds:} 3 per learner at the midterm; 10 for \PPO{} and 5--10 for \SAC{}
+              since. Outcomes are bimodal, so I report seeds that learn next to pooled counts
+        \item \textbf{Unit tests} against hand calculations: GAE with a time limit and a terminal,
+              the soft Bellman target, gradient destinations, the Polyak update, and the planner's
+              simulator copy against a replay
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \refnote{Code and tests: \texttt{experiments/ese3990} in the project repository.}
+\end{frame}
+
+% ---------------------------------------------------------------- B14
+\begin{frame}[label=B14]{\hyperlink{idx}{\bk{B14}}Limits and next steps}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \small\textbf{Limits}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+        \item The learners see the \textbf{true state}: no state estimation
+        \item \textbf{Simulation only}, in my own deterministic model of a dinghy. Wind, gusts and
+              sensor noise are randomised; the boat's parameters are not. No sim-to-real claim
+        \item The planner has the \textbf{exact model}: that is a capability, not a fair fight.
+              It is not an upper bound either (finite horizon, no tail value)
+        \item \textbf{One strategy} upwind: every seed sails to the right first, then tacks
+              once. In 32 conditions outside the training range it finishes 211/288 runs, and only
+              26/72 when the wind direction shifts 15$^\circ$ to one side
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \small\textbf{Not done: a learned world model with BPTT}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+        \item Proposed, then dropped in November. Its 1.6\,s horizon is shorter than the 2\,s at
+              which the exact planner never tacks, so it would rest on a bootstrapped critic;
+              stalls and gate events are a learned model's worst case
+      \end{itemize}
+      \vspace{0.3em}
+      \small\textbf{Next}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+        \item Make from-scratch learning on race courses reliable (now 2 of 10 seeds)
+        \item Give marks and obstacles their own learning signal
+        \item Partial observations, with a privileged critic or a teacher and student
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- References
+\begin{frame}[label=refs]{\hyperlink{idx}{\bk{R}}References}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tiny\raggedright\setlength{\parskip}{3pt}
+      Ball, P.\,J., Smith, L., Kostrikov, I., Levine, S. (2023). Efficient online reinforcement learning with offline data. \emph{ICML}.\par
+      Chua, K., Calandra, R., McAllister, R., Levine, S. (2018). Deep reinforcement learning in a handful of trials using probabilistic dynamics models. \emph{NeurIPS}.\par
+      de Boer, P.-T., Kroese, D.\,P., Mannor, S., Rubinstein, R.\,Y. (2005). A tutorial on the cross-entropy method. \emph{Annals of Operations Research} 134, 19--67.\par
+      Engstrom, L., Ilyas, A., Santurkar, S., et al. (2020). Implementation matters in deep policy gradients: a case study on PPO and TRPO. \emph{ICLR}.\par
+      Fujimoto, S., van Hoof, H., Meger, D. (2018). Addressing function approximation error in actor-critic methods. \emph{ICML}.\par
+      Haarnoja, T., Zhou, A., Abbeel, P., Levine, S. (2018a). Soft actor-critic: off-policy maximum entropy deep reinforcement learning with a stochastic actor. \emph{ICML}.\par
+      Haarnoja, T., Zhou, A., Hartikainen, K., et al. (2018b). Soft actor-critic algorithms and applications. arXiv:1812.05905.\par
+      Kingma, D.\,P., Ba, J. (2015). Adam: a method for stochastic optimization. \emph{ICLR}.\par
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tiny\raggedright\setlength{\parskip}{3pt}
+      Macenski, S., Mart\'in, F., White, R., Gin\'es Clavero, J. (2020). The Marathon 2: a navigation system. \emph{IROS}. (The ROS navigation planner, Nav2.)\par
+      Ng, A.\,Y., Harada, D., Russell, S. (1999). Policy invariance under reward transformations: theory and application to reward shaping. \emph{ICML}.\par
+      Schulman, J., Moritz, P., Levine, S., Jordan, M., Abbeel, P. (2016). High-dimensional continuous control using generalized advantage estimation. \emph{ICLR}.\par
+      Schulman, J., Wolski, F., Dhariwal, P., Radford, A., Klimov, O. (2017). Proximal policy optimization algorithms. arXiv:1707.06347.\par
+      Sutton, R.\,S., Barto, A.\,G. (2018). \emph{Reinforcement Learning: An Introduction}, 2nd ed. MIT Press.\par
+      Timmer, J., K\"onig, M. (1995). On generating power law noise. \emph{Astronomy and Astrophysics} 300, 707--710.\par
+      ESE3990 lecture slides (2026): Foundations; Advanced Topics; Reward Design; RL for Robotics.\par
+      \vspace{4pt}
+      \textcolor{black!55}{Simulator, environment, controllers and experiments: this project (SailGym).
+      Full reports, code and tests are in the project repository.
+      Rust logo \textcopyright{} Rust Foundation, CC BY. Colours: NUS corporate palette; GitHub linguist language colours.}\par
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

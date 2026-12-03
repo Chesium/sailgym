@@ -127,7 +127,7 @@ Clearance alone (8 or 12 m, no exit point) left fouls at 36–38/141 on the 12M 
 | Check | `m10_ppo` | M9's `m9_ppo` |
 |---|---:|---:|
 | Nav2 lake, seed 0 (plan: ≥ 9/10) | **9/10** | 9/10 |
-| Nav2 lake, all seeds | 82/100 (≥ 9 on 5/10 seeds) | 87/100 (8/10) |
+| Nav2 lake, all seeds | 82/100 (≥ 9 on 5/10 seeds) | 88/100 (8/10) |
 | Nav2 channels, all seeds | 85/100 | 94/100 |
 | M9 test, M8-like subset (plan: ≥ 80%) | **636/860 (74%)** | 708/860 (82%) |
 | M9 test, all items | 1309/2550 | 1421/2550 |
@@ -168,6 +168,34 @@ The race distribution narrowed M9's path-following skill. The plan's reading for
 - **M9 paths mixed into race training** to keep navigation (the plan's own reading).
 - Then **stage 2, the tactician**.
 
+## Result figures
+
+From the saved run files (`experiments/ese3990/m10_plots.py`). The colours are one fixed categorical order, validated for colour-vision deficiency; every bar carries its value.
+
+![By wind band](figs/M10_fig_wind.png)
+*Fresh set by wind band. Finishes hold at about 80% up to 7 m/s, then collapse at 7–10 m/s, where half the courses end in a capsize. RuleSailor (`either`) capsizes on 2%.*
+
+![Endings](figs/M10_fig_endings.png)
+*How every fresh course ends. Training moved courses from capsizes to finishes and mark cuts. RuleSailor touches a mark on every finish.*
+
+![Course kind × wind band](figs/M10_fig_cells.png)
+*Finish rate per course kind and wind band. The bar needs ≥ 90% in every cell; no cell reaches it, and windward–leeward at 7–10 m/s is the worst.*
+
+![Paired time ratio](figs/M10_fig_paired_ratio.png)
+*Elapsed time against the opponent on the same fresh course and reset seed. Against RuleSailor the median is 0.53; against M9's untrained policy it is 1.00.*
+
+![Training](figs/M10_fig_training.png)
+*Main runs over 40M decisions (panel): finishes flat, capsizes down slightly, fouls up slightly.*
+
+![Pilots](figs/M10_fig_pilots.png)
+*Pilots. No from-scratch arm leaves zero in 16–20M; warm arms need the curriculum and a low learning rate.*
+
+![Interface](figs/M10_fig_interface.png)
+*The interface changes on the panel (task unchanged): re-anchoring recovers lost boats, and exit carrots remove most fouls.*
+
+![Regression](figs/M10_fig_regression.png)
+*Regression on M9's frozen tasks. Nav2 lake seed 0 still reaches 9/10, but every slice of M9's test split drops a few points.*
+
 ## Reproduce
 
 ```
@@ -180,5 +208,6 @@ python m10_race.py warm ../../runs/ese3990/M9/train/m9_ppo_sS ../../runs/ese3990
 python m10_race.py train m10_ppo --seed S --hidden 256 --geo --p-upwind 0.5 --noise-scale 0 --d-curriculum 0 1 --lr 3e-5 --decisions 40e6 --eval-every 4e6 --init …/ppo_m9_sS.npz
 ../../runs/ese3990/M10/zeroshot.sh; ../../runs/ese3990/M10/post_train.sh m10_ppo   # held-out, fresh, regressions, Nav2
 python m10_race.py final ../../docs/ese3990/M10_results.json m10_ppo
+python m10_plots.py ../../docs/ese3990/figs
 pytest tests/test_m10_race.py
 ```

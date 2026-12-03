@@ -1,0 +1,2025 @@
+{
+ "created": "2026-11-27",
+ "seed": 11190,
+ "splits": {
+  "panel": [
+   {
+    "id": "panel-000",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     -181.09,
+     74.76
+    ],
+    "wind_speed": 3.22,
+    "wind_from_deg": 133.1,
+    "shift": "gust",
+    "heading_deg": 237.0,
+    "speed": 1.49,
+    "noise": [
+     1.067,
+     2.787,
+     8.781
+    ],
+    "wind_seed": 1433789467,
+    "budget_s": 617.7,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-001",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     -61.22,
+     -58.82
+    ],
+    "wind_speed": 3.64,
+    "wind_from_deg": 15.2,
+    "shift": "shifty",
+    "heading_deg": 146.6,
+    "speed": 0.03,
+    "noise": [
+     0.955,
+     4.911,
+     5.157
+    ],
+    "wind_seed": 1231904698,
+    "budget_s": 284.7,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-002",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     -51.36,
+     -219.8
+    ],
+    "wind_speed": 3.18,
+    "wind_from_deg": 72.0,
+    "shift": "gust",
+    "heading_deg": 285.5,
+    "speed": 1.17,
+    "noise": [
+     1.689,
+     3.627,
+     8.198
+    ],
+    "wind_seed": 843258172,
+    "budget_s": 707.2,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-003",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     25.74,
+     91.46
+    ],
+    "wind_speed": 4.42,
+    "wind_from_deg": 266.1,
+    "shift": "shifty",
+    "heading_deg": 112.6,
+    "speed": 0.0,
+    "noise": [
+     0.408,
+     3.154,
+     7.233
+    ],
+    "wind_seed": 1649513178,
+    "budget_s": 315.0,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-004",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     71.76,
+     98.91
+    ],
+    "wind_speed": 5.03,
+    "wind_from_deg": 237.8,
+    "shift": "gust",
+    "heading_deg": 63.5,
+    "speed": 1.05,
+    "noise": [
+     1.184,
+     1.788,
+     5.271
+    ],
+    "wind_seed": 1045271769,
+    "budget_s": 396.6,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-005",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     -32.83,
+     18.55
+    ],
+    "wind_speed": 5.99,
+    "wind_from_deg": 220.4,
+    "shift": "shifty",
+    "heading_deg": 16.1,
+    "speed": 0.0,
+    "noise": [
+     0.002,
+     2.977,
+     9.689
+    ],
+    "wind_seed": 867702028,
+    "budget_s": 143.1,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-006",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     127.34,
+     59.5
+    ],
+    "wind_speed": 5.69,
+    "wind_from_deg": 227.6,
+    "shift": "gust",
+    "heading_deg": 331.0,
+    "speed": 1.13,
+    "noise": [
+     1.647,
+     4.577,
+     7.357
+    ],
+    "wind_seed": 1811992167,
+    "budget_s": 451.7,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-007",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     -40.11,
+     -71.66
+    ],
+    "wind_speed": 5.52,
+    "wind_from_deg": 216.0,
+    "shift": "shifty",
+    "heading_deg": 67.5,
+    "speed": 0.87,
+    "noise": [
+     1.313,
+     3.393,
+     3.323
+    ],
+    "wind_seed": 797312007,
+    "budget_s": 276.4,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-008",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     46.3,
+     -52.35
+    ],
+    "wind_speed": 7.58,
+    "wind_from_deg": 288.0,
+    "shift": "gust",
+    "heading_deg": 37.6,
+    "speed": 0.96,
+    "noise": [
+     0.702,
+     1.593,
+     5.251
+    ],
+    "wind_seed": 1696333034,
+    "budget_s": 239.7,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-009",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     -135.31,
+     -92.65
+    ],
+    "wind_speed": 9.83,
+    "wind_from_deg": 13.5,
+    "shift": "shifty",
+    "heading_deg": 188.2,
+    "speed": 0.36,
+    "noise": [
+     0.246,
+     4.826,
+     9.024
+    ],
+    "wind_seed": 613903624,
+    "budget_s": 522.0,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-010",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     26.43,
+     -31.97
+    ],
+    "wind_speed": 8.15,
+    "wind_from_deg": 232.9,
+    "shift": "gust",
+    "heading_deg": 260.3,
+    "speed": 0.74,
+    "noise": [
+     1.737,
+     3.475,
+     3.591
+    ],
+    "wind_seed": 1888503070,
+    "budget_s": 154.4,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-011",
+    "kind": "leg_open",
+    "marks": [],
+    "finish": [
+     175.1,
+     -133.43
+    ],
+    "wind_speed": 9.15,
+    "wind_from_deg": 201.7,
+    "shift": "shifty",
+    "heading_deg": 44.6,
+    "speed": 0.0,
+    "noise": [
+     1.39,
+     2.98,
+     9.352
+    ],
+    "wind_seed": 66332418,
+    "budget_s": 690.4,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-012",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     16.86,
+     65.42
+    ],
+    "wind_speed": 4.52,
+    "wind_from_deg": 58.1,
+    "shift": "gust",
+    "heading_deg": 90.1,
+    "speed": 0.0,
+    "noise": [
+     1.894,
+     2.3,
+     9.18
+    ],
+    "wind_seed": 1160963566,
+    "budget_s": 232.7,
+    "sub_max": 100.0,
+    "width": 31.13,
+    "taper": 0.046,
+    "offset": 0.197,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-013",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     87.51,
+     87.85
+    ],
+    "wind_speed": 3.43,
+    "wind_from_deg": 18.6,
+    "shift": "shifty",
+    "heading_deg": 359.7,
+    "speed": 1.16,
+    "noise": [
+     1.824,
+     3.987,
+     0.461
+    ],
+    "wind_seed": 745114706,
+    "budget_s": 402.0,
+    "sub_max": 100.0,
+    "width": 33.9,
+    "taper": 0.367,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-014",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     33.06,
+     47.01
+    ],
+    "wind_speed": 3.5,
+    "wind_from_deg": 57.5,
+    "shift": "gust",
+    "heading_deg": 329.8,
+    "speed": 0.1,
+    "noise": [
+     0.117,
+     4.388,
+     4.693
+    ],
+    "wind_seed": 1367525768,
+    "budget_s": 202.4,
+    "sub_max": 100.0,
+    "width": 14.6,
+    "taper": -0.026,
+    "offset": 0.291,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-015",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     -79.35,
+     52.16
+    ],
+    "wind_speed": 4.92,
+    "wind_from_deg": 252.2,
+    "shift": "shifty",
+    "heading_deg": 201.4,
+    "speed": 0.0,
+    "noise": [
+     1.784,
+     4.136,
+     4.405
+    ],
+    "wind_seed": 738519726,
+    "budget_s": 314.9,
+    "sub_max": 100.0,
+    "width": 28.47,
+    "taper": 0.292,
+    "offset": 0.153,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-016",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     221.65,
+     58.01
+    ],
+    "wind_speed": 5.23,
+    "wind_from_deg": 198.3,
+    "shift": "gust",
+    "heading_deg": 338.2,
+    "speed": 0.0,
+    "noise": [
+     1.944,
+     0.637,
+     1.287
+    ],
+    "wind_seed": 1895416385,
+    "budget_s": 717.3,
+    "sub_max": 100.0,
+    "width": 38.25,
+    "taper": -0.321,
+    "offset": -0.473,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-017",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     -77.97,
+     75.88
+    ],
+    "wind_speed": 6.28,
+    "wind_from_deg": 18.1,
+    "shift": "shifty",
+    "heading_deg": 24.4,
+    "speed": 0.32,
+    "noise": [
+     0.324,
+     4.762,
+     0.718
+    ],
+    "wind_seed": 973874874,
+    "budget_s": 356.4,
+    "sub_max": 100.0,
+    "width": 11.03,
+    "taper": 0.358,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-018",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     136.01,
+     -92.29
+    ],
+    "wind_speed": 5.78,
+    "wind_from_deg": 160.7,
+    "shift": "gust",
+    "heading_deg": 250.4,
+    "speed": 1.07,
+    "noise": [
+     0.681,
+     0.915,
+     7.185
+    ],
+    "wind_seed": 529340140,
+    "budget_s": 523.1,
+    "sub_max": 100.0,
+    "width": 29.06,
+    "taper": 0.194,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-019",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     35.74,
+     -127.48
+    ],
+    "wind_speed": 5.5,
+    "wind_from_deg": 292.5,
+    "shift": "shifty",
+    "heading_deg": 248.5,
+    "speed": 0.0,
+    "noise": [
+     1.882,
+     0.914,
+     9.564
+    ],
+    "wind_seed": 369756544,
+    "budget_s": 427.2,
+    "sub_max": 100.0,
+    "width": 21.36,
+    "taper": 0.238,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-020",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     4.48,
+     -22.89
+    ],
+    "wind_speed": 7.1,
+    "wind_from_deg": 45.9,
+    "shift": "gust",
+    "heading_deg": 100.1,
+    "speed": 1.38,
+    "noise": [
+     0.192,
+     3.034,
+     8.062
+    ],
+    "wind_seed": 452295663,
+    "budget_s": 100.0,
+    "sub_max": 100.0,
+    "width": 24.89,
+    "taper": -0.093,
+    "offset": 0.505,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-021",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     -88.01,
+     91.43
+    ],
+    "wind_speed": 8.86,
+    "wind_from_deg": 19.9,
+    "shift": "shifty",
+    "heading_deg": 130.4,
+    "speed": 0.44,
+    "noise": [
+     1.342,
+     0.968,
+     8.695
+    ],
+    "wind_seed": 1415159976,
+    "budget_s": 410.7,
+    "sub_max": 100.0,
+    "width": 24.2,
+    "taper": -0.378,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-022",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     -106.01,
+     37.18
+    ],
+    "wind_speed": 9.59,
+    "wind_from_deg": 327.4,
+    "shift": "gust",
+    "heading_deg": 205.0,
+    "speed": 0.0,
+    "noise": [
+     0.877,
+     1.526,
+     1.755
+    ],
+    "wind_seed": 511738392,
+    "budget_s": 367.0,
+    "sub_max": 100.0,
+    "width": 19.18,
+    "taper": 0.273,
+    "offset": 0.389,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-023",
+    "kind": "leg_corridor",
+    "marks": [],
+    "finish": [
+     -49.0,
+     -17.39
+    ],
+    "wind_speed": 9.44,
+    "wind_from_deg": 299.0,
+    "shift": "shifty",
+    "heading_deg": 164.7,
+    "speed": 0.0,
+    "noise": [
+     1.211,
+     0.529,
+     8.486
+    ],
+    "wind_seed": 127340913,
+    "budget_s": 186.0,
+    "sub_max": 100.0,
+    "width": 28.7,
+    "taper": 0.122,
+    "offset": 0.563,
+    "hazards": [],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-024",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     162.51,
+     -21.84
+    ],
+    "wind_speed": 3.06,
+    "wind_from_deg": 347.5,
+    "shift": "gust",
+    "heading_deg": 47.5,
+    "speed": 0.75,
+    "noise": [
+     0.504,
+     1.612,
+     7.803
+    ],
+    "wind_seed": 589689466,
+    "budget_s": 521.9,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      125.42,
+      -15.83,
+      3.36
+     ],
+     [
+      107.64,
+      -21.86,
+      5.26
+     ],
+     [
+      33.61,
+      -14.17,
+      4.71
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-025",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     -96.26,
+     -19.41
+    ],
+    "wind_speed": 4.71,
+    "wind_from_deg": 155.4,
+    "shift": "shifty",
+    "heading_deg": 339.7,
+    "speed": 0.0,
+    "noise": [
+     1.238,
+     0.265,
+     1.452
+    ],
+    "wind_seed": 715063846,
+    "budget_s": 324.6,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      -58.58,
+      -31.26,
+      6.12
+     ],
+     [
+      -38.86,
+      0.11,
+      7.5
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-026",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     -35.01,
+     176.97
+    ],
+    "wind_speed": 4.23,
+    "wind_from_deg": 144.0,
+    "shift": "gust",
+    "heading_deg": 85.9,
+    "speed": 0.0,
+    "noise": [
+     1.595,
+     4.179,
+     7.012
+    ],
+    "wind_seed": 482965379,
+    "budget_s": 571.2,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      -35.96,
+      117.07,
+      5.59
+     ],
+     [
+      -7.27,
+      48.3,
+      3.97
+     ],
+     [
+      -23.53,
+      99.1,
+      7.9
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-027",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     -73.0,
+     188.61
+    ],
+    "wind_speed": 4.12,
+    "wind_from_deg": 102.4,
+    "shift": "shifty",
+    "heading_deg": 0.1,
+    "speed": 1.22,
+    "noise": [
+     1.081,
+     1.491,
+     6.414
+    ],
+    "wind_seed": 106239246,
+    "budget_s": 636.7,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      -57.24,
+      138.35,
+      7.82
+     ],
+     [
+      -64.65,
+      112.53,
+      7.74
+     ],
+     [
+      -29.87,
+      33.64,
+      3.6
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-028",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     74.46,
+     66.32
+    ],
+    "wind_speed": 5.07,
+    "wind_from_deg": 51.1,
+    "shift": "gust",
+    "heading_deg": 194.6,
+    "speed": 0.46,
+    "noise": [
+     1.303,
+     4.568,
+     2.909
+    ],
+    "wind_seed": 1517916157,
+    "budget_s": 329.1,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      39.04,
+      18.44,
+      2.56
+     ],
+     [
+      31.4,
+      3.66,
+      2.39
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-029",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     -20.7,
+     192.45
+    ],
+    "wind_speed": 6.19,
+    "wind_from_deg": 304.9,
+    "shift": "shifty",
+    "heading_deg": 275.9,
+    "speed": 1.29,
+    "noise": [
+     1.899,
+     4.29,
+     2.571
+    ],
+    "wind_seed": 709277560,
+    "budget_s": 610.7,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      -20.54,
+      144.55,
+      2.51
+     ],
+     [
+      -29.1,
+      113.27,
+      7.16
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-030",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     68.38,
+     -64.76
+    ],
+    "wind_speed": 5.45,
+    "wind_from_deg": 209.9,
+    "shift": "gust",
+    "heading_deg": 211.7,
+    "speed": 0.0,
+    "noise": [
+     0.458,
+     3.001,
+     7.406
+    ],
+    "wind_seed": 518824957,
+    "budget_s": 312.5,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      38.8,
+      -13.39,
+      4.41
+     ],
+     [
+      21.79,
+      -21.36,
+      2.72
+     ],
+     [
+      45.07,
+      -53.87,
+      2.65
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-031",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     92.14,
+     94.07
+    ],
+    "wind_speed": 5.1,
+    "wind_from_deg": 312.0,
+    "shift": "shifty",
+    "heading_deg": 5.6,
+    "speed": 0.89,
+    "noise": [
+     1.671,
+     2.687,
+     0.072
+    ],
+    "wind_seed": 1650430581,
+    "budget_s": 425.0,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      59.65,
+      56.77,
+      3.7
+     ],
+     [
+      10.95,
+      37.34,
+      7.68
+     ],
+     [
+      24.73,
+      18.0,
+      6.5
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-032",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     -43.91,
+     208.76
+    ],
+    "wind_speed": 9.3,
+    "wind_from_deg": 243.3,
+    "shift": "gust",
+    "heading_deg": 228.1,
+    "speed": 0.67,
+    "noise": [
+     0.818,
+     4.423,
+     2.287
+    ],
+    "wind_seed": 1972576807,
+    "budget_s": 670.0,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      -9.33,
+      136.25,
+      4.53
+     ],
+     [
+      -4.2,
+      111.64,
+      5.19
+     ],
+     [
+      0.8,
+      51.71,
+      5.16
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-033",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     7.6,
+     152.27
+    ],
+    "wind_speed": 7.42,
+    "wind_from_deg": 10.5,
+    "shift": "shifty",
+    "heading_deg": 131.3,
+    "speed": 0.54,
+    "noise": [
+     0.753,
+     0.291,
+     1.772
+    ],
+    "wind_seed": 2044632049,
+    "budget_s": 487.4,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      -12.25,
+      38.06,
+      6.76
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-034",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     203.36,
+     -29.05
+    ],
+    "wind_speed": 9.7,
+    "wind_from_deg": 193.9,
+    "shift": "gust",
+    "heading_deg": 112.3,
+    "speed": 0.96,
+    "noise": [
+     1.297,
+     2.501,
+     1.526
+    ],
+    "wind_seed": 61421203,
+    "budget_s": 646.3,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      134.87,
+      -1.78,
+      7.62
+     ],
+     [
+      65.35,
+      -15.11,
+      5.53
+     ],
+     [
+      134.75,
+      -33.04,
+      6.45
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-035",
+    "kind": "obstacle",
+    "marks": [],
+    "finish": [
+     132.08,
+     -92.56
+    ],
+    "wind_speed": 9.04,
+    "wind_from_deg": 266.8,
+    "shift": "shifty",
+    "heading_deg": 284.3,
+    "speed": 0.37,
+    "noise": [
+     0.662,
+     4.83,
+     5.283
+    ],
+    "wind_seed": 269598522,
+    "budget_s": 513.9,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [
+     [
+      45.91,
+      -34.83,
+      2.42
+     ]
+    ],
+    "gate_half": 5.0
+   },
+   {
+    "id": "panel-036",
+    "kind": "rounding",
+    "marks": [
+     [
+      61.14,
+      104.18,
+      -1,
+      2.33
+     ]
+    ],
+    "finish": [
+     -41.55,
+     65.61
+    ],
+    "wind_speed": 3.76,
+    "wind_from_deg": 57.6,
+    "shift": "gust",
+    "heading_deg": 60.5,
+    "speed": 1.19,
+    "noise": [
+     1.918,
+     2.011,
+     7.307
+    ],
+    "wind_seed": 309696992,
+    "budget_s": 736.4,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-037",
+    "kind": "rounding",
+    "marks": [
+     [
+      45.93,
+      -19.82,
+      -1,
+      2.01
+     ]
+    ],
+    "finish": [
+     54.18,
+     43.6
+    ],
+    "wind_speed": 3.21,
+    "wind_from_deg": 352.5,
+    "shift": "shifty",
+    "heading_deg": 110.9,
+    "speed": 1.22,
+    "noise": [
+     0.116,
+     2.912,
+     4.17
+    ],
+    "wind_seed": 343648796,
+    "budget_s": 393.7,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-038",
+    "kind": "rounding",
+    "marks": [
+     [
+      77.92,
+      6.28,
+      -1,
+      2.26
+     ]
+    ],
+    "finish": [
+     17.03,
+     45.14
+    ],
+    "wind_speed": 3.04,
+    "wind_from_deg": 142.4,
+    "shift": "gust",
+    "heading_deg": 353.2,
+    "speed": 0.0,
+    "noise": [
+     0.0,
+     1.654,
+     7.518
+    ],
+    "wind_seed": 1011811391,
+    "budget_s": 496.0,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-039",
+    "kind": "rounding",
+    "marks": [
+     [
+      -51.73,
+      -41.75,
+      -1,
+      2.84
+     ]
+    ],
+    "finish": [
+     9.45,
+     -71.78
+    ],
+    "wind_speed": 3.16,
+    "wind_from_deg": 247.7,
+    "shift": "shifty",
+    "heading_deg": 345.8,
+    "speed": 0.85,
+    "noise": [
+     1.936,
+     4.085,
+     2.981
+    ],
+    "wind_seed": 2014556166,
+    "budget_s": 456.8,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-040",
+    "kind": "rounding",
+    "marks": [
+     [
+      -17.99,
+      -101.67,
+      1,
+      2.61
+     ]
+    ],
+    "finish": [
+     -48.33,
+     -19.3
+    ],
+    "wind_speed": 5.61,
+    "wind_from_deg": 314.8,
+    "shift": "gust",
+    "heading_deg": 97.8,
+    "speed": 0.0,
+    "noise": [
+     1.851,
+     0.232,
+     9.453
+    ],
+    "wind_seed": 293279069,
+    "budget_s": 616.1,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-041",
+    "kind": "rounding",
+    "marks": [
+     [
+      102.76,
+      -17.79,
+      -1,
+      2.24
+     ]
+    ],
+    "finish": [
+     94.94,
+     38.06
+    ],
+    "wind_speed": 5.22,
+    "wind_from_deg": 150.1,
+    "shift": "shifty",
+    "heading_deg": 183.6,
+    "speed": 0.1,
+    "noise": [
+     0.615,
+     1.283,
+     8.442
+    ],
+    "wind_seed": 1565083089,
+    "budget_s": 533.6,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-042",
+    "kind": "rounding",
+    "marks": [
+     [
+      -72.87,
+      -50.75,
+      -1,
+      2.54
+     ]
+    ],
+    "finish": [
+     -27.29,
+     -139.39
+    ],
+    "wind_speed": 5.37,
+    "wind_from_deg": 124.1,
+    "shift": "gust",
+    "heading_deg": 311.0,
+    "speed": 0.0,
+    "noise": [
+     1.121,
+     4.087,
+     6.206
+    ],
+    "wind_seed": 1936749508,
+    "budget_s": 618.8,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-043",
+    "kind": "rounding",
+    "marks": [
+     [
+      97.07,
+      -5.47,
+      -1,
+      2.79
+     ]
+    ],
+    "finish": [
+     127.12,
+     82.67
+    ],
+    "wind_speed": 6.62,
+    "wind_from_deg": 185.7,
+    "shift": "shifty",
+    "heading_deg": 72.8,
+    "speed": 0.35,
+    "noise": [
+     1.362,
+     1.138,
+     4.534
+    ],
+    "wind_seed": 663819092,
+    "budget_s": 624.5,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-044",
+    "kind": "rounding",
+    "marks": [
+     [
+      -103.83,
+      -48.58,
+      -1,
+      2.21
+     ]
+    ],
+    "finish": [
+     -46.5,
+     -135.37
+    ],
+    "wind_speed": 7.54,
+    "wind_from_deg": 359.2,
+    "shift": "gust",
+    "heading_deg": 78.8,
+    "speed": 1.15,
+    "noise": [
+     1.43,
+     4.093,
+     1.282
+    ],
+    "wind_seed": 1461972474,
+    "budget_s": 708.0,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-045",
+    "kind": "rounding",
+    "marks": [
+     [
+      -81.07,
+      74.83,
+      1,
+      2.91
+     ]
+    ],
+    "finish": [
+     -26.4,
+     100.04
+    ],
+    "wind_speed": 8.51,
+    "wind_from_deg": 32.2,
+    "shift": "shifty",
+    "heading_deg": 49.2,
+    "speed": 0.23,
+    "noise": [
+     1.711,
+     1.11,
+     6.765
+    ],
+    "wind_seed": 1740627451,
+    "budget_s": 564.6,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-046",
+    "kind": "rounding",
+    "marks": [
+     [
+      -117.83,
+      5.43,
+      -1,
+      2.35
+     ]
+    ],
+    "finish": [
+     -112.9,
+     -35.29
+    ],
+    "wind_speed": 8.8,
+    "wind_from_deg": 196.7,
+    "shift": "gust",
+    "heading_deg": 127.0,
+    "speed": 0.1,
+    "noise": [
+     0.068,
+     1.734,
+     6.817
+    ],
+    "wind_seed": 524834777,
+    "budget_s": 529.4,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-047",
+    "kind": "rounding",
+    "marks": [
+     [
+      -80.44,
+      79.94,
+      1,
+      2.87
+     ]
+    ],
+    "finish": [
+     -62.8,
+     120.74
+    ],
+    "wind_speed": 9.23,
+    "wind_from_deg": 317.6,
+    "shift": "shifty",
+    "heading_deg": 34.8,
+    "speed": 0.0,
+    "noise": [
+     0.885,
+     4.525,
+     8.724
+    ],
+    "wind_seed": 1730163806,
+    "budget_s": 526.6,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-048",
+    "kind": "short",
+    "marks": [
+     [
+      -66.27,
+      0.14,
+      -1,
+      2.98
+     ],
+     [
+      -73.42,
+      -73.88,
+      1,
+      2.14
+     ]
+    ],
+    "finish": [
+     -106.42,
+     -33.52
+    ],
+    "wind_speed": 3.42,
+    "wind_from_deg": 160.6,
+    "shift": "gust",
+    "heading_deg": 111.1,
+    "speed": 0.07,
+    "noise": [
+     0.551,
+     0.73,
+     2.238
+    ],
+    "wind_seed": 1150036474,
+    "budget_s": 650.5,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-049",
+    "kind": "short",
+    "marks": [
+     [
+      -83.34,
+      41.66,
+      -1,
+      2.56
+     ],
+     [
+      -75.8,
+      -50.74,
+      -1,
+      2.29
+     ]
+    ],
+    "finish": [
+     -0.28,
+     13.46
+    ],
+    "wind_speed": 4.67,
+    "wind_from_deg": 138.7,
+    "shift": "shifty",
+    "heading_deg": 30.2,
+    "speed": 0.0,
+    "noise": [
+     0.631,
+     1.061,
+     1.579
+    ],
+    "wind_seed": 1602369249,
+    "budget_s": 925.2,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-050",
+    "kind": "short",
+    "marks": [
+     [
+      -76.6,
+      -56.74,
+      -1,
+      2.43
+     ],
+     [
+      1.86,
+      -69.27,
+      -1,
+      2.13
+     ]
+    ],
+    "finish": [
+     42.19,
+     -4.46
+    ],
+    "wind_speed": 4.96,
+    "wind_from_deg": 339.3,
+    "shift": "gust",
+    "heading_deg": 358.7,
+    "speed": 0.32,
+    "noise": [
+     0.388,
+     4.627,
+     5.683
+    ],
+    "wind_seed": 1035601731,
+    "budget_s": 822.7,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-051",
+    "kind": "short",
+    "marks": [
+     [
+      28.79,
+      52.15,
+      1,
+      2.74
+     ],
+     [
+      80.86,
+      32.42,
+      -1,
+      2.78
+     ]
+    ],
+    "finish": [
+     56.96,
+     124.3
+    ],
+    "wind_speed": 4.15,
+    "wind_from_deg": 318.8,
+    "shift": "shifty",
+    "heading_deg": 109.5,
+    "speed": 0.42,
+    "noise": [
+     0.983,
+     3.004,
+     9.21
+    ],
+    "wind_seed": 1236447028,
+    "budget_s": 706.3,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-052",
+    "kind": "short",
+    "marks": [
+     [
+      34.03,
+      -37.05,
+      1,
+      2.2
+     ],
+     [
+      -13.91,
+      -68.04,
+      1,
+      2.56
+     ]
+    ],
+    "finish": [
+     -46.01,
+     -18.53
+    ],
+    "wind_speed": 6.79,
+    "wind_from_deg": 209.2,
+    "shift": "gust",
+    "heading_deg": 140.1,
+    "speed": 0.78,
+    "noise": [
+     1.487,
+     0.588,
+     3.143
+    ],
+    "wind_seed": 529241073,
+    "budget_s": 576.5,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-053",
+    "kind": "short",
+    "marks": [
+     [
+      -92.24,
+      37.46,
+      1,
+      2.98
+     ],
+     [
+      -61.52,
+      122.75,
+      -1,
+      2.12
+     ]
+    ],
+    "finish": [
+     -101.91,
+     169.93
+    ],
+    "wind_speed": 6.61,
+    "wind_from_deg": 16.9,
+    "shift": "shifty",
+    "heading_deg": 50.8,
+    "speed": 1.17,
+    "noise": [
+     1.917,
+     4.727,
+     0.686
+    ],
+    "wind_seed": 2100434096,
+    "budget_s": 831.5,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-054",
+    "kind": "short",
+    "marks": [
+     [
+      -28.01,
+      47.64,
+      1,
+      2.6
+     ],
+     [
+      37.13,
+      38.42,
+      -1,
+      2.2
+     ]
+    ],
+    "finish": [
+     1.7,
+     125.03
+    ],
+    "wind_speed": 5.54,
+    "wind_from_deg": 129.3,
+    "shift": "gust",
+    "heading_deg": 1.2,
+    "speed": 0.33,
+    "noise": [
+     0.609,
+     2.181,
+     5.623
+    ],
+    "wind_seed": 637423921,
+    "budget_s": 712.3,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-055",
+    "kind": "short",
+    "marks": [
+     [
+      81.36,
+      -8.7,
+      1,
+      2.57
+     ],
+     [
+      55.5,
+      -53.75,
+      1,
+      2.51
+     ]
+    ],
+    "finish": [
+     -7.91,
+     -42.58
+    ],
+    "wind_speed": 6.73,
+    "wind_from_deg": 178.0,
+    "shift": "shifty",
+    "heading_deg": 54.3,
+    "speed": 1.23,
+    "noise": [
+     0.862,
+     4.85,
+     0.935
+    ],
+    "wind_seed": 115257829,
+    "budget_s": 670.4,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-056",
+    "kind": "short",
+    "marks": [
+     [
+      -66.83,
+      5.75,
+      -1,
+      2.94
+     ],
+     [
+      -74.72,
+      -67.88,
+      -1,
+      2.3
+     ]
+    ],
+    "finish": [
+     8.52,
+     -28.63
+    ],
+    "wind_speed": 7.24,
+    "wind_from_deg": 232.9,
+    "shift": "gust",
+    "heading_deg": 234.5,
+    "speed": 0.45,
+    "noise": [
+     0.819,
+     1.322,
+     9.712
+    ],
+    "wind_seed": 2070971391,
+    "budget_s": 774.5,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-057",
+    "kind": "short",
+    "marks": [
+     [
+      52.56,
+      -44.16,
+      -1,
+      2.75
+     ],
+     [
+      99.7,
+      9.51,
+      -1,
+      2.31
+     ]
+    ],
+    "finish": [
+     11.57,
+     -16.61
+    ],
+    "wind_speed": 9.86,
+    "wind_from_deg": 100.4,
+    "shift": "shifty",
+    "heading_deg": 51.3,
+    "speed": 0.17,
+    "noise": [
+     0.442,
+     1.348,
+     6.412
+    ],
+    "wind_seed": 2098042174,
+    "budget_s": 763.8,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-058",
+    "kind": "short",
+    "marks": [
+     [
+      -0.54,
+      87.12,
+      1,
+      2.72
+     ],
+     [
+      68.51,
+      44.81,
+      1,
+      2.22
+     ]
+    ],
+    "finish": [
+     -12.31,
+     23.6
+    ],
+    "wind_speed": 7.7,
+    "wind_from_deg": 30.5,
+    "shift": "gust",
+    "heading_deg": 286.7,
+    "speed": 1.02,
+    "noise": [
+     1.129,
+     0.693,
+     5.599
+    ],
+    "wind_seed": 1849224506,
+    "budget_s": 823.9,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   },
+   {
+    "id": "panel-059",
+    "kind": "short",
+    "marks": [
+     [
+      -23.15,
+      -90.76,
+      1,
+      2.54
+     ],
+     [
+      -96.28,
+      -86.65,
+      1,
+      2.04
+     ]
+    ],
+    "finish": [
+     -101.13,
+     7.87
+    ],
+    "wind_speed": 9.88,
+    "wind_from_deg": 17.3,
+    "shift": "shifty",
+    "heading_deg": 97.0,
+    "speed": 0.92,
+    "noise": [
+     0.212,
+     4.62,
+     0.113
+    ],
+    "wind_seed": 1625068554,
+    "budget_s": 859.4,
+    "sub_max": 100.0,
+    "width": null,
+    "taper": 0.0,
+    "offset": 0.0,
+    "hazards": [],
+    "gate_half": 10.0
+   }
+  ]
+ }
+}
